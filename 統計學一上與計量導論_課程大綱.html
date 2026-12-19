@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>統計學一上與計量導論｜課程大綱</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f5ee;
+      --ink: #182e31;
+      --muted: #465a5a;
+      --green: #245952;
+      --rule: #cdd4ca;
+      --hero: #173a38;
+      --hero-text: #fcf7e9;
+      --gold: #f2d595;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    }
+
+    h1, h2, p { margin: 0; }
+
+    .wrap {
+      width: min(72rem, calc(100% - 5rem));
+      margin-inline: auto;
+    }
+
+    header {
+      padding-block: clamp(2.3rem, 5vw, 3.7rem);
+      background: var(--hero);
+      color: var(--hero-text);
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .label {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--gold);
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+
+    .label::before {
+      content: "";
+      width: 1.65rem;
+      border-top: 1px solid currentColor;
+    }
+
+    h1, h2 {
+      font-family: "Noto Serif TC", "Songti TC", "Microsoft JhengHei", serif;
+      line-height: 1.25;
+    }
+
+    h1 {
+      margin-top: .65rem;
+      font-size: clamp(2rem, 5.4vw, 3.65rem);
+      letter-spacing: .025em;
+      text-wrap: balance;
+    }
+
+    .exam-note {
+      max-width: 45em;
+      margin-top: .9rem;
+      color: #e5eae0;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1.35rem;
+      margin-top: 1.05rem;
+    }
+
+    a { color: var(--green); text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: .15rem; }
+    nav a { color: var(--gold); padding-block: .2rem; }
+
+    main { padding-block: 2.3rem 3rem; }
+    section + section { margin-top: 2.75rem; }
+
+    h2 {
+      margin-bottom: .65rem;
+      color: var(--green);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+    }
+
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: .95rem;
+    }
+
+    col:first-child { width: 24%; }
+    col:nth-child(2), col:nth-child(3) { width: 38%; }
+
+    th, td { padding: .67rem .7rem; text-align: start; vertical-align: top; }
+    thead { border-top: 2px solid var(--green); background: #e8ece2; color: var(--green); }
+    thead th { padding-block: .48rem; font-size: .86rem; }
+    tbody tr { border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+    tbody tr:target { background: #edf0e1; }
+
+    .material-number {
+      display: block;
+      margin-bottom: .14rem;
+      color: var(--green);
+      font-size: .82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr.exam .material-number { color: #78542a; }
+    td.theory { color: var(--muted); }
+    .refs { display: block; margin-top: .3rem; font-size: .82rem; }
+    .refs a { display: inline-block; margin-inline-end: .65rem; white-space: nowrap; }
+    .field-label { display: none; }
+
+    @media screen and (max-width: 720px) {
+      .wrap { width: calc(100% - 2.5rem); }
+      main { padding-block: 1.6rem 2.25rem; }
+      section + section { margin-top: 2rem; }
+
+      table, tbody { display: block; }
+      colgroup { display: none; }
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      tbody { border-top: 2px solid var(--green); }
+      tbody tr { display: grid; gap: .5rem; padding-block: .85rem; }
+      th, td { padding: 0; }
+
+      .field-label {
+        display: block;
+        margin-bottom: .1rem;
+        color: var(--green);
+        font-size: .8rem;
+        font-weight: 700;
+      }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 14mm; }
+      body { background: white; font-size: 10pt; line-height: 1.42; }
+      .wrap { width: 100%; }
+      header { padding: 0 0 3mm; color: var(--ink); background: white; border: 0; }
+      .label { color: var(--green); font-size: 9pt; }
+      h1 { margin-top: 1mm; font-size: 26pt; }
+      .exam-note { margin-top: 1.5mm; color: var(--ink); }
+      nav { display: none; }
+      main { padding: 0; }
+      section + section { margin-top: 5mm; }
+      h2 { margin-bottom: 1.5mm; font-size: 16pt; break-after: avoid; }
+      table { font-size: 9.3pt; }
+      tr { break-inside: avoid; }
+      th, td { padding: 1.55mm 1.6mm; }
+      .refs { margin-top: .7mm; font-size: 8pt; }
+      .material-number { font-size: 8pt; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="label">課程大綱</p>
+      <h1>統計學一上與計量導論</h1>
+      <p class="exam-note"><strong>考古題討論</strong>　進到相關章節時，會釋出對應考古題，討論怎麼選方法、怎麼解讀結果。</p>
+      <nav aria-label="課程目錄">
+        <a href="#statistics">統計學一上</a>
+        <a href="#econometrics">計量導論</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="statistics">
+      <h2 id="statistics">統計學一上</h2>
+      <table role="table" aria-labelledby="statistics">
+        <colgroup><col><col><col></colgroup>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">教材</th>
+            <th scope="col" role="columnheader">用途</th>
+            <th scope="col" role="columnheader">對應理論</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr id="material-01" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 01</span>緒論</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>從研究問題出發，辨認資料、變數尺度與蒐集方式。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>母體與樣本、橫斷面與時間序列、觀察研究與實驗。</td>
+          </tr>
+          <tr id="material-02" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 02</span>R 程式語言基礎</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>練習 R 的向量、矩陣、資料框與基本函數，將觀測值整理成可分析的資料。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>把個體與變數的概念轉成表格，為圖表與統計量計算做準備。 <span class="refs"><a href="#material-01">教材 01</a> <a href="#material-04">教材 04</a></span></td>
+          </tr>
+          <tr id="material-03" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 03</span>R 與 Python 語法對照</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>比較兩種語言的資料表示、索引與函數寫法，對照相同操作的結果。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>資料結構和變數的表示方式，銜接兩種語言的敘述統計實作。 <span class="refs"><a href="#material-01">教材 01</a> <a href="#material-05">教材 05</a></span></td>
+          </tr>
+          <tr id="material-04" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 04</span>敘述統計的方法</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用次數表、直方圖及統計量摘要資料，練習從圖表讀出分配特徵。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>集中與離散程度、偏態、共變異數與相關係數。</td>
+          </tr>
+          <tr id="material-05" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 05</span>R、Python 與敘述統計</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用兩種語言計算統計量、繪圖，回頭檢查程式輸出和公式是否一致。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>平均數、變異數、共變異數與相關係數的計算與解讀。 <span class="refs"><a href="#material-04">教材 04</a></span></td>
+          </tr>
+          <tr id="material-06" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 06</span>緒論與敘述統計練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>根據題目選擇圖表或摘要指標，說明結果能回答什麼問題。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>變數尺度、次數分配、位置與離散程度。 <span class="refs"><a href="#material-01">教材 01</a> <a href="#material-04">教材 04</a></span></td>
+          </tr>
+          <tr id="material-07" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 07</span>基礎機率概念</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>列出樣本空間、定義事件，再用計數與機率法則求解。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>排列組合、條件機率、獨立性、全機率公式與貝氏定理。</td>
+          </tr>
+          <tr id="material-08" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 08</span>R 與 Python 流程控制</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用條件判斷、迴圈與自訂函數，把重複操作寫成可重跑的程式。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>把事件判斷和重複試驗寫成程式，銜接分配與抽樣模擬。 <span class="refs"><a href="#material-07">教材 07</a> <a href="#material-10">教材 10</a></span></td>
+          </tr>
+          <tr id="material-09" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 09</span>基礎機率練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>由擲硬幣等情境寫出事件，逐步計算並比較不同條件下的機率。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>樣本空間、事件運算、計數與條件機率。 <span class="refs"><a href="#material-07">教材 07</a></span></td>
+          </tr>
+          <tr id="material-10" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 10</span>隨機變數與機率分配</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>把試驗結果轉成隨機變數，辨認離散與連續型態，選擇合適分配。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>機率質量、密度與累積分配函數，以及期望值、聯合分配與常用分配。</td>
+          </tr>
+          <tr id="material-11" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 11</span>隨機變數與分配程式碼</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用 R 求機率、畫分配圖並產生隨機樣本，對照計算結果。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>機率質量或密度、累積機率、分位數與隨機抽樣。 <span class="refs"><a href="#material-10">教材 10</a></span></td>
+          </tr>
+          <tr id="material-12" role="row" class="exam">
+            <th scope="row" role="rowheader"><span class="material-number">教材 12</span>統計學一上期中考古題</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>依章節釋出資料整理、圖表與機率題，對照手算和 R 輸出。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>敘述統計、機率規則、聯合與邊際分配。 <span class="refs"><a href="#material-04">教材 04</a> <a href="#material-07">教材 07</a> <a href="#material-10">教材 10</a></span></td>
+          </tr>
+          <tr id="material-13" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 13</span>一般隨機變數練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>從題目定義單一或兩個隨機變數，求機率並判斷變數關係。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>單變量與雙變量分配、聯合與邊際分配、期望值與獨立性。 <span class="refs"><a href="#material-10">教材 10</a></span></td>
+          </tr>
+          <tr id="material-14" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 14</span>常用特殊分配練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>從試驗條件判斷應用哪個分配，算出所求機率與分配特徵。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>二項、超幾何、卜瓦松、指數與常態等分配的適用條件。 <span class="refs"><a href="#material-10">教材 10</a></span></td>
+          </tr>
+          <tr id="material-15" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 15</span>隨機抽樣、誤差與點估計</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>比較不同抽樣方法，從樣本建立母體參數的點估計。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>抽樣誤差與非抽樣誤差、抽樣分配、不偏性、一致性與最大概似估計。</td>
+          </tr>
+          <tr id="material-16" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 16</span>隨機抽樣與點估計程式碼</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用 R 反覆抽樣，觀察估計值的變化，並用數值方法求最大概似估計。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>估計量的抽樣分配、隨機變數收斂與概似函數最大化。 <span class="refs"><a href="#material-15">教材 15</a></span></td>
+          </tr>
+          <tr id="material-17" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 17</span>抽樣與點估計練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>判斷調查設計的誤差來源，練習從樣本求估計量並比較性質。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>抽樣設計、估計量的不偏性與抽樣變異、最大概似估計。 <span class="refs"><a href="#material-15">教材 15</a></span></td>
+          </tr>
+          <tr id="material-18" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 18</span>R 統計實作至點估計</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>串起 R 環境、資料框、繪圖、摘要統計、抽樣與概似估計的操作。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>從描述資料與模擬隨機變數，走到用樣本估計母體參數。 <span class="refs"><a href="#material-04">教材 04</a> <a href="#material-10">教材 10</a> <a href="#material-15">教材 15</a></span></td>
+          </tr>
+          <tr id="material-19" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 19</span>抽樣分配與區間估計</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>依樣本大小與母體條件，替平均數、比例或變異數建立信賴區間。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>中央極限定理、標準常態、t 與卡方分配，以及信賴區間的涵蓋率。</td>
+          </tr>
+          <tr id="material-20" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 20</span>區間估計與極限定理程式碼</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用 R 建立信賴區間，並以重複抽樣觀察樣本增加時統計量的變化。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>大數法則說明樣本平均數的收斂，中央極限定理說明標準化後的分配近似。 <span class="refs"><a href="#material-15">教材 15</a> <a href="#material-19">教材 19</a></span></td>
+          </tr>
+          <tr id="material-21" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 21</span>區間估計練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>根據題目條件選定估計方式，計算區間、誤差界限並解釋結果。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>信賴水準、抽樣分配，以及樣本大小與區間寬度的關係。 <span class="refs"><a href="#material-19">教材 19</a></span></td>
+          </tr>
+          <tr id="material-22" role="row" class="exam">
+            <th scope="row" role="rowheader"><span class="material-number">教材 22</span>統計學一上期末考古題</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>依章節釋出分配選擇、估計與區間涵蓋率的題目，搭配手算和模擬討論。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>常用特殊分配、最大概似估計、t 與卡方抽樣分配及信賴區間。 <span class="refs"><a href="#material-10">教材 10</a> <a href="#material-15">教材 15</a> <a href="#material-19">教材 19</a></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section aria-labelledby="econometrics">
+      <h2 id="econometrics">計量導論</h2>
+      <table role="table" aria-labelledby="econometrics">
+        <colgroup><col><col><col></colgroup>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">教材</th>
+            <th scope="col" role="columnheader">用途</th>
+            <th scope="col" role="columnheader">對應理論</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr id="material-23" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 23</span>計量導論緒論</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>從經濟與財金問題辨認資料型態，整理問題、模型、資料到實證解讀的流程。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>橫斷面、時間序列、合併橫斷面與縱橫資料，及關聯與因果的判讀。</td>
+          </tr>
+          <tr id="material-24" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 24</span>假設檢定</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>把研究問題寫成假設，依題意選擇單尾或雙尾檢定，再解讀結果。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>虛無與對立假設、顯著水準、p 值、型一與型二錯誤、檢定力。 <span class="refs"><a href="#material-19">教材 19</a></span></td>
+          </tr>
+          <tr id="material-25" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 25</span>假設檢定練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>替情境設立虛無與對立假設，計算並比較不同拒絕規則的結果。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>拒絕域、顯著水準、p 值與檢定力之間的關係。 <span class="refs"><a href="#material-24">教材 24</a></span></td>
+          </tr>
+          <tr id="material-26" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 26</span>適合度與單一母體的無母數檢定</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用卡方、K–S 檢定或 Q–Q 圖檢查配適情形，並介紹以符號與秩次做推論。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>分配適合度、單一母體中位數、符號檢定與 Wilcoxon 符號等級檢定。 <span class="refs"><a href="#material-24">教材 24</a></span></td>
+          </tr>
+          <tr id="material-27" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 27</span>適合度與無母數檢定練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>依資料型態選用檢定，練習計算統計量並解釋結果。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>觀察與期望次數的差異、分配配適，以及用符號與秩次推論中位數。 <span class="refs"><a href="#material-26">教材 26</a></span></td>
+          </tr>
+          <tr id="material-28" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 28</span>假設檢定與無母數檢定程式碼</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用 R 執行檢定，對照報表中的統計量、p 值與檢定決策。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>單一母體的參數檢定、分配適合度與秩次方法。 <span class="refs"><a href="#material-24">教材 24</a> <a href="#material-26">教材 26</a></span></td>
+          </tr>
+          <tr id="material-29" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 29</span>實驗、兩母體推論與變異數分析</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>辨認分組及混淆因素，依獨立、配對或多組資料選取比較方法。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>實驗設計、兩母體差異、單因子與雙因子變異數分析及交互作用。</td>
+          </tr>
+          <tr id="material-30" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 30</span>計量緒論、實驗與兩母體推論練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>先判斷資料與研究設計，再依分組方式檢定或估計兩母體差異。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>實證分析流程、混淆因素、獨立樣本與配對樣本推論。 <span class="refs"><a href="#material-23">教材 23</a> <a href="#material-29">教材 29</a></span></td>
+          </tr>
+          <tr id="material-31" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 31</span>兩母體推論與變異數分析程式碼</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用 R 比較獨立或配對樣本、產出變異數分析表，並解讀檢定結果。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>兩組差異的檢定、組間與組內變異、F 檢定。 <span class="refs"><a href="#material-29">教材 29</a></span></td>
+          </tr>
+          <tr id="material-32" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 32</span>變異數分析練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>比較兩組與多組資料，練習讀分析表並判讀因子或交互作用。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>單因子與雙因子變異數分析、獨立與重複量測設計、多重比較。 <span class="refs"><a href="#material-29">教材 29</a></span></td>
+          </tr>
+          <tr id="material-33" role="row" class="exam">
+            <th scope="row" role="rowheader"><span class="material-number">教材 33</span>計量導論期中考古題</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>依章節釋出單一母體、適合度與跨組比較題，討論檢定選擇及報表判讀。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>實證資料類型、假設檢定、無母數方法、兩母體推論與變異數分析。 <span class="refs"><a href="#material-23">教材 23</a> <a href="#material-24">教材 24</a> <a href="#material-26">教材 26</a> <a href="#material-29">教材 29</a></span></td>
+          </tr>
+          <tr id="material-34" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 34</span>簡單線性迴歸</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用一個解釋變數配適迴歸線，讀懂斜率、預測值與殘差。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>最小平方法、判定係數、迴歸假設、係數推論與預測區間。</td>
+          </tr>
+          <tr id="material-35" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 35</span>簡單線性迴歸練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用小樣本手算斜率與截距，再檢查殘差、平方和與配適度。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>最小平方法、平方和分解、判定係數及斜率檢定。 <span class="refs"><a href="#material-34">教材 34</a></span></td>
+          </tr>
+          <tr id="material-36" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 36</span>複迴歸的模型設定與推論</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>在模型加入多個解釋變數，解讀控制其他變數後的係數，並比較不同設定。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>矩陣形式的最小平方法、遺漏變數偏誤、共線性及聯合 F 檢定。 <span class="refs"><a href="#material-34">教材 34</a></span></td>
+          </tr>
+          <tr id="material-37" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 37</span>複迴歸模型設定與推論練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>估計並比較不同模型，練習讀係數、配適結果與檢定報表。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>偏迴歸係數、判定係數、多重共線性與線性限制檢定。 <span class="refs"><a href="#material-36">教材 36</a></span></td>
+          </tr>
+          <tr id="material-38" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 38</span>迴歸進階議題</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>改變模型的函數形式或變數編碼，比較係數意義，再檢查模型假設。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>對數、二次項、交互作用、虛擬變數、異質變異與模型診斷。 <span class="refs"><a href="#material-36">教材 36</a></span></td>
+          </tr>
+          <tr id="material-39" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 39</span>迴歸進階議題練習</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用題目比較不同模型規格與係數解讀，從診斷結果判斷該如何調整。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>非線性關係、群組差異、邊際效果與異質變異下的推論。 <span class="refs"><a href="#material-38">教材 38</a></span></td>
+          </tr>
+          <tr id="material-40" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 40</span>迴歸分析程式碼</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用 R 配適與比較模型，執行係數檢定、預測和殘差診斷。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>最小平方法、聯合限制檢定、模型比較，以及異質變異與穩健標準誤。 <span class="refs"><a href="#material-34">教材 34</a> <a href="#material-36">教材 36</a> <a href="#material-38">教材 38</a></span></td>
+          </tr>
+          <tr id="material-41" role="row" class="exam">
+            <th scope="row" role="rowheader"><span class="material-number">教材 41</span>計量導論期末考古題</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>依章節釋出變異數分析、模型比較與迴歸報表題，討論設定變動如何影響結論。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>二因子變異數分析與重複實驗、簡單與複迴歸、對數與虛擬變數模型。 <span class="refs"><a href="#material-29">教材 29</a> <a href="#material-34">教材 34</a> <a href="#material-36">教材 36</a> <a href="#material-38">教材 38</a></span></td>
+          </tr>
+          <tr id="material-42" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 42</span>時間序列的基本迴歸分析</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>從依時間排序的資料辨認趨勢與季節性，再比較平滑、分解與迴歸。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>移動平均、相加與相乘分解、趨勢與季節項、落遲變數。 <span class="refs"><a href="#material-34">教材 34</a> <a href="#material-36">教材 36</a></span></td>
+          </tr>
+          <tr id="material-43" role="row">
+            <th scope="row" role="rowheader"><span class="material-number">教材 43</span>時間序列平滑與分解程式碼</th>
+            <td role="cell"><span class="field-label" aria-hidden="true">用途</span>用 R 比較一般與中心化移動平均，再畫出相加與相乘分解的結果。</td>
+            <td class="theory" role="cell"><span class="field-label" aria-hidden="true">對應理論</span>平滑如何呈現趨勢，以及季節成分與不規則變動如何分離。 <span class="refs"><a href="#material-42">教材 42</a></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,2004 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教材 03｜R 與 Python 語法對照｜統計學一上與計量導論</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #173036;
+  --muted: #4e666a;
+  --teal: #12665f;
+  --warm: #aa4b24;
+  --edge: #d5e2df;
+  --paper: #f0f6f4;
+  --white: #fff;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+a { color: var(--teal); text-underline-offset: .19em; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+sup, sub { line-height: 0; }
+.shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.hero { background: #143c3a; color: #f3fcf8; padding: 56px 0 47px; border-bottom: 5px solid #8ac4ae; }
+.hero .eyebrow { color: #bce2d3; font-size: .84rem; font-weight: 700; letter-spacing: .14em; }
+.hero h1 { font-size: clamp(2rem, 5.8vw, 3.7rem); line-height: 1.22; margin: 10px 0 16px; letter-spacing: -.045em; }
+.hero p { max-width: 680px; color: #e1f1ed; }
+.meta { margin-top: 22px; display: flex; gap: 8px; flex-wrap: wrap; }
+.meta span { color: #f0faf6; background: #24514d; border: 1px solid #42706a; border-radius: 6px; font-size: .82rem; padding: 3px 10px; }
+.jumpbar { position: sticky; top: 0; z-index: 2; background: #fcfefdfa; border-bottom: 1px solid var(--edge); }
+.jumpbar .shell { display: flex; gap: 14px; min-height: 52px; align-items: center; flex-wrap: wrap; padding: 6px 0; }
+.jumpbar a { color: var(--ink); text-decoration: none; padding: 3px 6px; font-weight: 700; font-size: .87rem; }
+.jumpbar a:hover { background: #e8f4ed; }
+.intro { margin: 31px 0 40px; }
+.intro h2 { font-size: 1.13rem; margin-bottom: 9px; }
+.intro-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.intro-grid div { background: #f9fcfb; border: 1px solid var(--edge); border-radius: 8px; padding: 13px 15px; font-size: .91rem; }
+.intro-grid b { display: block; color: var(--teal); margin-bottom: 2px; }
+.chapter { margin-bottom: 52px; scroll-margin-top: 68px; }
+.chapter-header { margin-bottom: 16px; border-bottom: 2px solid #a8c8be; padding-bottom: 14px; }
+.source { color: var(--muted); font-family: ui-monospace, Consolas, monospace; font-size: .82rem; }
+.chapter-header h2 { font-size: clamp(1.35rem, 3vw, 2rem); margin: 3px 0 9px; line-height: 1.32; }
+.chapter-header h2 span { color: var(--teal); margin-right: .35em; }
+.problem-nav { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: .87rem; }
+.problem-nav a:first-child { font-weight: 700; }
+.theory { scroll-margin-top: 68px; margin-bottom: 22px; padding: 20px 24px; border: 1px solid #bdd8cd; border-radius: 12px; background: #e8f4ee; }
+.theory h3 { font-size: 1.22rem; color: #154941; }
+.theory-lead { margin: 5px 0 14px; max-width: 790px; }
+.theory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.theory-card { min-width: 0; padding: 12px 14px; background: #fff; border: 1px solid var(--edge); border-radius: 7px; font-size: .94rem; }
+.theory-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.theory-card-with-charts { grid-column: 1 / -1; }
+.theory-card h4 { color: var(--teal); margin-bottom: 4px; }
+.theory-card .equation { margin: 8px 0; padding: 6px 9px; }
+.theory-card p + p { margin-top: 6px; }
+.theory-tip { margin-top: 11px; padding: 9px 11px; border-inline-start: 3px solid #7bbba5; background: #f8fcfa; font-size: .9rem; }
+.theory .figures { margin-top: 12px; }
+.theory figure { background: #fff; }
+.question { scroll-margin-top: 68px; background: var(--white); border: 1px solid var(--edge); border-radius: 12px; padding: 23px 25px; margin-bottom: 17px; }
+.question-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 14px; justify-content: space-between; }
+.question-head h3 { font-size: 1.25rem; line-height: 1.4; }
+.question-head h3 span { margin-left: .3em; }
+.topic { color: var(--teal); background: #e8f5ee; border-radius: 5px; padding: 2px 9px; font-size: .8rem; font-weight: 700; max-width: 100%; overflow-wrap: anywhere; }
+.original-question { margin-top: 14px; padding: 12px 15px 14px; border: 1px solid var(--edge); border-inline-start: 3px solid #7bbba5; border-radius: 5px; background: #f6faf8; }
+.original-question header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; margin-bottom: 8px; }
+.original-question h4 { color: var(--teal); font-size: .95rem; }
+.original-question h4 span { margin-inline-start: .4em; color: var(--muted); font-weight: 500; }
+.original-page { font-size: .8rem; color: var(--muted); }
+.original-text { font-family: Georgia, "Times New Roman", serif; font-size: 1.02rem; line-height: 1.55; color: #203a40; }
+.original-text math { margin: 10px 0; }
+.original-text mtd { text-align: left; }
+.original-parts { list-style: none; margin: 8px 0 0; padding: 0; }
+.original-parts li { display: grid; grid-template-columns: 1.65em minmax(0, 1fr); gap: .25em; margin-top: 3px; }
+.prompt { color: var(--muted); margin: 12px 0 13px; }
+.answers { list-style: none; padding: 0; margin: 0; }
+.subpart { border-top: 1px solid #e6eeeb; padding: 14px 0 12px; }
+.subpart h4 { font-size: 1rem; line-height: 1.45; margin-bottom: 5px; }
+.part { display: inline-block; font-size: .88rem; min-width: 2.35em; color: var(--teal); }
+.subpart p { margin: 5px 0; }
+.equation { background: #f1f8f5; border-inline-start: 3px solid #7bbba5; border-radius: 3px; margin: 9px 0 3px; padding: 9px 12px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.equation strong { color: #154941; }
+.note { border-inline-start: 3px solid #b96942; background: #fcf3ea; border-radius: 3px; color: #6e3924; padding: 9px 12px; margin: 8px 0 13px; font-size: .9rem; }
+.table-wrap { overflow: auto; margin: 8px 0 14px; }
+table { border-collapse: collapse; font-size: .9rem; width: 100%; }
+th, td { padding: 5px 10px; border-bottom: 1px solid var(--edge); text-align: start; }
+th { background: #eef6f3; }
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+figure { border: 1px solid var(--edge); border-radius: 8px; padding: 11px 11px 10px; min-width: 0; break-inside: avoid; }
+.figure-title { font-size: .92rem; font-weight: 700; }
+.figure-title span { background: #e4f0eb; color: #16574e; border-radius: 4px; padding: 2px 6px; margin-right: 4px; font-size: .78rem; }
+.plot { overflow-x: auto; }
+.plot svg { width: 100%; min-width: 335px; display: block; }
+.theory-card-with-charts .plot svg { min-width: 0; }
+.plot text { fill: #344d50; font-size: 13px; font-variant-numeric: tabular-nums; }
+.plot .axis-title, .plot .value-label { font-weight: 700; }
+.plot .value-label { font-size: 12px; }
+.gridline { stroke: #dee8e6; stroke-width: 1; }
+.axis-line { stroke: #758c89; stroke-width: 1.1; }
+.bar { fill: #43897e; }
+.hot-bar { fill: var(--warm); }
+.step { stroke: #166f65; stroke-width: 2.4; }
+.jump { stroke: #89aaa2; stroke-dasharray: 3 3; stroke-width: 1.2; }
+.arrow { fill: none; }
+.open { fill: #fff; stroke: #166f65; stroke-width: 1.3; }
+.dot { fill: #166f65; }
+.hot-dot { fill: var(--warm); stroke: #fff; stroke-width: .8; }
+figcaption { font-size: .83rem; color: var(--muted); line-height: 1.5; }
+footer { border-top: 1px solid var(--edge); color: var(--muted); padding: 19px 0 35px; font-size: .86rem; }
+@media (max-width: 850px) {
+  .shell { width: calc(100% - 36px); }
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  figure { max-width: 610px; }
+}
+@media (max-width: 570px) {
+  .shell { width: calc(100% - 24px); }
+  .hero { padding: 35px 0 31px; }
+  .intro-grid { grid-template-columns: 1fr; gap: 6px; }
+  .theory { padding: 13px 11px; }
+  .theory-grid { grid-template-columns: 1fr; }
+  .theory-card-with-charts { padding-inline: 9px; }
+  .theory-card-with-charts .plot text { font-size: 15px; }
+  .theory-card-with-charts .plot .value-label { font-size: 13px; }
+  .question { padding: 15px 11px; }
+  .original-question { padding-inline: 10px; }
+  .original-text math { font-size: .88em; }
+  .jumpbar .shell { gap: 6px; }
+  figure { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  body { background: white; color: #111; }
+  .shell { width: 100%; }
+  .hero { background: white; color: #111; padding: 0 0 12px; }
+  .hero .eyebrow, .hero p, .hero .meta span { background: white; color: #111; }
+  .jumpbar, .problem-nav, footer { display: none; }
+  .theory { background: white; }
+  .theory h3 { break-after: avoid; }
+  .theory-card { break-inside: avoid; }
+  .theory-card-with-charts { break-inside: auto; }
+  .question { border: 0; padding: 0; margin: 0 0 16px; }
+  .original-question { background: white; break-inside: avoid; }
+  .question-head, .subpart h4 { break-after: avoid; }
+  .subpart { break-inside: avoid; }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plot { overflow: visible; }
+  .plot svg { min-width: 0; }
+  .bar, .hot-bar { print-color-adjust: exact; }
+}
+
+main.shell { padding-block: 26px 20px; }
+.hero .hero-subtitle { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
+h2, h3, h4, [id] { scroll-margin-top: 72px; }
+main h2 { color: #154941; font-size: 1.35rem; margin-bottom: 9px; }
+.theory-card h3 { color: var(--teal); font-size: 1rem; margin-bottom: 4px; }
+article h3 { line-height: 1.4; }
+.article-heading { margin: 22px 0 10px; }
+.subpart:last-child { padding-bottom: 0; }
+.subpart p + p, .question > p + p { margin-top: 7px; }
+.original-text { font-family: inherit; overflow-wrap: anywhere; }
+.question .original-question { margin-bottom: 12px; }
+caption { text-align: start; font-weight: 700; margin-bottom: 5px; }
+th:not(:first-child), td { font-variant-numeric: tabular-nums; }
+.answer { font-weight: 700; color: #154941; }
+.code-block { border: 1px solid var(--edge); border-radius: 7px; overflow: hidden; margin: 11px 0; background: #f8fbf9; }
+.code-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.code-head { background: #e9f2ed; border-bottom: 1px solid var(--edge); padding: 5px 9px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: .85rem; }
+.code-line::before { content: attr(data-line); display: inline-block; width: 3ch; margin-inline-end: 1.1ch; color: #536d67; text-align: right; user-select: none; }
+.line-explain { padding: 6px 10px; border: 0; border-top: 1px solid var(--edge); margin: 0; background: white; }
+.line-explain dl { margin: .4em 0 .2em; }
+.line-explain dl > div { display: grid; grid-template-columns: 5.3em minmax(0, 1fr); gap: 5px; padding-block: .27em; border-bottom: 1px solid #e6eeeb; font-size: .88rem; }
+.line-explain dl > div:last-child { border: 0; }
+.line-explain dt { font-weight: 700; color: var(--teal); }
+.line-explain dd { margin: 0; overflow-wrap: anywhere; }
+.copy-button { color: var(--teal); background: white; border: 1px solid #9bbeb1; border-radius: 5px; padding: .14rem .55rem; font: inherit; cursor: pointer; }
+.copy-button:hover { background: #f0f7f3; }
+pre { margin: 0; padding: 10px 12px; line-height: 1.52; overflow: auto; tab-size: 4; }
+code, pre { font-family: "Cascadia Mono", Consolas, monospace; font-size: .87rem; }
+p code, td code, li code { color: #175c55; overflow-wrap: anywhere; }
+.output { border-inline-start: 3px solid #87ad9f; background: #f2f8f5; margin: 8px 0; }
+figure img { display: block; width: 100%; height: auto; }
+.single-figure { display: block; max-width: 600px; }
+.figure-title { color: #174941; }
+figcaption { margin-top: 5px; }
+.review-item + .review-item { margin-top: .75rem; }
+.practice-section { margin-block: 23px; }
+.practice-section .practice-intro { margin-bottom: 12px; }
+.practice-item { padding-block: 13px; border-top: 1px solid var(--edge); }
+.practice-item h3 { font-size: 1.05rem; color: var(--ink); line-height: 1.45; }
+.practice-item .origin { color: var(--muted); font-size: .86rem; margin: 3px 0 5px; }
+.practice-answer > p + p { margin-top: .45em; }
+.practice-answer { margin-top: .3rem; }
+.practice-item .table-wrap { margin-bottom: .55em; }
+.book-inline-links { font-size: .86rem; color: var(--muted); }
+.book-prompt [lang="en"] { color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.58; }
+.book-prompt [lang="en"] p + p { margin-top: .5rem; }
+.book-item ol { margin: .45em 0 .55em; padding-inline-start: 1.4em; }
+.book-item li + li { margin-top: .3em; }
+.book-prompt .book-stats { margin-block: .4rem; background: #edf4ef; white-space: pre-wrap; overflow-wrap: anywhere; }
+.book-solution { padding-top: .35rem; }
+.book-solution h4 { margin-top: .75rem; }
+.book-original-figure, .book-chart { width: 100%; max-width: 610px; margin-block: .65rem; background: white; }
+.book-stem { margin-block: .5rem; background: #f2f8f5; }
+.intro-index .problem-nav, .intro-appendix .problem-nav { gap: .4rem 1rem; margin-top: .65rem; }
+.intro-original .theory-tip { margin-bottom: .65em; }
+.intro-original h4, .intro-appendix h4 { margin-bottom: .25rem; }
+.intro-raw { margin-top: .7rem; }
+.intro-raw pre { background: #f8fbf9; margin-top: .4rem; }
+.intro-reading-table th { white-space: nowrap; }
+.intro-table-hint { display: none; color: var(--muted); font-size: .85rem; }
+.intro-original .intro-reading-table td { white-space: normal; }
+.intro-source-figure { width: 100%; max-width: 660px; background: #fff; margin: .6rem 0; }
+.intro-steps { padding-inline-start: 1.4rem; margin-block: .6rem .9rem; }
+.intro-steps li { margin-bottom: .5rem; }
+.intro-appendix .article-heading { line-height: 1.4; }
+.intro-appendix pre { margin-block: .6rem; }
+.appendix-bridge ul { margin: .4rem 0 1.1rem; padding-inline-start: 1.3rem; }
+.appendix-try > div { min-width: 0; }
+.appendix-try h3 { font-size: 1rem; }
+.appendix-index { margin: .8rem 0 1.35rem; }
+.appendix-group { margin-block: 1.25rem; }
+.appendix-group h3 { color: var(--teal); font-size: 1.12rem; }
+.appendix-file { padding: 0; border: 1px solid var(--edge); border-radius: 6px; margin-block: .5rem; }
+.appendix-file > summary { padding: .45rem .7rem; background: #e9f2ed; }
+.appendix-file > summary span { margin-inline-start: .65rem; color: var(--muted); font-weight: 400; white-space: normal; }
+.appendix-detail { padding: .75rem; }
+.appendix-discussion { margin-block: .6rem; padding: .55rem .75rem; background: #f0f6f3; border-inline-start: 3px solid #8db6a7; }
+.appendix-lines { table-layout: fixed; }
+.appendix-lines th, .appendix-lines td { vertical-align: top; overflow-wrap: anywhere; }
+.appendix-lines thead th:first-child { width: 3.3rem; }
+.appendix-lines thead th:nth-child(2) { width: 43%; }
+.appendix-lines tbody th { font-variant-numeric: tabular-nums; }
+.appendix-lines td code { white-space: pre-wrap; }
+.appendix-raw { margin-top: .65rem; }
+.appendix-raw pre { background: #f8fbf9; }
+details { margin-top: 5px; border-left: 2px solid #98bdae; padding-left: 9px; }
+summary { color: var(--teal); font-size: .9rem; font-weight: 700; cursor: pointer; }
+details p { margin: 3px 0 6px; }
+.sources { color: var(--muted); margin-block: 23px 10px; }
+.sources h2 { color: var(--ink); font-size: 1.05rem; }
+.sources ul { padding-left: 1.2rem; margin: .35rem 0; }
+footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+footer [aria-current="page"] { font-weight: 700; color: var(--ink); }
+@media screen and (max-width: 760px) { .code-pair { grid-template-columns: 1fr; gap: 0; } }
+@media screen and (max-width: 570px) {
+    .intro-table-hint { display: block; }
+    h2, h3, h4, [id] { scroll-margin-top: 96px; }
+    main.shell { padding-top: 17px; }
+    .table-wrap td, .table-wrap th { padding-inline: 6px; }
+    .appendix-detail { padding: .55rem; }
+    .appendix-lines { display: block; }
+    .appendix-lines thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .appendix-lines tbody, .appendix-lines td { display: block; }
+    .appendix-lines tr { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); border-bottom: 1px solid var(--edge); padding-block: .35rem; }
+    .appendix-lines tbody th { grid-row: 1 / 3; margin: .2rem 0; border: 0; background: transparent; color: var(--teal); }
+    .appendix-lines td { border: 0; padding-inline: 5px; }
+}
+@media print {
+    @page { size: A4; margin: 12mm 13mm; }
+    html { font-size: 10pt; }
+    .hero h1 { font-size: 24pt; }
+    main.shell { padding-block: 9px 0; }
+    .theory { padding: 9px 0; border: 0; }
+    .theory-grid { display: block; }
+    .theory-card { margin-bottom: 7px; padding: 6px 9px; }
+    .copy-button { display: none; }
+    pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .code-head, summary, caption { break-after: avoid; }
+    .sources h2 { break-after: avoid; }
+    .code-pair { display: block; }
+    details summary { display: none; }
+    details::details-content { content-visibility: visible; }
+    .line-explain dl > div { break-inside: avoid; }
+    .book-prompt { break-inside: auto; }
+    .book-item h3, .book-prompt h4, .book-solution h4 { break-after: avoid; }
+    .intro-original .original-question { break-inside: auto; }
+    .intro-appendix .appendix-raw:not([open]) { display: none; }
+    .intro-page-guide td, .intro-page-guide th { break-inside: avoid; }
+    .appendix-file > summary { display: block; }
+    .appendix-file:not([open]) .appendix-detail, .appendix-raw:not([open]) pre { display: none; }
+    .appendix-lines tr { break-inside: avoid; }
+}
+
+  </style>
+</head>
+<body id="top">
+  <header class="hero">
+    <div class="shell">
+      <p class="eyebrow">統計學一上與計量導論 · 教材 03</p>
+      <h1>R 與 Python 語法對照</h1>
+      <p class="hero-subtitle">用兩種語言處理同一筆資料</p>
+      <p>對照索引、資料型別、缺失值和檔案讀取，再用相同輸入核對程式結果。</p>
+    </div>
+  </header>
+  <nav class="jumpbar" aria-label="講義導覽">
+    <div class="shell"><a href="#theory">理論基礎</a><a href="#source-03">原題逐題詳解</a><a href="#textbook">教科書習題</a><a href="#practice">補充習題</a><a href="#review">自我檢查</a><a href="#source">教材對照</a></div>
+  </nav>
+  <main class="shell">
+<section class="theory" id="theory" aria-labelledby="theory-heading">
+  <h2 id="theory-heading">理論基礎</h2>
+  <p class="theory-lead">兩段程式是否等價，要看取到哪些列、型別是否相同，以及如何處理缺失值。先對照小資料，再把寫法搬到整張表。</p>
+  <div class="theory-grid">
+    <div class="theory-card"><h3>向量與串列的運算</h3><p>R 原子向量（atomic vector）共用一種基本型別，可用 <code>x + 2</code> 對每個數加 2。Python 串列（list）可含不同型別，通常用串列生成式（list comprehension）逐項處理。Python 的 <code>[5, 6] + [2]</code> 會接成 <code>[5, 6, 2]</code>。</p></div>
+    <div class="theory-card"><h3>索引與切片（slicing）</h3><p>R 的第一格是 <code>x[1]</code>，Python 的第一格是 <code>x[0]</code>。R 的 <code>x[1:3]</code> 包含第 3 個位置。Python 的 <code>x[0:3]</code> 取索引 0、1、2，停止索引 3 排除在外。</p>
+      <p class="book-inline-links">教科書練習 <a href="#book-10-10">10.10</a></p>
+    </div>
+    <div class="theory-card"><h3>欄位型別、數值運算與缺失</h3><p>兩種語言都用 <code>/</code> 做一般除法。整除、餘數與次方在 R 為 <code>%/%</code>、<code>%%</code>、<code>^</code>，Python 為 <code>//</code>、<code>%</code>、<code>**</code>。R 的 <code>NA</code> 要用 <code>is.na()</code> 檢查。Python 本例以 <code>None</code> 表示缺失，用 <code>is None</code> 比對。</p>
+      <p class="book-inline-links">教科書練習 <a href="#book-9-20">9.20</a></p>
+    </div>
+    <div class="theory-card"><h3>資料列、CSV 與欄位的含義</h3><p>CSV 是文字檔案。R <code>read.csv()</code> 可推斷欄位型別。Python 標準庫的 <code>csv.DictReader</code> 把每列讀成對照欄名的字典，預設讀到的是字串，要自行把可計算的欄位轉成數值。像 <code>001</code> 這種可能含前導零的代號應維持字串。</p>
+      <p class="book-inline-links">教科書練習 <a href="#book-1-9">1.9</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="question intro-appendix appendix-r" id="source-03">
+      <h2>Python 原附錄｜例 69、例 71 與續題</h2>
+      <p>頁碼對應教材 01 的附錄二，例號沿用原稿。每組操作後可展開教材 03 原程式的逐行解說。原始 Windows 路徑、互動提示、舊套件指令及故意寫錯的操作都保留，逐行分辨使用條件及預期結果。</p>
+      <nav class="problem-nav" aria-label="教材 03 原題索引">
+        <a href="#intro-py-69">例 69</a><a href="#intro-py-functions">常用函數練習</a>
+        <a href="#intro-py-71">例 71</a><a href="#intro-reticulate">R／Python 互通</a>
+      </nav>
+      <h3 id="intro-py-69" class="article-heading">附錄二｜Python 例 69　查說明、型別與取值</h3>
+  <p class="origin">PDF 第 41～44 頁 · 原稿 162～173</p>
+  <ol class="intro-steps">
+    <li><strong>原例。</strong> <code>help(abs)</code> 顯示 Python 絕對值函數說明。若 <code>abs(-3)</code>，結果為 3。R 的問號查詢寫法要換成 Python 的 <code>help()</code>。</li>
+    <li><strong>續 1。</strong> <code>x1 = 2</code> 綁定名稱。用 <code>print(x1)</code> 可在執行程式檔時也顯示 2。在互動介面直接敲名稱可看到結果。</li>
+    <li><strong>續 2。</strong> <code>type(2)</code> 是 <code>int</code>，<code>type(1.2)</code> 是 <code>float</code>，<code>type("A's")</code> 是 <code>str</code>。內部含單引號可改用雙引號包住，或對內部同種引號做跳脫。</li>
+    <li><strong>續 3。</strong> 用 <code>[]</code> 建 list，能混合型別且可更新元素。以 <code>x3 = ["第一", "B", "第一", "B"]</code> 為例，重複值照樣保留。串列相加是接在後面，乘整數是重複，數值逐項運算可用串列生成式。</li>
+    <li><strong>續 4。</strong> Python 第一個索引為 0，<code>"A's"[0]</code> 是 <code>"A"</code>，<code>[-1]</code> 取最後一項，切片的停止位置排除。用 <code>(2,)</code> 建一個元素的 tuple，逗號決定是否為 tuple。巢狀結構可逐層套索引。</li>
+    <li><strong>續 5。</strong> dict 用鍵查值。<code>dict2[2001]</code> 取鍵 2001 的值。數字 1 若未放進 dict 當鍵，此寫法會得到 <code>KeyError</code>。現代 Python 的 dict 保留插入順序，取值仍按鍵。原稿所謂無順序應按舊教材背景閱讀。</li>
+    <li><strong>續 6。</strong> set 依集合概念儲存不同值，<code>{2, 3, 3}</code> 只有兩個元素。空集合用 <code>set()</code>，<code>{}</code> 是空字典。用 <code>in</code> 查是否存在，set 不支援以位置索引。</li>
+  </ol>
+  <details class="appendix-file course-archive" id="code-source-03-1">
+      <summary><strong>程式碼 1｜例 69 與續題</strong><span>101 行逐行解說</span></summary>
+      <div class="appendix-detail">
+        <table class="appendix-lines" aria-label="程式碼 1｜例 69 與續題逐行解說">
+          <thead><tr><th scope="col">行</th><th scope="col">原行語句</th><th scope="col">解說</th></tr></thead>
+          <tbody><tr data-source-line="12"><th scope="row">12</th><td><code>help(abs)</code></td><td>查說明頁。參數為 「abs」。</td></tr><tr data-source-line="24"><th scope="row">24</th><td><code>x1 = 2 </code></td><td>使用 「2」 這個 int 常值，將結果綁定到或寫入 「x1」。</td></tr><tr data-source-line="25"><th scope="row">25</th><td><code>x1</code></td><td>在互動介面查看物件 「x1」 的目前值。</td></tr><tr data-source-line="51"><th scope="row">51</th><td><code>type(x1) ##輸入指令時函數名稱會自動以紫色表示(R無)</code></td><td>查 Python 型別。參數為 「x1」。</td></tr><tr data-source-line="52"><th scope="row">52</th><td><code>type(1.2)</code></td><td>查 Python 型別。參數為 「1.2」。</td></tr><tr data-source-line="53"><th scope="row">53</th><td><code>x_x一1 = &quot;A&#x27;s&quot; ##Python中&quot; &quot;與&#x27; &#x27;相同，但不可以是““(R亦同)；輸入文字時文字會自動以綠色表示(R無)</code></td><td>使用 「&quot;A&#x27;s&quot;」 這個 str 常值，將結果綁定到或寫入 「x_x一1」。</td></tr><tr data-source-line="54"><th scope="row">54</th><td><code>x_x一1</code></td><td>在互動介面查看物件 「x_x一1」 的目前值。</td></tr><tr data-source-line="55"><th scope="row">55</th><td><code>type(x_x一1)</code></td><td>查 Python 型別。參數為 「x_x一1」。</td></tr><tr data-source-line="56"><th scope="row">56</th><td><code>&#x27;A&quot;s&#x27; </code></td><td>使用 「&#x27;A&quot;s&#x27;」 這個 str 常值。</td></tr><tr data-source-line="57"><th scope="row">57</th><td><code>&#x27;A\&#x27;s&#x27; ##單引號中若要內含單引號需加\(R無)</code></td><td>使用 「&quot;A&#x27;s&quot;」 這個 str 常值。</td></tr><tr data-source-line="58"><th scope="row">58</th><td><code>&quot;A\&quot;s&quot; ##雙引號中若要內含雙引號需加\(R無) </code></td><td>使用 「&#x27;A&quot;s&#x27;」 這個 str 常值。</td></tr><tr data-source-line="70"><th scope="row">70</th><td><code>x2 = [2, 3]</code></td><td>建立可更新且保留順序的串列 「[2, 3]」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="71"><th scope="row">71</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="72"><th scope="row">72</th><td><code>type(x2)</code></td><td>查 Python 型別。參數為 「x2」。</td></tr><tr data-source-line="73"><th scope="row">73</th><td><code>x3 = [&quot;第一&quot;, &quot;B&quot;, &quot;第一&quot;, &quot;B&quot;]</code></td><td>建立可更新且保留順序的串列 「[&#x27;第一&#x27;, &#x27;B&#x27;, &#x27;第一&#x27;, &#x27;B&#x27;]」，將結果綁定到或寫入 「x3」。</td></tr><tr data-source-line="74"><th scope="row">74</th><td><code>x3</code></td><td>在互動介面查看物件 「x3」 的目前值。</td></tr><tr data-source-line="75"><th scope="row">75</th><td><code>type(x3)</code></td><td>查 Python 型別。參數為 「x3」。</td></tr><tr data-source-line="76"><th scope="row">76</th><td><code>X1 = [[1, 2, 3], [4, 5, 7]] ##相當於R的matrix(c(c(1, 2, 3), c(4, 5, 7)), 2, 3)</code></td><td>建立可更新且保留順序的串列 「[[1, 2, 3], [4, 5, 7]]」，將結果綁定到或寫入 「X1」。</td></tr><tr data-source-line="77"><th scope="row">77</th><td><code>X1</code></td><td>在互動介面查看物件 「X1」 的目前值。</td></tr><tr data-source-line="78"><th scope="row">78</th><td><code>type(X1)</code></td><td>查 Python 型別。參數為 「X1」。</td></tr><tr data-source-line="79"><th scope="row">79</th><td><code>L9 = [2, x2, x3, X1] ##相當於R的list(x2, x3, X1)</code></td><td>建立可更新且保留順序的串列 「[2, x2, x3, X1]」，將結果綁定到或寫入 「L9」。</td></tr><tr data-source-line="80"><th scope="row">80</th><td><code>L9</code></td><td>在互動介面查看物件 「L9」 的目前值。</td></tr><tr data-source-line="81"><th scope="row">81</th><td><code>type(L9)</code></td><td>查 Python 型別。參數為 「L9」。</td></tr><tr data-source-line="101"><th scope="row">101</th><td><code>len([])</code></td><td>計算外層元素數。參數為 「[]」。</td></tr><tr data-source-line="102"><th scope="row">102</th><td><code>len(x_x一1)</code></td><td>計算外層元素數。參數為 「x_x一1」。</td></tr><tr data-source-line="103"><th scope="row">103</th><td><code>x_x一1[0]</code></td><td>由 「x_x一1」 取 「0」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="104"><th scope="row">104</th><td><code>&quot;A&#x27;s&quot;[0]</code></td><td>由 「&quot;A&#x27;s&quot;」 取 「0」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="105"><th scope="row">105</th><td><code>&quot;A&#x27;s&quot;[0:2]</code></td><td>由 「&quot;A&#x27;s&quot;」 取 「0:2」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="106"><th scope="row">106</th><td><code>&quot;A&#x27;s&quot;[1:-1]</code></td><td>由 「&quot;A&#x27;s&quot;」 取 「1:-1」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="107"><th scope="row">107</th><td><code>len(x2)</code></td><td>計算外層元素數。參數為 「x2」。</td></tr><tr data-source-line="108"><th scope="row">108</th><td><code>x2[0]</code></td><td>由 「x2」 取 「0」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="109"><th scope="row">109</th><td><code>[2, 3][0]</code></td><td>由 「[2, 3]」 取 「0」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="110"><th scope="row">110</th><td><code>len(x3)</code></td><td>計算外層元素數。參數為 「x3」。</td></tr><tr data-source-line="111"><th scope="row">111</th><td><code>x3[0:2]</code></td><td>由 「x3」 取 「0:2」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="112"><th scope="row">112</th><td><code>x3[1:-1]</code></td><td>由 「x3」 取 「1:-1」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="113"><th scope="row">113</th><td><code>len(X1)</code></td><td>計算外層元素數。參數為 「X1」。</td></tr><tr data-source-line="114"><th scope="row">114</th><td><code>X1[1]</code></td><td>由 「X1」 取 「1」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="115"><th scope="row">115</th><td><code>X1[1][2]</code></td><td>由 「X1[1]」 取 「2」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="116"><th scope="row">116</th><td><code>L9[0]</code></td><td>由 「L9」 取 「0」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="117"><th scope="row">117</th><td><code>len(())</code></td><td>計算外層元素數。參數為 「()」。</td></tr><tr data-source-line="118"><th scope="row">118</th><td><code>x2 = (2, 3)</code></td><td>建立以逗號劃分成員的 tuple 「(2, 3)」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="119"><th scope="row">119</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="120"><th scope="row">120</th><td><code>type(x2)</code></td><td>查 Python 型別。參數為 「x2」。</td></tr><tr data-source-line="121"><th scope="row">121</th><td><code>len(x2)</code></td><td>計算外層元素數。參數為 「x2」。</td></tr><tr data-source-line="122"><th scope="row">122</th><td><code>x3 = (&quot;第一&quot;, &quot;B&quot;, &quot;第一&quot;, &quot;B&quot;)</code></td><td>建立以逗號劃分成員的 tuple 「(&#x27;第一&#x27;, &#x27;B&#x27;, &#x27;第一&#x27;, &#x27;B&#x27;)」，將結果綁定到或寫入 「x3」。</td></tr><tr data-source-line="123"><th scope="row">123</th><td><code>x3</code></td><td>在互動介面查看物件 「x3」 的目前值。</td></tr><tr data-source-line="124"><th scope="row">124</th><td><code>type(x3)</code></td><td>查 Python 型別。參數為 「x3」。</td></tr><tr data-source-line="125"><th scope="row">125</th><td><code>len(x3)</code></td><td>計算外層元素數。參數為 「x3」。</td></tr><tr data-source-line="126"><th scope="row">126</th><td><code>X1 = ((1, 2, 3), (4, 5, 7))</code></td><td>建立以逗號劃分成員的 tuple 「((1, 2, 3), (4, 5, 7))」，將結果綁定到或寫入 「X1」。</td></tr><tr data-source-line="127"><th scope="row">127</th><td><code>X1</code></td><td>在互動介面查看物件 「X1」 的目前值。</td></tr><tr data-source-line="128"><th scope="row">128</th><td><code>type(X1)</code></td><td>查 Python 型別。參數為 「X1」。</td></tr><tr data-source-line="129"><th scope="row">129</th><td><code>len(X1)</code></td><td>計算外層元素數。參數為 「X1」。</td></tr><tr data-source-line="130"><th scope="row">130</th><td><code>L10 = (2, x2, x3, L9)</code></td><td>建立以逗號劃分成員的 tuple 「(2, x2, x3, L9)」，將結果綁定到或寫入 「L10」。</td></tr><tr data-source-line="131"><th scope="row">131</th><td><code>L10</code></td><td>在互動介面查看物件 「L10」 的目前值。</td></tr><tr data-source-line="132"><th scope="row">132</th><td><code>type(L10)</code></td><td>查 Python 型別。參數為 「L10」。</td></tr><tr data-source-line="133"><th scope="row">133</th><td><code>len(L10)</code></td><td>計算外層元素數。參數為 「L10」。</td></tr><tr data-source-line="134"><th scope="row">134</th><td><code>L9 = [1, L10]</code></td><td>建立可更新且保留順序的串列 「[1, L10]」，將結果綁定到或寫入 「L9」。</td></tr><tr data-source-line="135"><th scope="row">135</th><td><code>L10 = (L9, L10) ##整個tuple物件仍可以改變(不可改變的是元素內容值)</code></td><td>建立以逗號劃分成員的 tuple 「(L9, L10)」，將結果綁定到或寫入 「L10」。</td></tr><tr data-source-line="136"><th scope="row">136</th><td><code>L10</code></td><td>在互動介面查看物件 「L10」 的目前值。</td></tr><tr data-source-line="137"><th scope="row">137</th><td><code>L9[0]</code></td><td>由 「L9」 取 「0」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="138"><th scope="row">138</th><td><code>L9[0] = 2</code></td><td>使用 「2」 這個 int 常值，將結果綁定到或寫入 「L9[0]」。</td></tr><tr data-source-line="139"><th scope="row">139</th><td><code>L9[0]</code></td><td>由 「L9」 取 「0」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="140"><th scope="row">140</th><td><code>L9[1][3][3]</code></td><td>由 「L9[1][3]」 取 「3」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="141"><th scope="row">141</th><td><code>L10[0] = 1 </code></td><td>使用 「1」 這個 int 常值，將結果綁定到或寫入 「L10[0]」。</td></tr><tr data-source-line="155"><th scope="row">155</th><td><code>x3 = {&quot;first&quot;:&quot;第一&quot;, &quot;第二&quot;:&quot;B&quot;, &quot;third&quot;:&quot;第一&quot;, &quot;第四&quot;:&quot;B&quot;}</code></td><td>建立按鍵配值的字典 「{&#x27;first&#x27;: &#x27;第一&#x27;, &#x27;第二&#x27;: &#x27;B&#x27;, &#x27;third&#x27;: &#x27;第一&#x27;, &#x27;第四&#x27;: &#x27;B&#x27;}」，將結果綁定到或寫入 「x3」。</td></tr><tr data-source-line="156"><th scope="row">156</th><td><code>x3</code></td><td>在互動介面查看物件 「x3」 的目前值。</td></tr><tr data-source-line="157"><th scope="row">157</th><td><code>type(x3)</code></td><td>查 Python 型別。參數為 「x3」。</td></tr><tr data-source-line="158"><th scope="row">158</th><td><code>len(x3)</code></td><td>計算外層元素數。參數為 「x3」。</td></tr><tr data-source-line="159"><th scope="row">159</th><td><code>x3[&quot;first&quot;]</code></td><td>由 「x3」 取 「&#x27;first&#x27;」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="160"><th scope="row">160</th><td><code>dict1 = {&quot;Lin&quot;:99, &quot;Chen&quot;:60, &quot;Lee&quot;:0, &quot;Wu&quot;:60}</code></td><td>建立按鍵配值的字典 「{&#x27;Lin&#x27;: 99, &#x27;Chen&#x27;: 60, &#x27;Lee&#x27;: 0, &#x27;Wu&#x27;: 60}」，將結果綁定到或寫入 「dict1」。</td></tr><tr data-source-line="161"><th scope="row">161</th><td><code>dict1</code></td><td>在互動介面查看物件 「dict1」 的目前值。</td></tr><tr data-source-line="162"><th scope="row">162</th><td><code>type(dict1)</code></td><td>查 Python 型別。參數為 「dict1」。</td></tr><tr data-source-line="163"><th scope="row">163</th><td><code>len(dict1)</code></td><td>計算外層元素數。參數為 「dict1」。</td></tr><tr data-source-line="164"><th scope="row">164</th><td><code>dict2 = {2001:&quot;A&quot;, 2002:&quot;AA&quot;}</code></td><td>建立按鍵配值的字典 「{2001: &#x27;A&#x27;, 2002: &#x27;AA&#x27;}」，將結果綁定到或寫入 「dict2」。</td></tr><tr data-source-line="165"><th scope="row">165</th><td><code>dict2</code></td><td>在互動介面查看物件 「dict2」 的目前值。</td></tr><tr data-source-line="166"><th scope="row">166</th><td><code>type(dict2)</code></td><td>查 Python 型別。參數為 「dict2」。</td></tr><tr data-source-line="167"><th scope="row">167</th><td><code>len(dict2)</code></td><td>計算外層元素數。參數為 「dict2」。</td></tr><tr data-source-line="168"><th scope="row">168</th><td><code>dict2[2001]</code></td><td>由 「dict2」 取 「2001」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="169"><th scope="row">169</th><td><code>dict3 = {2001:&quot;A&quot;, &quot;Lin&quot;:99, 2002:60, &quot;Chen&quot;:&quot;AA&quot;, 1.2:L9[1][3][3]}</code></td><td>建立按鍵配值的字典 「{2001: &#x27;A&#x27;, &#x27;Lin&#x27;: 99, 2002: 60, &#x27;Chen&#x27;: &#x27;AA&#x27;, 1.2: L9[1][3][3]}」，將結果綁定到或寫入 「dict3」。</td></tr><tr data-source-line="170"><th scope="row">170</th><td><code>dict3</code></td><td>在互動介面查看物件 「dict3」 的目前值。</td></tr><tr data-source-line="171"><th scope="row">171</th><td><code>type(dict3)</code></td><td>查 Python 型別。參數為 「dict3」。</td></tr><tr data-source-line="172"><th scope="row">172</th><td><code>len(dict3)</code></td><td>計算外層元素數。參數為 「dict3」。</td></tr><tr data-source-line="173"><th scope="row">173</th><td><code>dict3[1.2]</code></td><td>由 「dict3」 取 「1.2」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="174"><th scope="row">174</th><td><code>dict3[&quot;Lin&quot;]</code></td><td>由 「dict3」 取 「&#x27;Lin&#x27;」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="175"><th scope="row">175</th><td><code>dict3[&quot;Lin&quot;] = dict1</code></td><td>在互動介面查看物件 「dict1」 的目前值，將結果綁定到或寫入 「dict3[&#x27;Lin&#x27;]」。</td></tr><tr data-source-line="176"><th scope="row">176</th><td><code>dict3</code></td><td>在互動介面查看物件 「dict3」 的目前值。</td></tr><tr data-source-line="177"><th scope="row">177</th><td><code>dict3[1] ##會出現錯誤(因為沒有名為1的key，又不可以整數形式取出元素)</code></td><td>查鍵 1。此字典未定義鍵 1，會出現 KeyError。整數若本來就是鍵，可以用來查值。</td></tr><tr data-source-line="190"><th scope="row">190</th><td><code>x2 = {2, 3}</code></td><td>建立成員會去重的集合 「{2, 3}」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="191"><th scope="row">191</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="192"><th scope="row">192</th><td><code>type(x2)</code></td><td>查 Python 型別。參數為 「x2」。</td></tr><tr data-source-line="193"><th scope="row">193</th><td><code>len(x2)</code></td><td>計算外層元素數。參數為 「x2」。</td></tr><tr data-source-line="194"><th scope="row">194</th><td><code>x3 = {&quot;第一&quot;, &quot;B&quot;, &quot;第一&quot;, &quot;B&quot;} ##x3中的重複元素會被自動刪除</code></td><td>建立成員會去重的集合 「{&#x27;第一&#x27;, &#x27;B&#x27;, &#x27;第一&#x27;, &#x27;B&#x27;}」，將結果綁定到或寫入 「x3」。</td></tr><tr data-source-line="195"><th scope="row">195</th><td><code>x3</code></td><td>在互動介面查看物件 「x3」 的目前值。</td></tr><tr data-source-line="196"><th scope="row">196</th><td><code>type(x3)</code></td><td>查 Python 型別。參數為 「x3」。</td></tr><tr data-source-line="197"><th scope="row">197</th><td><code>len(x3)</code></td><td>計算外層元素數。參數為 「x3」。</td></tr><tr data-source-line="198"><th scope="row">198</th><td><code>X1 = {(1, 2, 3), (4, 5, 7)}</code></td><td>建立成員會去重的集合 「{(1, 2, 3), (4, 5, 7)}」，將結果綁定到或寫入 「X1」。</td></tr><tr data-source-line="199"><th scope="row">199</th><td><code>X1</code></td><td>在互動介面查看物件 「X1」 的目前值。</td></tr><tr data-source-line="200"><th scope="row">200</th><td><code>type(X1)</code></td><td>查 Python 型別。參數為 「X1」。</td></tr><tr data-source-line="201"><th scope="row">201</th><td><code>len(X1)</code></td><td>計算外層元素數。參數為 「X1」。</td></tr><tr data-source-line="202"><th scope="row">202</th><td><code>type(type(X1)) ##type也是一種類型的物件</code></td><td>查 Python 型別。參數為 「type(X1)」。</td></tr><tr data-source-line="203"><th scope="row">203</th><td><code>X1 = {[1, 2, 3], [4, 5, 7]} ##會出現錯誤</code></td><td>嘗試把 list 作為集合成員。list 不能雜湊，會得到 TypeError，可改用 tuple 當巢狀成員。</td></tr></tbody>
+        </table>
+        <details class="appendix-raw"><summary>查看所對應原始碼與註解</summary><pre tabindex="0"><code>#############################################################
+#                                                           #
+# 在Python中，若想了解某函數的使用語法，可用help函數(與R相  #
+#  同。?在R中可使用，但Python中不可使用)；在載入程式套件後  #
+#  ，help函數之結果將新增該載入套件中的函數(與R相同)        #
+#                                                           #
+#############################################################
+
+## 例69(Python範例1)：
+
+## 想知道abs函數如何使用
+help(abs)
+
+
+#############################################################
+#                                                           #
+# Python亦為物件導向為主的程式語言(OOP)。若想在Python中建立 #
+#  1個物件，可輸入名稱=物件值(與R相同。名稱&lt;-物件值 或      #
+#  物件值-&gt;名稱的語法在R中可使用，但Python中不可使用)       #
+#                                                           #
+#############################################################
+
+## 例69(Python範例1，續1)：
+x1 = 2 
+x1
+
+
+#############################################################
+#                                                           #
+# 從正確性角度而言，Python中物件的命名原則與R不同的地方有   #
+#  名稱中不可以有. (Python中.可能作為模組與函數或物件與函數 #
+#   的連結；又相對於Google’s R Style Guide中偏好.甚於_)     #
+#  Python的保留字(若輸入，Python會自動以黃色表示)較R多。例  #
+#   如for、if、else、next、break、while、in…等R的保留字亦為 #
+#   Python的保留字，而以下文字在Python中為保留字，但在R中不 #
+#   是：and、elif、global、or、del、assert、pass、from、    #
+#   except、import、not、class、raise、continue、finally、  #
+#   is、return、yield、def、lambda等                        #
+#                                                           #
+# 相對於R中常以向量與矩陣類型物件連結資料，Python中的物件類 #
+#  型並無向量與矩陣，而是以數值與字串等兩大類為基礎，另包括 #
+#  多個物件集合而成的類型；具體而言，Python中的物件類型主要 #
+#  包括 int(整數，為數值大類)、 float(浮點數，為數值大類)、 #
+#  str(字串，為字串大類)、list(串列，為多個物件集合而成的類 #
+#  型，以下物件類型亦同)、tuple、dict、set、file等；可使用  #
+#  type函數查詢物件的類型(相當於R的class函數)               #
+#                                                           #
+#############################################################
+
+## 例69(Python範例1，續2)：
+type(x1) ##輸入指令時函數名稱會自動以紫色表示(R無)
+type(1.2)
+x_x一1 = &quot;A&#x27;s&quot; ##Python中&quot; &quot;與&#x27; &#x27;相同，但不可以是““(R亦同)；輸入文字時文字會自動以綠色表示(R無)
+x_x一1
+type(x_x一1)
+&#x27;A&quot;s&#x27; 
+&#x27;A\&#x27;s&#x27; ##單引號中若要內含單引號需加\(R無)
+&quot;A\&quot;s&quot; ##雙引號中若要內含雙引號需加\(R無) 
+
+
+#############################################################
+#                                                           #
+# 在Python中，以中括弧建立串列(R必須以list函數建立)；串列中 #
+#  的元素可為其他類型物件，但不擁有個別名稱；無元素名稱的向 #
+#  量與矩陣可以串列形式建立                                 #
+#                                                           #
+#############################################################
+
+## 例69(Python範例1，續3)：
+x2 = [2, 3]
+x2
+type(x2)
+x3 = [&quot;第一&quot;, &quot;B&quot;, &quot;第一&quot;, &quot;B&quot;]
+x3
+type(x3)
+X1 = [[1, 2, 3], [4, 5, 7]] ##相當於R的matrix(c(c(1, 2, 3), c(4, 5, 7)), 2, 3)
+X1
+type(X1)
+L9 = [2, x2, x3, X1] ##相當於R的list(x2, x3, X1)
+L9
+type(L9)
+
+
+#############################################################
+#                                                           #
+# 在Python中，以小括弧建立tuple類型物件。tuple類型物件(R無) #
+#  類似於串列，最大的不同在於tuple元素內容值不可改變        #
+#  (Immutable)，而串列元素內容值可以改變(Mutable)；在大程式 #
+#  中，若要確保物件元素內容在被某地方引用時不會被修改，則將 #
+#  物件設為tuple類型比串列合適                              #
+# 在Python中，可用len函數求算數值大類外的物件內的元素數目(  #
+#  相當於R的length函數)；以[…]從物件中取出部分元素，但以0為 #
+#  第1個元素，n-1為第n個元素 (R中n為第n個元素)；m:n代表第   #
+#  m+1到第n個(R中的m:n代表第m到第n個)元素；-n代表倒數(R中的 #
+#  -n代表去除)第n個元素；字串類型的物件的元素為字元(R中無此 #
+#  特性)                                                    #
+#                                                           #
+#############################################################
+
+## 例69(Python範例1，續4)：
+len([])
+len(x_x一1)
+x_x一1[0]
+&quot;A&#x27;s&quot;[0]
+&quot;A&#x27;s&quot;[0:2]
+&quot;A&#x27;s&quot;[1:-1]
+len(x2)
+x2[0]
+[2, 3][0]
+len(x3)
+x3[0:2]
+x3[1:-1]
+len(X1)
+X1[1]
+X1[1][2]
+L9[0]
+len(())
+x2 = (2, 3)
+x2
+type(x2)
+len(x2)
+x3 = (&quot;第一&quot;, &quot;B&quot;, &quot;第一&quot;, &quot;B&quot;)
+x3
+type(x3)
+len(x3)
+X1 = ((1, 2, 3), (4, 5, 7))
+X1
+type(X1)
+len(X1)
+L10 = (2, x2, x3, L9)
+L10
+type(L10)
+len(L10)
+L9 = [1, L10]
+L10 = (L9, L10) ##整個tuple物件仍可以改變(不可改變的是元素內容值)
+L10
+L9[0]
+L9[0] = 2
+L9[0]
+L9[1][3][3]
+L10[0] = 1 
+
+
+#############################################################
+#                                                           #
+# 在Python中，以大括弧建立dict類型物件。dict類型物件(R無)之 #
+#  元素形式為(key:元素值)，值可以改變，一個特色是dict內元素 #
+#  沒有順序性，且key不能重複，而以[…]從物件中取出元素時，須 #
+#  以[key]形式(前述類型物件元素有順序但不擁有個別名稱，因此 #
+#  必須以整數形式取出)                                      #
+#                                                           #
+#############################################################
+
+## 例69(Python範例1，續5)：
+x3 = {&quot;first&quot;:&quot;第一&quot;, &quot;第二&quot;:&quot;B&quot;, &quot;third&quot;:&quot;第一&quot;, &quot;第四&quot;:&quot;B&quot;}
+x3
+type(x3)
+len(x3)
+x3[&quot;first&quot;]
+dict1 = {&quot;Lin&quot;:99, &quot;Chen&quot;:60, &quot;Lee&quot;:0, &quot;Wu&quot;:60}
+dict1
+type(dict1)
+len(dict1)
+dict2 = {2001:&quot;A&quot;, 2002:&quot;AA&quot;}
+dict2
+type(dict2)
+len(dict2)
+dict2[2001]
+dict3 = {2001:&quot;A&quot;, &quot;Lin&quot;:99, 2002:60, &quot;Chen&quot;:&quot;AA&quot;, 1.2:L9[1][3][3]}
+dict3
+type(dict3)
+len(dict3)
+dict3[1.2]
+dict3[&quot;Lin&quot;]
+dict3[&quot;Lin&quot;] = dict1
+dict3
+dict3[1] ##會出現錯誤(因為沒有名為1的key，又不可以整數形式取出元素)
+
+
+#############################################################
+#                                                           #
+# 在Python中，以大括弧建立set類型物件。set類型物件(R無)內的 #
+#  元素亦沒有順序性，但不可以重複；相對於list、tuple、dict  #
+#  的元素值均可為其他類型物件且可多層發展，set的元素不可是  #
+#  list與set ，且沒有多層發展與key的概念                    #
+#                                                           #
+#############################################################
+
+## 例69(Python範例1，續6)：
+x2 = {2, 3}
+x2
+type(x2)
+len(x2)
+x3 = {&quot;第一&quot;, &quot;B&quot;, &quot;第一&quot;, &quot;B&quot;} ##x3中的重複元素會被自動刪除
+x3
+type(x3)
+len(x3)
+X1 = {(1, 2, 3), (4, 5, 7)}
+X1
+type(X1)
+len(X1)
+type(type(X1)) ##type也是一種類型的物件
+X1 = {[1, 2, 3], [4, 5, 7]} ##會出現錯誤</code></pre></details>
+      </div>
+    </details>
+
+  <h3 id="intro-py-functions" class="article-heading">Python 常用函數練習｜運算、邏輯與資料結構</h3>
+  <p class="origin">PDF 第 44～50 頁 · 原稿 174～197</p>
+  <ul class="intro-steps">
+    <li><strong>匯入。</strong> <code>import operator as op</code> 後用 <code>op.add(2, 1.2)</code>，等同 <code>2 + 1.2</code>。<code>from operator import add as ad</code> 則呼叫 <code>ad(2, 1.2)</code>。外部套件安裝到哪個解譯環境，要和執行程式的環境一致。</li>
+    <li><strong>運算與數學。</strong> <code>5 / 2</code> 為 2.5，<code>5 // 2</code> 為 2，<code>5 % 2</code> 為 1。<code>**</code> 是乘方，Python 複數用 <code>j</code>。<code>math</code> 提供實數函數，<code>cmath</code> 用於複數。原稿分別示範取整、對數、次方、三角、雙曲、階乘等特殊函數及數學常數。<code>math.fsum()</code> 為浮點加總，<code>math.modf()</code> 拆出小數與整數部分。</li>
+    <li><strong>布林與集合。</strong> Python 的 <code>2 == (1, 2)</code> 為假。問是否為成員用 <code>2 in (1, 2)</code>。集合運算的交集、聯集、差集與對稱差分別是 <code>&amp;</code>、<code>|</code>、<code>-</code>、<code>^</code>。空集合用 <code>set()</code>。<code>all()</code> 與 <code>any()</code> 將多個真假值合成一個答案。</li>
+    <li><strong>索引與字串。</strong> <code>range(10, 142, 4)</code> 從 10 至 138。<code>"abcde"[0::3]</code> 得 <code>"ad"</code>，<code>"abcde"[-2::-2]</code> 得 <code>"db"</code>。<code>index()</code> 找不到時會出錯，<code>str.find()</code> 找不到回傳 −1，<code>count()</code> 找不到回傳 0。<code>split()</code> 切開字串、<code>join()</code> 接起來，<code>replace()</code> 產生替換後字串，<code>strip()</code> 清除兩端空白。</li>
+    <li><strong>原地修改。</strong> list 的 <code>append()</code> 加一個物件，<code>extend()</code> 展開另一組值後逐項新增，<code>pop()</code> 移除並回傳指定項目。tuple 無就地增刪方法。set 的 <code>remove()</code> 找不到時出錯，<code>discard()</code> 可略過。dict 的 <code>setdefault()</code> 依鍵取值並在缺鍵時新增預設值，<code>keys()</code>、<code>values()</code>、<code>items()</code> 分別讀鍵、值及配對。</li>
+  </ul>
+  <details class="appendix-file course-archive" id="code-source-03-2">
+      <summary><strong>程式碼 2｜運算、邏輯、字串及容器方法</strong><span>289 行逐行解說</span></summary>
+      <div class="appendix-detail">
+        <table class="appendix-lines" aria-label="程式碼 2｜運算、邏輯、字串及容器方法逐行解說">
+          <thead><tr><th scope="col">行</th><th scope="col">原行語句</th><th scope="col">解說</th></tr></thead>
+          <tbody><tr data-source-line="35"><th scope="row">35</th><td><code>x1 = 2</code></td><td>使用 「2」 這個 int 常值，將結果綁定到或寫入 「x1」。</td></tr><tr data-source-line="36"><th scope="row">36</th><td><code>x1 + 1.2</code></td><td>用 「x1」 與 「1.2」 相加或合併相容的序列。</td></tr><tr data-source-line="37"><th scope="row">37</th><td><code>1 + 1.2</code></td><td>用 「1」 與 「1.2」 相加或合併相容的序列。</td></tr><tr data-source-line="38"><th scope="row">38</th><td><code>(1.2 + 1j) - (3 - 4j) ##Python以j(R以i)為複數之虛部，1j不可省略1(與R相同)</code></td><td>用 「1.2 + 1j」 與 「3 - 4j」 相減或取差集。</td></tr><tr data-source-line="39"><th scope="row">39</th><td><code>from operator import add as ad</code></td><td>從 operator 匯入 add（別名 ad）。</td></tr><tr data-source-line="40"><th scope="row">40</th><td><code>ad(2, 1.2)</code></td><td>以已匯入的 add 別名相加。參數為 「2, 1.2」。</td></tr><tr data-source-line="41"><th scope="row">41</th><td><code>import operator</code></td><td>匯入 operator。</td></tr><tr data-source-line="42"><th scope="row">42</th><td><code>operator.add(2, 1.2) ##與2 + 1.2相同(sub(2, 1.2)與2 - 1.2相同)，但前者僅支援兩個物件相加</code></td><td>對 「operator」 執行 add，相加。參數為 「2, 1.2」。</td></tr><tr data-source-line="43"><th scope="row">43</th><td><code>import operator as op</code></td><td>匯入 operator 為 op。</td></tr><tr data-source-line="44"><th scope="row">44</th><td><code>op.add(x1, 1.2)</code></td><td>對 「op」 執行 add，相加。參數為 「x1, 1.2」。</td></tr><tr data-source-line="45"><th scope="row">45</th><td><code>2 + 1.2 + 1</code></td><td>用 「2 + 1.2」 與 「1」 相加或合併相容的序列。</td></tr><tr data-source-line="46"><th scope="row">46</th><td><code>op.add(op.add(2, 1.2), 1)</code></td><td>對 「op」 執行 add，相加。參數為 「op.add(2, 1.2), 1」。</td></tr><tr data-source-line="47"><th scope="row">47</th><td><code>op.add(1.2 + 1j, -(3 - 4j))</code></td><td>對 「op」 執行 add，相加。參數為 「1.2 + 1j, -(3 - 4j)」。</td></tr><tr data-source-line="48"><th scope="row">48</th><td><code>op.sub(1.2 + 1j, 3 - 4j)</code></td><td>對 「op」 執行 sub，相減。參數為 「1.2 + 1j, 3 - 4j」。</td></tr><tr data-source-line="49"><th scope="row">49</th><td><code>[2, 3] + 2 ##不支援不同類型物件相加(以下同，R可支援部分如向量加實數)，會出現錯誤</code></td><td>嘗試串列加整數，會得到 TypeError。若需逐項加 2，可使用串列生成式。</td></tr><tr data-source-line="52"><th scope="row">52</th><td><code>&quot;x&quot; + &quot;y&quot; ##Python中+亦可串接字串(R不可，R串接字串的方式為paste(&quot;x&quot;, &quot;y&quot;, sep = &quot;&quot;))</code></td><td>用 「&#x27;x&#x27;」 與 「&#x27;y&#x27;」 相加或合併相容的序列。</td></tr><tr data-source-line="53"><th scope="row">53</th><td><code>op.add(&quot;x&quot;, &quot;y&quot;) </code></td><td>對 「op」 執行 add，相加。參數為 「&#x27;x&#x27;, &#x27;y&#x27;」。</td></tr><tr data-source-line="55"><th scope="row">55</th><td><code>[1, 2] + [3, 4] ##Python中+亦可串接list</code></td><td>用 「[1, 2]」 與 「[3, 4]」 相加或合併相容的序列。</td></tr><tr data-source-line="56"><th scope="row">56</th><td><code>(1, 2) + (3, 4) ##Python中+亦可串接tuple</code></td><td>用 「(1, 2)」 與 「(3, 4)」 相加或合併相容的序列。</td></tr><tr data-source-line="58"><th scope="row">58</th><td><code>1*1.2</code></td><td>用 「1」 與 「1.2」 相乘或重複序列。</td></tr><tr data-source-line="59"><th scope="row">59</th><td><code>(1.2 + 1j) * (3 - 4j)</code></td><td>用 「1.2 + 1j」 與 「3 - 4j」 相乘或重複序列。</td></tr><tr data-source-line="60"><th scope="row">60</th><td><code>op.mul(1.2 + 1j, 3 - 4j)</code></td><td>對 「op」 執行 mul，相乘。參數為 「1.2 + 1j, 3 - 4j」。</td></tr><tr data-source-line="61"><th scope="row">61</th><td><code>2 * 1.2 * 2</code></td><td>用 「2 * 1.2」 與 「2」 相乘或重複序列。</td></tr><tr data-source-line="62"><th scope="row">62</th><td><code>op.mul(op.mul(2, 1.2), 2) ##mul(2, 1.2)與2 * 1.2相同，但前者僅支援兩個物件相乘</code></td><td>對 「op」 執行 mul，相乘。參數為 「op.mul(2, 1.2), 2」。</td></tr><tr data-source-line="64"><th scope="row">64</th><td><code>&quot;xy&quot; * 3 ##Python中*亦可重複字串(R不可，但可以paste(rep(&quot;xy&quot;, 3), sep = &quot;&quot;, collapse = &quot;&quot;)的方式處理</code></td><td>用 「&#x27;xy&#x27;」 與 「3」 相乘或重複序列。</td></tr><tr data-source-line="65"><th scope="row">65</th><td><code>op.mul(&quot;xy&quot;, 3)</code></td><td>對 「op」 執行 mul，相乘。參數為 「&#x27;xy&#x27;, 3」。</td></tr><tr data-source-line="66"><th scope="row">66</th><td><code>op.mul(3, &quot;xy&quot;)</code></td><td>對 「op」 執行 mul，相乘。參數為 「3, &#x27;xy&#x27;」。</td></tr><tr data-source-line="67"><th scope="row">67</th><td><code>&quot;xy&quot; * x1</code></td><td>用 「&#x27;xy&#x27;」 與 「x1」 相乘或重複序列。</td></tr><tr data-source-line="68"><th scope="row">68</th><td><code>op.mul(&quot;xy&quot;, x1) </code></td><td>對 「op」 執行 mul，相乘。參數為 「&#x27;xy&#x27;, x1」。</td></tr><tr data-source-line="70"><th scope="row">70</th><td><code>[1, 2] * 3 ##Python中*亦可重複list</code></td><td>用 「[1, 2]」 與 「3」 相乘或重複序列。</td></tr><tr data-source-line="71"><th scope="row">71</th><td><code>(1, 2) * 3 ##Python中*亦可重複tuple</code></td><td>用 「(1, 2)」 與 「3」 相乘或重複序列。</td></tr><tr data-source-line="74"><th scope="row">74</th><td><code>5/2</code></td><td>用 「5」 與 「2」 相除。</td></tr><tr data-source-line="75"><th scope="row">75</th><td><code>op.truediv(5, 2) ##truediv(5, 2)與5/2相同</code></td><td>對 「op」 執行 truediv，相除。參數為 「5, 2」。</td></tr><tr data-source-line="76"><th scope="row">76</th><td><code>(1.2 + 1j)/2</code></td><td>用 「1.2 + 1j」 與 「2」 相除。</td></tr><tr data-source-line="77"><th scope="row">77</th><td><code>5//2 ##//(或相同的floordiv函數)為整除取整數部分(R為%/%)</code></td><td>用 「5」 與 「2」 取向下整商。</td></tr><tr data-source-line="78"><th scope="row">78</th><td><code>op.floordiv(5, 2)</code></td><td>對 「op」 執行 floordiv，除後向下取整商。參數為 「5, 2」。</td></tr><tr data-source-line="79"><th scope="row">79</th><td><code>5%2 ##%(或相同的mod函數)為整除取餘數部分(R為%%)</code></td><td>用 「5」 與 「2」 取餘數。</td></tr><tr data-source-line="80"><th scope="row">80</th><td><code>op.mod(5, 2) </code></td><td>對 「op」 執行 mod，求餘數。參數為 「5, 2」。</td></tr><tr data-source-line="82"><th scope="row">82</th><td><code>1/0 ##Python不支援/0，會出現錯誤(R為無窮大Inf或NaN)</code></td><td>除數是 0，會得到 ZeroDivisionError。</td></tr><tr data-source-line="84"><th scope="row">84</th><td><code>(1.2 ** -1)</code></td><td>用 「1.2」 與 「-1」 取次方。</td></tr><tr data-source-line="85"><th scope="row">85</th><td><code>op.pow(1.2, -1) ##次方，但不支援複數(R為^且支援複數) </code></td><td>對 「op」 執行 pow，取次方。參數為 「1.2, -1」。</td></tr><tr data-source-line="90"><th scope="row">90</th><td><code>import math</code></td><td>匯入 math。</td></tr><tr data-source-line="91"><th scope="row">91</th><td><code>math.ceil(-3/2) ##大於等於該實數的最小整數(R為ceiling)</code></td><td>對 「math」 執行 ceil，向上取整。參數為 「-3 / 2」。</td></tr><tr data-source-line="92"><th scope="row">92</th><td><code>math.ceil([1.2, 3.4]) ##不支援多個物件集合而成的類型(以下同)，因此會出現錯誤</code></td><td>math.ceil 須接收單一實數，直接丟入 list 會得到 TypeError。</td></tr><tr data-source-line="94"><th scope="row">94</th><td><code>math.floor(-3/2) ##小於等於該實數的最大整數</code></td><td>對 「math」 執行 floor，向下取整。參數為 「-3 / 2」。</td></tr><tr data-source-line="96"><th scope="row">96</th><td><code>math.trunc(-3/2) ##傳回該實數的整數部分</code></td><td>對 「math」 執行 trunc，向零截斷小數部分。參數為 「-3 / 2」。</td></tr><tr data-source-line="98"><th scope="row">98</th><td><code>math.factorial(7) ##階乘函數</code></td><td>對 「math」 執行 factorial，求非負整數階乘。參數為 「7」。</td></tr><tr data-source-line="104"><th scope="row">104</th><td><code>math.exp(7) ##指數函數</code></td><td>對 「math」 執行 exp，求以 e 為底的指數。參數為 「7」。</td></tr><tr data-source-line="105"><th scope="row">105</th><td><code>import cmath</code></td><td>匯入 cmath。</td></tr><tr data-source-line="106"><th scope="row">106</th><td><code>cmath.exp(2 + 3j) #指數函數</code></td><td>對 「cmath」 執行 exp，求以 e 為底的指數。參數為 「2 + 3j」。</td></tr><tr data-source-line="108"><th scope="row">108</th><td><code>math.log(7) ##自然對數</code></td><td>對 「math」 執行 log，取對數。參數為 「7」。</td></tr><tr data-source-line="109"><th scope="row">109</th><td><code>cmath.log(2 + 3j) #自然對數</code></td><td>對 「cmath」 執行 log，取對數。參數為 「2 + 3j」。</td></tr><tr data-source-line="111"><th scope="row">111</th><td><code>math.log10(7) ##取以10為底的對數</code></td><td>對 「math」 執行 log10，取以 10 為底的對數。參數為 「7」。</td></tr><tr data-source-line="112"><th scope="row">112</th><td><code>cmath.log10(2 + 3j) #取以10為底的對數</code></td><td>對 「cmath」 執行 log10，取以 10 為底的對數。參數為 「2 + 3j」。</td></tr><tr data-source-line="114"><th scope="row">114</th><td><code>math.sqrt(7) #開根號</code></td><td>對 「math」 執行 sqrt，求平方根。參數為 「7」。</td></tr><tr data-source-line="115"><th scope="row">115</th><td><code>cmath.sqrt(2 + 3j) ##開根號</code></td><td>對 「cmath」 執行 sqrt，求平方根。參數為 「2 + 3j」。</td></tr><tr data-source-line="119"><th scope="row">119</th><td><code>math.log2(7) ##取以2為底的對數</code></td><td>對 「math」 執行 log2，取以 2 為底的對數。參數為 「7」。</td></tr><tr data-source-line="120"><th scope="row">120</th><td><code>math.log(7, 2) ##取以2為底的對數(較精確)(R為logb(7,2))</code></td><td>對 「math」 執行 log，取對數。參數為 「7, 2」。</td></tr><tr data-source-line="123"><th scope="row">123</th><td><code>math.pow(1.2, -1) ##次方；Unlike the built-in ** operator, </code></td><td>對 「math」 執行 pow，取次方。參數為 「1.2, -1」。</td></tr><tr data-source-line="127"><th scope="row">127</th><td><code>math.sin(7) ##取sine函數</code></td><td>對 「math」 執行 sin，由弧度求正弦。參數為 「7」。</td></tr><tr data-source-line="129"><th scope="row">129</th><td><code>math.acos(7) ##取arc-cosine函數</code></td><td>對 「math」 執行 acos，求反餘弦的弧度。參數為 「7」。</td></tr><tr data-source-line="132"><th scope="row">132</th><td><code>math.tanh(7) ##取hyperbolic tangent函數</code></td><td>對 「math」 執行 tanh，求雙曲正切。參數為 「7」。</td></tr><tr data-source-line="134"><th scope="row">134</th><td><code>math.atanh(7) ##取hyperbolic arc-tangent函數</code></td><td>對 「math」 執行 atanh，求反雙曲正切。參數為 「7」。</td></tr><tr data-source-line="137"><th scope="row">137</th><td><code>math.gamma(7) ##取gamma函數</code></td><td>對 「math」 執行 gamma，求 Gamma 函數值。參數為 「7」。</td></tr><tr data-source-line="139"><th scope="row">139</th><td><code>math.lgamma(7) ##取log gamma函數</code></td><td>對 「math」 執行 lgamma，求 Gamma 絕對值的自然對數。參數為 「7」。</td></tr><tr data-source-line="143"><th scope="row">143</th><td><code>math.pi ##π(R為內建)</code></td><td>取得 「math」 的 pi 屬性。若是方法，須加括號才會執行。</td></tr><tr data-source-line="145"><th scope="row">145</th><td><code>math.e ##指數；math.exp(1)亦可求算且更精準</code></td><td>取得 「math」 的 e 屬性。若是方法，須加括號才會執行。</td></tr><tr data-source-line="147"><th scope="row">147</th><td><code>math.inf ##正無窮大(R以Inf表示)</code></td><td>取得 「math」 的 inf 屬性。若是方法，須加括號才會執行。</td></tr><tr data-source-line="149"><th scope="row">149</th><td><code>math.nan ##Not a Number(R以NaN表示)</code></td><td>取得 「math」 的 nan 屬性。若是方法，須加括號才會執行。</td></tr><tr data-source-line="152"><th scope="row">152</th><td><code>abs(-7) ##取絕對值</code></td><td>求絕對值或複數的模。參數為 「-7」。</td></tr><tr data-source-line="154"><th scope="row">154</th><td><code>divmod(5, 2) #整數與餘數</code></td><td>同時求整商與餘數。參數為 「5, 2」。</td></tr><tr data-source-line="156"><th scope="row">156</th><td><code>round(12.34, 1) ##四捨五入，第2個參數表示小數點第幾位；不支援複數</code></td><td>將數值捨入到指定小數位。參數為 「12.34, 1」。</td></tr><tr data-source-line="158"><th scope="row">158</th><td><code>sum((1, 2)) ##僅支援多個物件集合而成的類型；求算元素之總和</code></td><td>加總所有依序取出的元素。參數為 「(1, 2)」。</td></tr><tr data-source-line="159"><th scope="row">159</th><td><code>sum([1, 2, x1]) #僅支援多個物件集合而成的類型</code></td><td>加總所有依序取出的元素。參數為 「[1, 2, x1]」。</td></tr><tr data-source-line="160"><th scope="row">160</th><td><code>sum({1, 2, x1}) #僅支援多個物件集合而成的類型</code></td><td>加總所有依序取出的元素。參數為 「{1, 2, x1}」。</td></tr><tr data-source-line="161"><th scope="row">161</th><td><code>dict2 = {2001: &quot;A&quot;, 2002: &quot;AA&quot;}</code></td><td>建立按鍵配值的字典 「{2001: &#x27;A&#x27;, 2002: &#x27;AA&#x27;}」，將結果綁定到或寫入 「dict2」。</td></tr><tr data-source-line="162"><th scope="row">162</th><td><code>sum(dict2) ##求算的是key之總和</code></td><td>加總所有依序取出的元素。參數為 「dict2」。</td></tr><tr data-source-line="173"><th scope="row">173</th><td><code>x1 = 2</code></td><td>使用 「2」 這個 int 常值，將結果綁定到或寫入 「x1」。</td></tr><tr data-source-line="174"><th scope="row">174</th><td><code>x12 = x1&gt;1 ##&quot;&gt;&quot;表示&quot;大於&quot;</code></td><td>比較 「x1 &gt; 1」，判定是否大於，將結果綁定到或寫入 「x12」。</td></tr><tr data-source-line="175"><th scope="row">175</th><td><code>import operator as op</code></td><td>匯入 operator 為 op。</td></tr><tr data-source-line="176"><th scope="row">176</th><td><code>op.gt(x1, 1) ##與x1&gt;1相同(以下類似)</code></td><td>對 「op」 執行 gt，比較是否大於。參數為 「x1, 1」。</td></tr><tr data-source-line="177"><th scope="row">177</th><td><code>x12</code></td><td>在互動介面查看物件 「x12」 的目前值。</td></tr><tr data-source-line="178"><th scope="row">178</th><td><code>type(x12) </code></td><td>查 Python 型別。參數為 「x12」。</td></tr><tr data-source-line="180"><th scope="row">180</th><td><code>2 == 1</code></td><td>比較 「2 == 1」，判定是否相等。</td></tr><tr data-source-line="181"><th scope="row">181</th><td><code>op.eq(2, 1) #&quot;==&quot;表示&quot;等於&quot;</code></td><td>對 「op」 執行 eq，比較相等。參數為 「2, 1」。</td></tr><tr data-source-line="183"><th scope="row">183</th><td><code>2 == (1, 2) ##輸出&quot;2&quot;等於&quot;(1, 2)&quot;；並非以各個元素判斷</code></td><td>比較 「2 == (1, 2)」，判定是否相等。</td></tr><tr data-source-line="185"><th scope="row">185</th><td><code>x2 = {2, 3}</code></td><td>建立成員會去重的集合 「{2, 3}」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="186"><th scope="row">186</th><td><code>x2 == {1, 2}</code></td><td>比較 「x2 == {1, 2}」，判定是否相等。</td></tr><tr data-source-line="187"><th scope="row">187</th><td><code>x2 == {2, 3}</code></td><td>比較 「x2 == {2, 3}」，判定是否相等。</td></tr><tr data-source-line="188"><th scope="row">188</th><td><code>x2 == [2, 3]</code></td><td>比較 「x2 == [2, 3]」，判定是否相等。</td></tr><tr data-source-line="190"><th scope="row">190</th><td><code>2 &gt;= 1 ##&quot;&gt;=&quot;表示&quot;大於等於&quot;</code></td><td>比較 「2 &gt;= 1」，判定是否大於等於。</td></tr><tr data-source-line="191"><th scope="row">191</th><td><code>op.ge(2, 1)</code></td><td>對 「op」 執行 ge，比較是否大於等於。參數為 「2, 1」。</td></tr><tr data-source-line="192"><th scope="row">192</th><td><code>x2 != {2, 3} ##&quot;!=&quot;表示&quot;不等於&quot;</code></td><td>比較 「x2 != {2, 3}」，判定是否不等。</td></tr><tr data-source-line="193"><th scope="row">193</th><td><code>op.ne(x2, {2, 3}) </code></td><td>對 「op」 執行 ne，比較不相等。參數為 「x2, {2, 3}」。</td></tr><tr data-source-line="195"><th scope="row">195</th><td><code>2 &lt; 1</code></td><td>比較 「2 &lt; 1」，判定是否小於。</td></tr><tr data-source-line="196"><th scope="row">196</th><td><code>op.le(2, 1)</code></td><td>對 「op」 執行 le，比較是否小於等於。參數為 「2, 1」。</td></tr><tr data-source-line="197"><th scope="row">197</th><td><code>2 &lt;= 1</code></td><td>比較 「2 &lt;= 1」，判定是否小於等於。</td></tr><tr data-source-line="198"><th scope="row">198</th><td><code>op.le(2, 1)</code></td><td>對 「op」 執行 le，比較是否小於等於。參數為 「2, 1」。</td></tr><tr data-source-line="200"><th scope="row">200</th><td><code>&quot;xy&quot; &gt; &quot;x&quot; ##可運算</code></td><td>比較 「&#x27;xy&#x27; &gt; &#x27;x&#x27;」，判定是否大於。</td></tr><tr data-source-line="201"><th scope="row">201</th><td><code>[1, 2] &lt; [1, 2, 3] #可運算</code></td><td>比較 「[1, 2] &lt; [1, 2, 3]」，判定是否小於。</td></tr><tr data-source-line="202"><th scope="row">202</th><td><code>(1, 2, 3) &gt;= (1, 2) #可運算</code></td><td>比較 「(1, 2, 3) &gt;= (1, 2)」，判定是否大於等於。</td></tr><tr data-source-line="203"><th scope="row">203</th><td><code>x2 &lt;= {2, 3, 4} #可運算</code></td><td>比較 「x2 &lt;= {2, 3, 4}」，判定是否小於等於。</td></tr><tr data-source-line="204"><th scope="row">204</th><td><code>{&quot;Lin&quot;:99, &quot;Chen&quot;:60} != {&quot;Lee&quot;: 0, &quot;Wu&quot;:60} #可運算</code></td><td>比較 「{&#x27;Lin&#x27;: 99, &#x27;Chen&#x27;: 60} != {&#x27;Lee&#x27;: 0, &#x27;Wu&#x27;: 60}」，判定是否不等。</td></tr><tr data-source-line="207"><th scope="row">207</th><td><code>1 in (1, 2) ##1是否為(1, 2)的元素(R為%in%)</code></td><td>比較 「1 in (1, 2)」，判定是否為成員。</td></tr><tr data-source-line="209"><th scope="row">209</th><td><code>&quot;x&quot; in &quot;xy&quot;</code></td><td>比較 「&#x27;x&#x27; in &#x27;xy&#x27;」，判定是否為成員。</td></tr><tr data-source-line="210"><th scope="row">210</th><td><code>&quot;x&quot; in (&quot;xy&quot;)</code></td><td>比較 「&#x27;x&#x27; in &#x27;xy&#x27;」，判定是否為成員。</td></tr><tr data-source-line="211"><th scope="row">211</th><td><code>&quot;x&quot; in (1, &quot;xy&quot;)</code></td><td>比較 「&#x27;x&#x27; in (1, &#x27;xy&#x27;)」，判定是否為成員。</td></tr><tr data-source-line="212"><th scope="row">212</th><td><code>1 in [1, 2]</code></td><td>比較 「1 in [1, 2]」，判定是否為成員。</td></tr><tr data-source-line="213"><th scope="row">213</th><td><code>1 in {1, 2}</code></td><td>比較 「1 in {1, 2}」，判定是否為成員。</td></tr><tr data-source-line="214"><th scope="row">214</th><td><code>&quot;Lin&quot; in {&quot;Lin&quot;:99, &quot;Chen&quot;:60} ##注意in是作用在dict的key而非元素值上</code></td><td>比較 「&#x27;Lin&#x27; in {&#x27;Lin&#x27;: 99, &#x27;Chen&#x27;: 60}」，判定是否為成員。</td></tr><tr data-source-line="215"><th scope="row">215</th><td><code>99 in {&quot;Lin&quot;:99, &quot;Chen&quot;:60} #注意in是作用在dict的key而非元素值上</code></td><td>比較 「99 in {&#x27;Lin&#x27;: 99, &#x27;Chen&#x27;: 60}」，判定是否為成員。</td></tr><tr data-source-line="217"><th scope="row">217</th><td><code>x2.issubset({2, 3, 4}) ##等於x2 &lt;= {2, 3, 4}；僅支援集合字串類型物件；Python中的&quot;物件.函數名稱()&quot;相當於R中的&quot;函數名稱(物件)&quot;</code></td><td>對 「x2」 執行 issubset，檢查呼叫端是否為另一集合的子集合。參數為 「{2, 3, 4}」。</td></tr><tr data-source-line="218"><th scope="row">218</th><td><code>{2, 3}.issubset({2, 3, 4})</code></td><td>對 「{2, 3}」 執行 issubset，檢查呼叫端是否為另一集合的子集合。參數為 「{2, 3, 4}」。</td></tr><tr data-source-line="220"><th scope="row">220</th><td><code>{2, 3}.issuperset({2, 3, 4}) #等於{2, 3} &gt;= {2, 3, 4}；僅支援集合字串類型物件</code></td><td>對 「{2, 3}」 執行 issuperset，檢查呼叫端是否包含另一集合。參數為 「{2, 3, 4}」。</td></tr><tr data-source-line="222"><th scope="row">222</th><td><code>{2, 3} &amp; {1, 2}</code></td><td>用 「{2, 3}」 與 「{1, 2}」 取交集或逐位且。</td></tr><tr data-source-line="223"><th scope="row">223</th><td><code>{2, 3}.intersection({1, 2}) ##&quot;&amp;&quot;作為集合運算表示&quot;且&quot;；僅支援集合字串類型物件</code></td><td>對 「{2, 3}」 執行 intersection，取兩集合共同成員。參數為 「{1, 2}」。</td></tr><tr data-source-line="225"><th scope="row">225</th><td><code>{2, 3} | {1, 2}</code></td><td>用 「{2, 3}」 與 「{1, 2}」 取聯集或逐位或。</td></tr><tr data-source-line="226"><th scope="row">226</th><td><code>{2, 3}.union({1, 2}) ##&quot;|&quot;作為集合運算表示&quot;或&quot;；僅支援集合字串類型物件</code></td><td>對 「{2, 3}」 執行 union，合併兩集合的相異成員。參數為 「{1, 2}」。</td></tr><tr data-source-line="229"><th scope="row">229</th><td><code>{2, 3} - {1, 2} ##差集；僅支援集合字串類型物件</code></td><td>用 「{2, 3}」 與 「{1, 2}」 相減或取差集。</td></tr><tr data-source-line="230"><th scope="row">230</th><td><code>{2, 3}.difference({1, 2})</code></td><td>對 「{2, 3}」 執行 difference，取左集合有而右集合沒有的成員。參數為 「{1, 2}」。</td></tr><tr data-source-line="231"><th scope="row">231</th><td><code>{1, 2} - {2, 3} </code></td><td>用 「{1, 2}」 與 「{2, 3}」 相減或取差集。</td></tr><tr data-source-line="233"><th scope="row">233</th><td><code>x1 &gt; 1 and x1 &gt; 0</code></td><td>按短路規則求 「x1 &gt; 1 and x1 &gt; 0」，檢查條件是否都成立。</td></tr><tr data-source-line="234"><th scope="row">234</th><td><code>op.and_(x1 &gt; 1, x1 &gt; 0) ##and表示&quot;且&quot;</code></td><td>對 「op」 執行 and_，做逐位且，布林值時代表兩者均真。參數為 「x1 &gt; 1, x1 &gt; 0」。</td></tr><tr data-source-line="235"><th scope="row">235</th><td><code>x1 &gt; 1 or x1 &lt; 0</code></td><td>按短路規則求 「x1 &gt; 1 or x1 &lt; 0」，檢查條件是否至少一項成立。</td></tr><tr data-source-line="236"><th scope="row">236</th><td><code>op.or_(x1 &gt; 1, x1 &lt; 0) ##or表示&quot;或&quot;</code></td><td>對 「op」 執行 or_，做逐位或，布林值時代表至少一者為真。參數為 「x1 &gt; 1, x1 &lt; 0」。</td></tr><tr data-source-line="238"><th scope="row">238</th><td><code>&quot;and&quot;.isidentifier() ##檢查字串類型物件的字串是否為保留字</code></td><td>檢查字元形式會得到 True。and 仍是關鍵字，需用 keyword.iskeyword 判斷保留字。</td></tr><tr data-source-line="240"><th scope="row">240</th><td><code>&quot;aBc123&quot;.isalnum() ##檢查字串類型物件的字串是否為字母或數字</code></td><td>對 「&#x27;aBc123&#x27;」 執行 isalnum，檢查是否全為字母或數字字元且非空。</td></tr><tr data-source-line="242"><th scope="row">242</th><td><code>&quot;aBc123&quot;.isalpha() ##檢查字串類型物件的字串是否全為字母</code></td><td>對 「&#x27;aBc123&#x27;」 執行 isalpha，檢查是否全為字母字元且非空。</td></tr><tr data-source-line="244"><th scope="row">244</th><td><code>&quot;aBc123&quot;.isdigit() ##檢查字串類型物件的字串是否全為數字</code></td><td>對 「&#x27;aBc123&#x27;」 執行 isdigit，檢查是否全為數字字元且非空。</td></tr><tr data-source-line="246"><th scope="row">246</th><td><code>&quot;aBc123&quot;.isupper() ##檢查字串類型物件的字母部分是否全為大寫</code></td><td>對 「&#x27;aBc123&#x27;」 執行 isupper，檢查有大小寫的字元是否全為大寫。</td></tr><tr data-source-line="247"><th scope="row">247</th><td><code>&quot;ABC123&quot;.isupper() </code></td><td>對 「&#x27;ABC123&#x27;」 執行 isupper，檢查有大小寫的字元是否全為大寫。</td></tr><tr data-source-line="249"><th scope="row">249</th><td><code>&quot;aBc123&quot;.islower() ##檢查字串類型物件的字母部分是否全為小寫</code></td><td>對 「&#x27;aBc123&#x27;」 執行 islower，檢查有大小寫的字元是否全為小寫。</td></tr><tr data-source-line="250"><th scope="row">250</th><td><code>&quot;abc123&quot;.islower() </code></td><td>對 「&#x27;abc123&#x27;」 執行 islower，檢查有大小寫的字元是否全為小寫。</td></tr><tr data-source-line="253"><th scope="row">253</th><td><code>&quot;7 Eleven&quot;.istitle() ##檢查字串類型物件的英文字首是否均為大寫</code></td><td>對 「&#x27;7 Eleven&#x27;」 執行 istitle，檢查字母串是否都以大寫開頭且其餘為小寫。</td></tr><tr data-source-line="254"><th scope="row">254</th><td><code>&quot;7 and Eleven&quot;.istitle()</code></td><td>對 「&#x27;7 and Eleven&#x27;」 執行 istitle，檢查字母串是否都以大寫開頭且其餘為小寫。</td></tr><tr data-source-line="256"><th scope="row">256</th><td><code>&quot;7 Eleven&quot;.isspace() ##檢查字串類型物件是否均為空白</code></td><td>對 「&#x27;7 Eleven&#x27;」 執行 isspace，檢查非空字串是否全部為空白字元。</td></tr><tr data-source-line="257"><th scope="row">257</th><td><code>&quot;&quot;.isspace()</code></td><td>對 「&#x27;&#x27;」 執行 isspace，檢查非空字串是否全部為空白字元。</td></tr><tr data-source-line="258"><th scope="row">258</th><td><code>&quot; &quot;.isspace()</code></td><td>對 「&#x27; &#x27;」 執行 isspace，檢查非空字串是否全部為空白字元。</td></tr><tr data-source-line="269"><th scope="row">269</th><td><code>&quot;A&#x27;s&quot;[ :-1] ##&quot;:&quot;之前無數值表示從第1個元素開始取出(R不支援)</code></td><td>由 「&quot;A&#x27;s&quot;」 取 「:-1」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="270"><th scope="row">270</th><td><code>x3 = [&quot;第一&quot;, &quot;B&quot;, &quot;第一&quot;, &quot;B&quot;]</code></td><td>建立可更新且保留順序的串列 「[&#x27;第一&#x27;, &#x27;B&#x27;, &#x27;第一&#x27;, &#x27;B&#x27;]」，將結果綁定到或寫入 「x3」。</td></tr><tr data-source-line="271"><th scope="row">271</th><td><code>x3[ :-2] </code></td><td>由 「x3」 取 「:-2」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="273"><th scope="row">273</th><td><code>&quot;A&#x27;s&quot;[1: ] ##&quot;:&quot;之後無數值表示取出到最後(R不支援)</code></td><td>由 「&quot;A&#x27;s&quot;」 取 「1:」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="274"><th scope="row">274</th><td><code>x3[1: ] </code></td><td>由 「x3」 取 「1:」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="276"><th scope="row">276</th><td><code>&quot;A&#x27;s&quot;[ : ] ##&quot;:&quot;前後均無數值，表示取出全部元素(R不支援)</code></td><td>由 「&quot;A&#x27;s&quot;」 取 「:」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="277"><th scope="row">277</th><td><code>x3[ : ]</code></td><td>由 「x3」 取 「:」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="279"><th scope="row">279</th><td><code>&quot;abcde&quot;[0::3] ##&quot;::&quot;之前表示開始的元素，之後表示(正數往右，負數往左)跳幾個元素取出(R不支援)</code></td><td>由 「&#x27;abcde&#x27;」 取 「0::3」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="280"><th scope="row">280</th><td><code>x3[1::2]</code></td><td>由 「x3」 取 「1::2」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="281"><th scope="row">281</th><td><code>&quot;abcde&quot;[-2::-2] </code></td><td>由 「&#x27;abcde&#x27;」 取 「-2::-2」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="284"><th scope="row">284</th><td><code>x14T10 = range(10, 142, 4) ##產生1組sequence(類似R的seq函數)；3個參數分別為起始值、終止值(不包括)、增減量(必須為整數，預設為1)</code></td><td>建立整數序列，停止值排除。參數為 「10, 142, 4」，將結果綁定到或寫入 「x14T10」。</td></tr><tr data-source-line="285"><th scope="row">285</th><td><code>x14T10</code></td><td>在互動介面查看物件 「x14T10」 的目前值。</td></tr><tr data-source-line="286"><th scope="row">286</th><td><code>type(x14T10)</code></td><td>查 Python 型別。參數為 「x14T10」。</td></tr><tr data-source-line="287"><th scope="row">287</th><td><code>len(x14T10)</code></td><td>計算外層元素數。參數為 「x14T10」。</td></tr><tr data-source-line="288"><th scope="row">288</th><td><code>x14T10[0]</code></td><td>由 「x14T10」 取 「0」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="289"><th scope="row">289</th><td><code>x14T10[1]</code></td><td>由 「x14T10」 取 「1」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="290"><th scope="row">290</th><td><code>x14T10[-1]</code></td><td>由 「x14T10」 取 「-1」 指定的值。整數序列下標從 0 起，字典依鍵擷取。</td></tr><tr data-source-line="291"><th scope="row">291</th><td><code>x14T10[:-1]</code></td><td>由 「x14T10」 取 「:-1」 指定的值。切片使用開始、停止、步長，停止位置排除。</td></tr><tr data-source-line="292"><th scope="row">292</th><td><code>range(1, 14, 0.4) ##會出現錯誤 </code></td><td>range 需要整數步長，0.4 會得到 TypeError。</td></tr><tr data-source-line="294"><th scope="row">294</th><td><code>sorted(&quot;yx&quot;) ##排序(相當於R的sort函數)</code></td><td>排序後傳回新 list，保留原容器。參數為 「&#x27;yx&#x27;」。</td></tr><tr data-source-line="295"><th scope="row">295</th><td><code>sorted([2, 1])</code></td><td>排序後傳回新 list，保留原容器。參數為 「[2, 1]」。</td></tr><tr data-source-line="296"><th scope="row">296</th><td><code>sorted({1, 2}, reverse = True) ##reverse = False(注意不可以簡寫為F(R可以))為由小到大(預設)，= True為由大到小；物件類型為list</code></td><td>排序後傳回新 list，保留原容器。參數為 「{1, 2}, reverse=True」。</td></tr><tr data-source-line="297"><th scope="row">297</th><td><code>sorted({&quot;Lin&quot;:99, &quot;Chen&quot;:60}) ##dict的排序作用於key</code></td><td>排序後傳回新 list，保留原容器。參數為 「{&#x27;Lin&#x27;: 99, &#x27;Chen&#x27;: 60}」。</td></tr><tr data-source-line="298"><th scope="row">298</th><td><code>x2 = (2, 3)</code></td><td>建立以逗號劃分成員的 tuple 「(2, 3)」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="299"><th scope="row">299</th><td><code>sorted(x2)</code></td><td>排序後傳回新 list，保留原容器。參數為 「x2」。</td></tr><tr data-source-line="300"><th scope="row">300</th><td><code>type(sorted(x2)) ##物件類型為串列</code></td><td>查 Python 型別。參數為 「sorted(x2)」。</td></tr><tr data-source-line="301"><th scope="row">301</th><td><code>x2 = sorted(x2)</code></td><td>排序後傳回新 list，保留原容器。參數為 「x2」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="302"><th scope="row">302</th><td><code>x2 = (2, 3) ##不出現錯誤</code></td><td>建立以逗號劃分成員的 tuple 「(2, 3)」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="303"><th scope="row">303</th><td><code>x2[1] = sorted(x2) ##會出現錯誤</code></td><td>嘗試用索引修改 tuple，會得到 TypeError。可建立一個新 tuple。</td></tr><tr data-source-line="306"><th scope="row">306</th><td><code>x_x一1 = &quot;A&#x27;s&quot;</code></td><td>使用 「&quot;A&#x27;s&quot;」 這個 str 常值，將結果綁定到或寫入 「x_x一1」。</td></tr><tr data-source-line="307"><th scope="row">307</th><td><code>x_x一1.index(&quot;A&quot;) ##查看&quot;A&quot;在物件x_x一1中第一次出現的位置(類似R的regexpr或match函數)</code></td><td>對 「x_x一1」 執行 index，找第一個符合值的零起算索引，缺席時出錯。參數為 「&#x27;A&#x27;」。</td></tr><tr data-source-line="309"><th scope="row">309</th><td><code>&quot;A&#x27;s&quot;.index(&quot;A&quot;)</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 index，找第一個符合值的零起算索引，缺席時出錯。參數為 「&#x27;A&#x27;」。</td></tr><tr data-source-line="311"><th scope="row">311</th><td><code>(2, 3).index(3)</code></td><td>對 「(2, 3)」 執行 index，找第一個符合值的零起算索引，缺席時出錯。參數為 「3」。</td></tr><tr data-source-line="312"><th scope="row">312</th><td><code>x3.index(&quot;第一&quot;)</code></td><td>對 「x3」 執行 index，找第一個符合值的零起算索引，缺席時出錯。參數為 「&#x27;第一&#x27;」。</td></tr><tr data-source-line="313"><th scope="row">313</th><td><code>[&quot;第一&quot;, &quot;B&quot;,&quot;第一&quot;, &quot;B&quot;].index(&quot;第一&quot;)</code></td><td>對 「[&#x27;第一&#x27;, &#x27;B&#x27;, &#x27;第一&#x27;, &#x27;B&#x27;]」 執行 index，找第一個符合值的零起算索引，缺席時出錯。參數為 「&#x27;第一&#x27;」。</td></tr><tr data-source-line="314"><th scope="row">314</th><td><code>(2, (2, 3)).index((2, 3))</code></td><td>對 「(2, (2, 3))」 執行 index，找第一個符合值的零起算索引，缺席時出錯。參數為 「(2, 3)」。</td></tr><tr data-source-line="315"><th scope="row">315</th><td><code>(2, (2, 3)).index(3) ##若找尋不到會出現錯誤</code></td><td>只查這一層。3 藏在內層 tuple，外層查不到，得到 ValueError。</td></tr><tr data-source-line="317"><th scope="row">317</th><td><code>&quot;A&#x27;s&quot;.startswith(&quot;A&quot;)</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 startswith，檢查字串是否以指定內容開始。參數為 「&#x27;A&#x27;」。</td></tr><tr data-source-line="318"><th scope="row">318</th><td><code>&quot;A&#x27;s&quot;.startswith(&quot;A&quot;, 1) ##正向查看&quot;A&quot;在字串類型物件&quot;A&#x27;s&quot;的第幾個元素是否出現</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 startswith，檢查字串是否以指定內容開始。參數為 「&#x27;A&#x27;, 1」。</td></tr><tr data-source-line="321"><th scope="row">321</th><td><code>&quot;A&#x27;s&quot;.endswith(&quot;s&quot;) ##逆向查看&quot;s&quot;在字串類型物件&quot;A&#x27;s&quot;的第幾個元素是否出現</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 endswith，檢查字串是否以指定內容結束。參數為 「&#x27;s&#x27;」。</td></tr><tr data-source-line="323"><th scope="row">323</th><td><code>&quot;A&#x27;s&quot;.count(&quot;A&quot;) ##查看&quot;A&quot;在物件&quot;A&#x27;s&quot;中出現的次數；不支援無順序性的dict與set</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 count，計數相符項目，沒有時回傳 0。參數為 「&#x27;A&#x27;」。</td></tr><tr data-source-line="326"><th scope="row">326</th><td><code>(2, 3).count(3)</code></td><td>對 「(2, 3)」 執行 count，計數相符項目，沒有時回傳 0。參數為 「3」。</td></tr><tr data-source-line="327"><th scope="row">327</th><td><code>[&quot;第一&quot;, &quot;B&quot;,&quot;第一&quot;, &quot;B&quot;].count(&quot;第一&quot;)</code></td><td>對 「[&#x27;第一&#x27;, &#x27;B&#x27;, &#x27;第一&#x27;, &#x27;B&#x27;]」 執行 count，計數相符項目，沒有時回傳 0。參數為 「&#x27;第一&#x27;」。</td></tr><tr data-source-line="328"><th scope="row">328</th><td><code>(2,(2, 3)).count(3) ##若找尋不到不出現錯誤</code></td><td>只數最外層匹配的元素，3 藏在內層，回傳 0。</td></tr><tr data-source-line="330"><th scope="row">330</th><td><code>&quot;A&#x27;s&quot;.replace(&quot;A&quot;, &quot;B&quot;, 1) ##取代(類似於R的sub或gsub函數)</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 replace，依指定內容替換字串並回傳新值。參數為 「&#x27;A&#x27;, &#x27;B&#x27;, 1」。</td></tr><tr data-source-line="333"><th scope="row">333</th><td><code>&quot;A&#x27;s&quot;.find(&quot;s&quot;) ##尋找(類似於R中的grep函數)；僅支援字串類型物件</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 find，找第一個相符的位置，找不到回傳 −1。參數為 「&#x27;s&#x27;」。</td></tr><tr data-source-line="335"><th scope="row">335</th><td><code>&quot;A&#x27;s&quot;.split() ##將字串類型物件&quot;A&#x27;s&quot;以某字串為依據切割(相當於R的strsplit函數)；唯一參數的值(預設為空白)即為切割依據</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 split，按分隔符拆成串列。</td></tr><tr data-source-line="336"><th scope="row">336</th><td><code>&quot;A&#x27;s&quot;.split(&quot;&#x27;&quot;) ##切割後切割依據會消失</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 split，按分隔符拆成串列。參數為 「&quot;&#x27;&quot;」。</td></tr><tr data-source-line="338"><th scope="row">338</th><td><code>&quot;A&#x27;s&quot;.partition(&quot;&#x27;&quot;) ##將字串類型物件&quot;A&#x27;s&quot;以某字串為依據切割；切割後該切割依據為一個元素</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 partition，在第一次遇到分隔符處切分，回傳前段、分隔符、後段。參數為 「&quot;&#x27;&quot;」。</td></tr><tr data-source-line="341"><th scope="row">341</th><td><code>&quot;-&quot;.join([&quot;Year1999&quot;, &quot;12&quot;, &quot;31&quot;]) ##將字串類型物件&quot;-&quot;插入至[&quot;Year1999&quot;, &quot;12&quot;, &quot;31&quot;]物件的各元素(亦必須為字串)中間</code></td><td>對 「&#x27;-&#x27;」 執行 join，用呼叫端字串當分隔符接起各項。參數為 「[&#x27;Year1999&#x27;, &#x27;12&#x27;, &#x27;31&#x27;]」。</td></tr><tr data-source-line="343"><th scope="row">343</th><td><code>&quot;-&quot;.join((&quot;Year1999&quot;, &quot;12&quot;, &quot;31&quot;))</code></td><td>對 「&#x27;-&#x27;」 執行 join，用呼叫端字串當分隔符接起各項。參數為 「(&#x27;Year1999&#x27;, &#x27;12&#x27;, &#x27;31&#x27;)」。</td></tr><tr data-source-line="344"><th scope="row">344</th><td><code>&quot;-&quot;.join({&quot;Year1999&quot;, &quot;12&quot;, &quot;31&quot;}) </code></td><td>對 「&#x27;-&#x27;」 執行 join，用呼叫端字串當分隔符接起各項。參數為 「{&#x27;Year1999&#x27;, &#x27;12&#x27;, &#x27;31&#x27;}」。</td></tr><tr data-source-line="346"><th scope="row">346</th><td><code>&quot;aBc&quot;.capitalize() ##將字串類型物件的第一個字母轉為大寫；其餘轉為小寫</code></td><td>對 「&#x27;aBc&#x27;」 執行 capitalize，將字串首字元調整為大寫、其餘為小寫。</td></tr><tr data-source-line="348"><th scope="row">348</th><td><code>&quot;aBc&quot;.upper() ##將字串類型物件的字母全部轉為大寫</code></td><td>對 「&#x27;aBc&#x27;」 執行 upper，轉成大寫。</td></tr><tr data-source-line="350"><th scope="row">350</th><td><code>&quot;aBc&quot;.lower() ##將字串類型物件的字母全部轉為小寫</code></td><td>對 「&#x27;aBc&#x27;」 執行 lower，轉成小寫。</td></tr><tr data-source-line="352"><th scope="row">352</th><td><code>&quot;gEorge and mAry&quot;.title() ##將字串類型物件的每個單字的第一個字母轉為大寫；其餘轉為小寫</code></td><td>對 「&#x27;gEorge and mAry&#x27;」 執行 title，將各字詞改成標題式大小寫。</td></tr><tr data-source-line="354"><th scope="row">354</th><td><code>&quot;aN eGg&quot;.swapcase() ##將字串類型物件的大寫轉為小寫；小寫轉為大寫</code></td><td>對 「&#x27;aN eGg&#x27;」 執行 swapcase，互換大小寫。</td></tr><tr data-source-line="356"><th scope="row">356</th><td><code>&quot; George and Mary &quot;.strip() ##刪除字串類型物件的開頭與尾端的空白</code></td><td>對 「&#x27; George and Mary &#x27;」 執行 strip，清除兩端空白。</td></tr><tr data-source-line="359"><th scope="row">359</th><td><code>&quot; George and Mary &quot;.lstrip() ##刪除字串類型物件的開頭的空白</code></td><td>對 「&#x27; George and Mary &#x27;」 執行 lstrip，清除左端空白。</td></tr><tr data-source-line="361"><th scope="row">361</th><td><code>&quot; George and Mary &quot;.rstrip() ##刪除字串類型物件的尾端的空白</code></td><td>對 「&#x27; George and Mary &#x27;」 執行 rstrip，清除右端空白。</td></tr><tr data-source-line="363"><th scope="row">363</th><td><code>&quot;A&#x27;s&quot;.zfill(5) ##將字串類型物件靠右對齊，其餘字元補0到指定長度(參數的值)</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 zfill，在數值文字左側補零至指定寬度。參數為 「5」。</td></tr><tr data-source-line="365"><th scope="row">365</th><td><code>&quot;A&#x27;s&quot;.rjust(5, &quot;0&quot;) ##將字串類型物件靠右對齊，其餘字元補第2個參數的值到指定長度(第1個參數的值)</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 rjust，在左側填補到指定寬度。參數為 「5, &#x27;0&#x27;」。</td></tr><tr data-source-line="366"><th scope="row">366</th><td><code>&quot;A&#x27;s&quot;.rjust(5, &quot; &quot;) </code></td><td>對 「&quot;A&#x27;s&quot;」 執行 rjust，在左側填補到指定寬度。參數為 「5, &#x27; &#x27;」。</td></tr><tr data-source-line="368"><th scope="row">368</th><td><code>&quot;A&#x27;s&quot;.ljust(5, &quot; &quot;) ##將字串類型物件靠左對齊，其餘字元補第2個參數的值到指定長度(第1個參數的值)</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 ljust，在右側填補到指定寬度。參數為 「5, &#x27; &#x27;」。</td></tr><tr data-source-line="370"><th scope="row">370</th><td><code>&quot;A&#x27;s&quot;.center(5, &quot; &quot;) ##將字串類型物件置中對齊，其餘字元補第2個參數的值到指定長度(第1個參數的值)</code></td><td>對 「&quot;A&#x27;s&quot;」 執行 center，兩側填補至指定寬度，讓原文置中。參數為 「5, &#x27; &#x27;」。</td></tr><tr data-source-line="371"><th scope="row">371</th><td><code>&quot;A&#x27;s&quot;.center(6, &quot; &quot;) </code></td><td>對 「&quot;A&#x27;s&quot;」 執行 center，兩側填補至指定寬度，讓原文置中。參數為 「6, &#x27; &#x27;」。</td></tr><tr data-source-line="374"><th scope="row">374</th><td><code>x2 = [2, 3] </code></td><td>建立可更新且保留順序的串列 「[2, 3]」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="375"><th scope="row">375</th><td><code>x2.append(4) ##將串列類型物件尾端加入1個元素</code></td><td>對 「x2」 執行 append，將參數當作一個成員加到串列末端。參數為 「4」。</td></tr><tr data-source-line="376"><th scope="row">376</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="377"><th scope="row">377</th><td><code>x2.append(x2) ##加入元素不一定是數值或字串</code></td><td>將串列自身加為最後一個元素，形成自我參照。Python 會用 [...] 簡記循環。</td></tr><tr data-source-line="378"><th scope="row">378</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="379"><th scope="row">379</th><td><code>(2, 3).append(4) ##tuple類型物件不支援元素的改變</code></td><td>tuple 沒有 append，要建立新的 tuple 或先轉成可修改的 list。</td></tr><tr data-source-line="381"><th scope="row">381</th><td><code>x2 = [2, 3]</code></td><td>建立可更新且保留順序的串列 「[2, 3]」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="382"><th scope="row">382</th><td><code>x2.extend(x2) ##將串列類型物件尾端加入1組元素</code></td><td>對 「x2」 執行 extend，展開可迭代值，逐個加到串列末端。參數為 「x2」。</td></tr><tr data-source-line="383"><th scope="row">383</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="385"><th scope="row">385</th><td><code>x2 = [2, 3]</code></td><td>建立可更新且保留順序的串列 「[2, 3]」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="386"><th scope="row">386</th><td><code>x2.insert(0, 4)</code></td><td>對 「x2」 執行 insert，在指定位置前加入一個成員。參數為 「0, 4」。</td></tr><tr data-source-line="387"><th scope="row">387</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="388"><th scope="row">388</th><td><code>x2.insert(0, x2)</code></td><td>將串列自身的參照插入第 0 格，已有成員往後移。這個元素直接指回原串列。</td></tr><tr data-source-line="389"><th scope="row">389</th><td><code>x2 ##將串列類型物件的第幾個元素(第1個參數的值)插入1個元素(不一定是數值或字串)</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="391"><th scope="row">391</th><td><code>x2 = [2, 3]</code></td><td>建立可更新且保留順序的串列 「[2, 3]」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="392"><th scope="row">392</th><td><code>x2.remove(2) ##將串列類型物件的某1個元素去除</code></td><td>對 「x2」 執行 remove，刪除指定值，缺席時出錯。參數為 「2」。</td></tr><tr data-source-line="393"><th scope="row">393</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="394"><th scope="row">394</th><td><code>x2.remove(3)</code></td><td>對 「x2」 執行 remove，刪除指定值，缺席時出錯。參數為 「3」。</td></tr><tr data-source-line="395"><th scope="row">395</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="396"><th scope="row">396</th><td><code>X1 = [[1, 2, 3], [4, 5, 7]]</code></td><td>建立可更新且保留順序的串列 「[[1, 2, 3], [4, 5, 7]]」，將結果綁定到或寫入 「X1」。</td></tr><tr data-source-line="397"><th scope="row">397</th><td><code>X1.remove([1, 2, 3])</code></td><td>對 「X1」 執行 remove，刪除指定值，缺席時出錯。參數為 「[1, 2, 3]」。</td></tr><tr data-source-line="398"><th scope="row">398</th><td><code>X1</code></td><td>在互動介面查看物件 「X1」 的目前值。</td></tr><tr data-source-line="399"><th scope="row">399</th><td><code>x2 = {2, 3}</code></td><td>建立成員會去重的集合 「{2, 3}」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="400"><th scope="row">400</th><td><code>x2.remove(2) ##將set類型物件的某1個元素去除</code></td><td>對 「x2」 執行 remove，刪除指定值，缺席時出錯。參數為 「2」。</td></tr><tr data-source-line="401"><th scope="row">401</th><td><code>x2 </code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="402"><th scope="row">402</th><td><code>x2.remove(2) ##去除元素不存在時會出現錯誤</code></td><td>再次移除集合裡已不存在的 2，會出現 KeyError。若想安全略過可用 discard。</td></tr><tr data-source-line="405"><th scope="row">405</th><td><code>x2 = [2,3]</code></td><td>建立可更新且保留順序的串列 「[2, 3]」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="406"><th scope="row">406</th><td><code>x2.pop() ##將串列類型物件的某1個元素(參數的值，若為串列預設為最後1個元素)取出並從該物件中移除</code></td><td>對 「x2」 執行 pop，從容器移除一個成員並回傳。</td></tr><tr data-source-line="407"><th scope="row">407</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="408"><th scope="row">408</th><td><code>x1 = x2.pop(0)</code></td><td>對 「x2」 執行 pop，從容器移除一個成員並回傳。參數為 「0」，將結果綁定到或寫入 「x1」。</td></tr><tr data-source-line="409"><th scope="row">409</th><td><code>x1</code></td><td>在互動介面查看物件 「x1」 的目前值。</td></tr><tr data-source-line="410"><th scope="row">410</th><td><code>X1 = [[1, 2, 3], [4, 5, 7]]</code></td><td>建立可更新且保留順序的串列 「[[1, 2, 3], [4, 5, 7]]」，將結果綁定到或寫入 「X1」。</td></tr><tr data-source-line="411"><th scope="row">411</th><td><code>X1.pop(0)</code></td><td>對 「X1」 執行 pop，從容器移除一個成員並回傳。參數為 「0」。</td></tr><tr data-source-line="412"><th scope="row">412</th><td><code>X1 </code></td><td>在互動介面查看物件 「X1」 的目前值。</td></tr><tr data-source-line="413"><th scope="row">413</th><td><code>x2 = {2, 3}</code></td><td>建立成員會去重的集合 「{2, 3}」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="414"><th scope="row">414</th><td><code>x2.pop() ##將set類型物件的某1個元素取出</code></td><td>對 「x2」 執行 pop，從容器移除一個成員並回傳。</td></tr><tr data-source-line="415"><th scope="row">415</th><td><code>x2 </code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="416"><th scope="row">416</th><td><code>dict2 = {2001: &quot;A&quot;, 2002: &quot;AA&quot;}</code></td><td>建立按鍵配值的字典 「{2001: &#x27;A&#x27;, 2002: &#x27;AA&#x27;}」，將結果綁定到或寫入 「dict2」。</td></tr><tr data-source-line="417"><th scope="row">417</th><td><code>dict2.pop(2001) ##將dict類型物件的某1個元素取出</code></td><td>對 「dict2」 執行 pop，從容器移除一個成員並回傳。參數為 「2001」。</td></tr><tr data-source-line="418"><th scope="row">418</th><td><code>dict2 </code></td><td>在互動介面查看物件 「dict2」 的目前值。</td></tr><tr data-source-line="420"><th scope="row">420</th><td><code>x2 = [2, 3]</code></td><td>建立可更新且保留順序的串列 「[2, 3]」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="421"><th scope="row">421</th><td><code>x2.sort(reverse = True) ##將串列類型物件排序(相當於R的sort函數)</code></td><td>對 「x2」 執行 sort，就地排序串列，回傳 None。參數為 「reverse=True」。</td></tr><tr data-source-line="422"><th scope="row">422</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="423"><th scope="row">423</th><td><code>x2.sort()</code></td><td>對 「x2」 執行 sort，就地排序串列，回傳 None。</td></tr><tr data-source-line="424"><th scope="row">424</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="426"><th scope="row">426</th><td><code>x2.reverse ##將串列類型物件倒置排序(等於x2.sort(reverse = True)；相當於R的rev函數)</code></td><td>取得 reverse 方法本身，未呼叫，所以沒改變排列。呼叫 x2.reverse() 才反轉目前順序。</td></tr><tr data-source-line="428"><th scope="row">428</th><td><code>x2 = [2, 3] </code></td><td>建立可更新且保留順序的串列 「[2, 3]」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="429"><th scope="row">429</th><td><code>x2copy = x2.copy() ##複製串列類型物件為另一物件</code></td><td>對 「x2」 執行 copy，取得外層淺層副本，將結果綁定到或寫入 「x2copy」。</td></tr><tr data-source-line="430"><th scope="row">430</th><td><code>x2copy </code></td><td>在互動介面查看物件 「x2copy」 的目前值。</td></tr><tr data-source-line="431"><th scope="row">431</th><td><code>dict2 = {2001: &quot;A&quot;, 2002: &quot;AA&quot;}</code></td><td>建立按鍵配值的字典 「{2001: &#x27;A&#x27;, 2002: &#x27;AA&#x27;}」，將結果綁定到或寫入 「dict2」。</td></tr><tr data-source-line="432"><th scope="row">432</th><td><code>dict2copy = dict2.copy() ##複製dict類型物件為另一物件</code></td><td>對 「dict2」 執行 copy，取得外層淺層副本，將結果綁定到或寫入 「dict2copy」。</td></tr><tr data-source-line="433"><th scope="row">433</th><td><code>dict2copy</code></td><td>在互動介面查看物件 「dict2copy」 的目前值。</td></tr><tr data-source-line="435"><th scope="row">435</th><td><code>x2copy.clear() ##清除串列類型物件內所有元素</code></td><td>對 「x2copy」 執行 clear，就地清空容器。</td></tr><tr data-source-line="436"><th scope="row">436</th><td><code>x2copy</code></td><td>在互動介面查看物件 「x2copy」 的目前值。</td></tr><tr data-source-line="437"><th scope="row">437</th><td><code>x2 = {2, 3}</code></td><td>建立成員會去重的集合 「{2, 3}」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="438"><th scope="row">438</th><td><code>x2.clear() ##清除set類型物件內所有元素</code></td><td>對 「x2」 執行 clear，就地清空容器。</td></tr><tr data-source-line="439"><th scope="row">439</th><td><code>x2 </code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="440"><th scope="row">440</th><td><code>dict2copy.clear() ##清除dict類型物件內所有元素</code></td><td>對 「dict2copy」 執行 clear，就地清空容器。</td></tr><tr data-source-line="441"><th scope="row">441</th><td><code>dict2copy </code></td><td>在互動介面查看物件 「dict2copy」 的目前值。</td></tr><tr data-source-line="444"><th scope="row">444</th><td><code>x2 = {2, 3}</code></td><td>建立成員會去重的集合 「{2, 3}」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="445"><th scope="row">445</th><td><code>x2.add(4) ##將set類型物件加入1個元素</code></td><td>對 「x2」 執行 add，加入集合成員，已存在的值不增加第二份。參數為 「4」。</td></tr><tr data-source-line="446"><th scope="row">446</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="447"><th scope="row">447</th><td><code>x2.add((2, 3)) ##加入元素不一定是數值或字串</code></td><td>對 「x2」 執行 add，加入集合成員，已存在的值不增加第二份。參數為 「(2, 3)」。</td></tr><tr data-source-line="448"><th scope="row">448</th><td><code>x2 </code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="450"><th scope="row">450</th><td><code>x2 = {2, 3}</code></td><td>建立成員會去重的集合 「{2, 3}」，將結果綁定到或寫入 「x2」。</td></tr><tr data-source-line="451"><th scope="row">451</th><td><code>x2.discard(2) ##與remove類似，將set類型物件的某1個元素去除</code></td><td>對 「x2」 執行 discard，從集合移除指定成員，缺席時略過。參數為 「2」。</td></tr><tr data-source-line="452"><th scope="row">452</th><td><code>x2</code></td><td>在互動介面查看物件 「x2」 的目前值。</td></tr><tr data-source-line="453"><th scope="row">453</th><td><code>x2.discard(2) ##去除元素不存在時不出現錯誤</code></td><td>對 「x2」 執行 discard，從集合移除指定成員，缺席時略過。參數為 「2」。</td></tr><tr data-source-line="455"><th scope="row">455</th><td><code>dict1 = dict.fromkeys({&quot;Lin&quot;, &quot;Chen&quot;, &quot;Lee&quot;}) ##從set(tuple與串列亦可，內含keys)建構一個新dict類型物件</code></td><td>對 「dict」 執行 fromkeys，用提供的鍵建立字典，每鍵配同一個預設值。參數為 「{&#x27;Lin&#x27;, &#x27;Chen&#x27;, &#x27;Lee&#x27;}」，將結果綁定到或寫入 「dict1」。</td></tr><tr data-source-line="456"><th scope="row">456</th><td><code>dict1 </code></td><td>在互動介面查看物件 「dict1」 的目前值。</td></tr><tr data-source-line="458"><th scope="row">458</th><td><code>dict1[&quot;Lin&quot;] = 99</code></td><td>使用 「99」 這個 int 常值，將結果綁定到或寫入 「dict1[&#x27;Lin&#x27;]」。</td></tr><tr data-source-line="459"><th scope="row">459</th><td><code>dict1[&quot;Chen&quot;] = 60</code></td><td>使用 「60」 這個 int 常值，將結果綁定到或寫入 「dict1[&#x27;Chen&#x27;]」。</td></tr><tr data-source-line="460"><th scope="row">460</th><td><code>dict1[&quot;Lee&quot;] = 0</code></td><td>使用 「0」 這個 int 常值，將結果綁定到或寫入 「dict1[&#x27;Lee&#x27;]」。</td></tr><tr data-source-line="461"><th scope="row">461</th><td><code>dict1</code></td><td>在互動介面查看物件 「dict1」 的目前值。</td></tr><tr data-source-line="462"><th scope="row">462</th><td><code>dict1.get(&quot;Lin&quot;) ##從dict類型物件取出元素值</code></td><td>對 「dict1」 執行 get，用鍵取字典值，缺鍵時給預設值。參數為 「&#x27;Lin&#x27;」。</td></tr><tr data-source-line="463"><th scope="row">463</th><td><code>dict1.get(&quot;Wu&quot;) ##若key不存在不會有動作</code></td><td>對 「dict1」 執行 get，用鍵取字典值，缺鍵時給預設值。參數為 「&#x27;Wu&#x27;」。</td></tr><tr data-source-line="464"><th scope="row">464</th><td><code>dict1</code></td><td>在互動介面查看物件 「dict1」 的目前值。</td></tr><tr data-source-line="466"><th scope="row">466</th><td><code>dict1.items() ##從dict類型物件取出所有key與元素值的配對</code></td><td>對 「dict1」 執行 items，查看字典的鍵值配對。</td></tr><tr data-source-line="468"><th scope="row">468</th><td><code>dict1.keys() ##從dict類型物件取出所有key</code></td><td>對 「dict1」 執行 keys，查看字典所有鍵。</td></tr><tr data-source-line="470"><th scope="row">470</th><td><code>dict1.values() ##從dict類型物件取出所有元素值</code></td><td>對 「dict1」 執行 values，查看字典所有值。</td></tr><tr data-source-line="473"><th scope="row">473</th><td><code>dict1.setdefault(&quot;Lin&quot;) ##從dict類型物件取出元素值</code></td><td>對 「dict1」 執行 setdefault，用鍵取值，缺鍵時插入預設值。參數為 「&#x27;Lin&#x27;」。</td></tr><tr data-source-line="474"><th scope="row">474</th><td><code>dict1.setdefault(&quot;Wu&quot;) ##若key不存在則會在dict中新增此一key</code></td><td>對 「dict1」 執行 setdefault，用鍵取值，缺鍵時插入預設值。參數為 「&#x27;Wu&#x27;」。</td></tr><tr data-source-line="475"><th scope="row">475</th><td><code>dict1</code></td><td>在互動介面查看物件 「dict1」 的目前值。</td></tr><tr data-source-line="476"><th scope="row">476</th><td><code>dict1[&quot;Wu&quot;]=60</code></td><td>使用 「60」 這個 int 常值，將結果綁定到或寫入 「dict1[&#x27;Wu&#x27;]」。</td></tr><tr data-source-line="477"><th scope="row">477</th><td><code>dict1 </code></td><td>在互動介面查看物件 「dict1」 的目前值。</td></tr></tbody>
+        </table>
+        <details class="appendix-raw"><summary>查看所對應原始碼與註解</summary><pre tabindex="0"><code>#############################################################
+#                                                           #
+# 我們可將程式儲存為py檔，之後亦可在Python中讀取(相當於R的R #
+#  檔)                                                      #
+# Python在套件(package)概念之下也強調模組(module)概念：各類 #
+#  函數的程式被組成一個模組，多個模組被組成一個套件，一個套 #
+#  件的程式被儲存在一個py檔，多個功能類似的py檔被放在同一資 #
+#  料夾下。例如，部分運算相關的函數被放在operator.py下的    #
+#  operator模組中                                           #
+# 安裝Python軟體時，也同時安裝了所有的基本套件(Python稱為   #
+#  Python Standard Library)；例如，operator.py即為基本套件  #
+#  之一                                                     #
+# 使用額外安裝的模組中的函數前，須先以import函數載入該模組  #
+#  ；語法為                                                 #
+#  語法一： import 模組名稱                                 #
+#   (相當於R的library(套件名稱)或require(套件名稱)，但R相對 #
+#   較強調套件概念甚於模組)                                 #
+# 在Python中，函數使用的形式為 模組名稱.函數名稱 (回憶      #
+#  Python的物件名稱不可有.；R在函數使用時不需加入模組名稱)  #
+# 若不想用模組名稱或不想載入整個程式套件，則可搭配from與as  #
+#  ；語法為                                                 #
+#  語法二： import 模組名稱 as 模組別名                     #
+#   之後函數使用的形式則改為 模組別名.函數名稱，或          #
+#  語法三：from 模組名稱 import 函數名稱 as 別名            #
+#   之後此一函數使用的形式則為 別名(R亦可在不載入整個程式套 #
+#    件下，以 模組名稱::函數名稱 形式僅載入該函數)          #
+#                                                           #
+# 常用數學函數                                              #
+# 可參考IDLE的Python Documentation Contents視窗左上角內容   #
+#  (C)、The Python Standard Library下的                     #
+#                                                           #
+#############################################################
+
+## 1. 10.3.1.Mapping Operators to Functions：以下例呈現部分常用的函數
+x1 = 2
+x1 + 1.2
+1 + 1.2
+(1.2 + 1j) - (3 - 4j) ##Python以j(R以i)為複數之虛部，1j不可省略1(與R相同)
+from operator import add as ad
+ad(2, 1.2)
+import operator
+operator.add(2, 1.2) ##與2 + 1.2相同(sub(2, 1.2)與2 - 1.2相同)，但前者僅支援兩個物件相加
+import operator as op
+op.add(x1, 1.2)
+2 + 1.2 + 1
+op.add(op.add(2, 1.2), 1)
+op.add(1.2 + 1j, -(3 - 4j))
+op.sub(1.2 + 1j, 3 - 4j)
+[2, 3] + 2 ##不支援不同類型物件相加(以下同，R可支援部分如向量加實數)，會出現錯誤
+
+
+&quot;x&quot; + &quot;y&quot; ##Python中+亦可串接字串(R不可，R串接字串的方式為paste(&quot;x&quot;, &quot;y&quot;, sep = &quot;&quot;))
+op.add(&quot;x&quot;, &quot;y&quot;) 
+
+[1, 2] + [3, 4] ##Python中+亦可串接list
+(1, 2) + (3, 4) ##Python中+亦可串接tuple
+
+1*1.2
+(1.2 + 1j) * (3 - 4j)
+op.mul(1.2 + 1j, 3 - 4j)
+2 * 1.2 * 2
+op.mul(op.mul(2, 1.2), 2) ##mul(2, 1.2)與2 * 1.2相同，但前者僅支援兩個物件相乘
+
+&quot;xy&quot; * 3 ##Python中*亦可重複字串(R不可，但可以paste(rep(&quot;xy&quot;, 3), sep = &quot;&quot;, collapse = &quot;&quot;)的方式處理
+op.mul(&quot;xy&quot;, 3)
+op.mul(3, &quot;xy&quot;)
+&quot;xy&quot; * x1
+op.mul(&quot;xy&quot;, x1) 
+
+[1, 2] * 3 ##Python中*亦可重複list
+(1, 2) * 3 ##Python中*亦可重複tuple
+
+
+5/2
+op.truediv(5, 2) ##truediv(5, 2)與5/2相同
+(1.2 + 1j)/2
+5//2 ##//(或相同的floordiv函數)為整除取整數部分(R為%/%)
+op.floordiv(5, 2)
+5%2 ##%(或相同的mod函數)為整除取餘數部分(R為%%)
+op.mod(5, 2) 
+
+1/0 ##Python不支援/0，會出現錯誤(R為無窮大Inf或NaN)
+
+(1.2 ** -1)
+op.pow(1.2, -1) ##次方，但不支援複數(R為^且支援複數) 
+
+
+## 2. 9.Numeric and Mathematical Modules&gt;&gt;9.2. math-Mathematical functions
+# (1)9.2.1. Number-theoretic and representation functions：以下例呈現部分常用的函數
+import math
+math.ceil(-3/2) ##大於等於該實數的最小整數(R為ceiling)
+math.ceil([1.2, 3.4]) ##不支援多個物件集合而成的類型(以下同)，因此會出現錯誤
+
+math.floor(-3/2) ##小於等於該實數的最大整數
+
+math.trunc(-3/2) ##傳回該實數的整數部分
+
+math.factorial(7) ##階乘函數
+
+
+## (2)9.2.2. Power and logarithmic functions與
+# 9.3. cmath-Mathematical functions for complex numbers&gt;&gt;
+# 9.3.2. Power and logarithmic functions：以下例呈現部分常用的函數
+math.exp(7) ##指數函數
+import cmath
+cmath.exp(2 + 3j) #指數函數
+
+math.log(7) ##自然對數
+cmath.log(2 + 3j) #自然對數
+
+math.log10(7) ##取以10為底的對數
+cmath.log10(2 + 3j) #取以10為底的對數
+
+math.sqrt(7) #開根號
+cmath.sqrt(2 + 3j) ##開根號
+
+## (3)9.2.2. Power and logarithmic functions
+# (但9.3.2. Power and logarithmic functions無)：以下例呈現部分常用的函數
+math.log2(7) ##取以2為底的對數
+math.log(7, 2) ##取以2為底的對數(較精確)(R為logb(7,2))
+
+
+math.pow(1.2, -1) ##次方；Unlike the built-in ** operator, 
+# math.pow() converts both its arguments to type float
+
+## (4)9.2.3. Trigonometric functions：以下例呈現部分常用的函數
+math.sin(7) ##取sine函數
+
+math.acos(7) ##取arc-cosine函數
+
+## (5)9.2.5. Hyperbolic functions：以下例呈現部分常用的函數
+math.tanh(7) ##取hyperbolic tangent函數
+
+math.atanh(7) ##取hyperbolic arc-tangent函數
+
+## (6)9.2.6. Special functions：以下例呈現部分常用的函數
+math.gamma(7) ##取gamma函數
+
+math.lgamma(7) ##取log gamma函數
+
+
+## (7)9.2.7. Constants：以下例呈現部分常用的函數
+math.pi ##π(R為內建)
+
+math.e ##指數；math.exp(1)亦可求算且更精準
+
+math.inf ##正無窮大(R以Inf表示)
+
+math.nan ##Not a Number(R以NaN表示)
+
+## 3. 2.Built-in Functions：以下例呈現部分常用的函數
+abs(-7) ##取絕對值
+
+divmod(5, 2) #整數與餘數
+
+round(12.34, 1) ##四捨五入，第2個參數表示小數點第幾位；不支援複數
+
+sum((1, 2)) ##僅支援多個物件集合而成的類型；求算元素之總和
+sum([1, 2, x1]) #僅支援多個物件集合而成的類型
+sum({1, 2, x1}) #僅支援多個物件集合而成的類型
+dict2 = {2001: &quot;A&quot;, 2002: &quot;AA&quot;}
+sum(dict2) ##求算的是key之總和
+
+
+#############################################################
+#                                                           #
+# 常用邏輯相關函數                                          #
+#                                                           #
+#############################################################
+
+
+## 以下例呈現部分常用的函數
+x1 = 2
+x12 = x1&gt;1 ##&quot;&gt;&quot;表示&quot;大於&quot;
+import operator as op
+op.gt(x1, 1) ##與x1&gt;1相同(以下類似)
+x12
+type(x12) 
+
+2 == 1
+op.eq(2, 1) #&quot;==&quot;表示&quot;等於&quot;
+
+2 == (1, 2) ##輸出&quot;2&quot;等於&quot;(1, 2)&quot;；並非以各個元素判斷
+
+x2 = {2, 3}
+x2 == {1, 2}
+x2 == {2, 3}
+x2 == [2, 3]
+
+2 &gt;= 1 ##&quot;&gt;=&quot;表示&quot;大於等於&quot;
+op.ge(2, 1)
+x2 != {2, 3} ##&quot;!=&quot;表示&quot;不等於&quot;
+op.ne(x2, {2, 3}) 
+
+2 &lt; 1
+op.le(2, 1)
+2 &lt;= 1
+op.le(2, 1)
+
+&quot;xy&quot; &gt; &quot;x&quot; ##可運算
+[1, 2] &lt; [1, 2, 3] #可運算
+(1, 2, 3) &gt;= (1, 2) #可運算
+x2 &lt;= {2, 3, 4} #可運算
+{&quot;Lin&quot;:99, &quot;Chen&quot;:60} != {&quot;Lee&quot;: 0, &quot;Wu&quot;:60} #可運算
+
+
+1 in (1, 2) ##1是否為(1, 2)的元素(R為%in%)
+
+&quot;x&quot; in &quot;xy&quot;
+&quot;x&quot; in (&quot;xy&quot;)
+&quot;x&quot; in (1, &quot;xy&quot;)
+1 in [1, 2]
+1 in {1, 2}
+&quot;Lin&quot; in {&quot;Lin&quot;:99, &quot;Chen&quot;:60} ##注意in是作用在dict的key而非元素值上
+99 in {&quot;Lin&quot;:99, &quot;Chen&quot;:60} #注意in是作用在dict的key而非元素值上
+
+x2.issubset({2, 3, 4}) ##等於x2 &lt;= {2, 3, 4}；僅支援集合字串類型物件；Python中的&quot;物件.函數名稱()&quot;相當於R中的&quot;函數名稱(物件)&quot;
+{2, 3}.issubset({2, 3, 4})
+
+{2, 3}.issuperset({2, 3, 4}) #等於{2, 3} &gt;= {2, 3, 4}；僅支援集合字串類型物件
+
+{2, 3} &amp; {1, 2}
+{2, 3}.intersection({1, 2}) ##&quot;&amp;&quot;作為集合運算表示&quot;且&quot;；僅支援集合字串類型物件
+
+{2, 3} | {1, 2}
+{2, 3}.union({1, 2}) ##&quot;|&quot;作為集合運算表示&quot;或&quot;；僅支援集合字串類型物件
+
+
+{2, 3} - {1, 2} ##差集；僅支援集合字串類型物件
+{2, 3}.difference({1, 2})
+{1, 2} - {2, 3} 
+
+x1 &gt; 1 and x1 &gt; 0
+op.and_(x1 &gt; 1, x1 &gt; 0) ##and表示&quot;且&quot;
+x1 &gt; 1 or x1 &lt; 0
+op.or_(x1 &gt; 1, x1 &lt; 0) ##or表示&quot;或&quot;
+
+&quot;and&quot;.isidentifier() ##檢查字串類型物件的字串是否為保留字
+
+&quot;aBc123&quot;.isalnum() ##檢查字串類型物件的字串是否為字母或數字
+
+&quot;aBc123&quot;.isalpha() ##檢查字串類型物件的字串是否全為字母
+
+&quot;aBc123&quot;.isdigit() ##檢查字串類型物件的字串是否全為數字
+
+&quot;aBc123&quot;.isupper() ##檢查字串類型物件的字母部分是否全為大寫
+&quot;ABC123&quot;.isupper() 
+
+&quot;aBc123&quot;.islower() ##檢查字串類型物件的字母部分是否全為小寫
+&quot;abc123&quot;.islower() 
+
+
+&quot;7 Eleven&quot;.istitle() ##檢查字串類型物件的英文字首是否均為大寫
+&quot;7 and Eleven&quot;.istitle()
+
+&quot;7 Eleven&quot;.isspace() ##檢查字串類型物件是否均為空白
+&quot;&quot;.isspace()
+&quot; &quot;.isspace()
+
+
+#############################################################
+#                                                           #
+# 常用其他函數                                              #
+#                                                           #
+#############################################################
+
+
+## 以下例呈現部分常用的函數
+&quot;A&#x27;s&quot;[ :-1] ##&quot;:&quot;之前無數值表示從第1個元素開始取出(R不支援)
+x3 = [&quot;第一&quot;, &quot;B&quot;, &quot;第一&quot;, &quot;B&quot;]
+x3[ :-2] 
+
+&quot;A&#x27;s&quot;[1: ] ##&quot;:&quot;之後無數值表示取出到最後(R不支援)
+x3[1: ] 
+
+&quot;A&#x27;s&quot;[ : ] ##&quot;:&quot;前後均無數值，表示取出全部元素(R不支援)
+x3[ : ]
+
+&quot;abcde&quot;[0::3] ##&quot;::&quot;之前表示開始的元素，之後表示(正數往右，負數往左)跳幾個元素取出(R不支援)
+x3[1::2]
+&quot;abcde&quot;[-2::-2] 
+
+
+x14T10 = range(10, 142, 4) ##產生1組sequence(類似R的seq函數)；3個參數分別為起始值、終止值(不包括)、增減量(必須為整數，預設為1)
+x14T10
+type(x14T10)
+len(x14T10)
+x14T10[0]
+x14T10[1]
+x14T10[-1]
+x14T10[:-1]
+range(1, 14, 0.4) ##會出現錯誤 
+
+sorted(&quot;yx&quot;) ##排序(相當於R的sort函數)
+sorted([2, 1])
+sorted({1, 2}, reverse = True) ##reverse = False(注意不可以簡寫為F(R可以))為由小到大(預設)，= True為由大到小；物件類型為list
+sorted({&quot;Lin&quot;:99, &quot;Chen&quot;:60}) ##dict的排序作用於key
+x2 = (2, 3)
+sorted(x2)
+type(sorted(x2)) ##物件類型為串列
+x2 = sorted(x2)
+x2 = (2, 3) ##不出現錯誤
+x2[1] = sorted(x2) ##會出現錯誤
+
+
+x_x一1 = &quot;A&#x27;s&quot;
+x_x一1.index(&quot;A&quot;) ##查看&quot;A&quot;在物件x_x一1中第一次出現的位置(類似R的regexpr或match函數)
+# 注意形式必須為&quot;物件.函數名稱()&quot;(以下若未特別說明則類似)；且此函數不支援無順序性的dict與set
+&quot;A&#x27;s&quot;.index(&quot;A&quot;)
+
+(2, 3).index(3)
+x3.index(&quot;第一&quot;)
+[&quot;第一&quot;, &quot;B&quot;,&quot;第一&quot;, &quot;B&quot;].index(&quot;第一&quot;)
+(2, (2, 3)).index((2, 3))
+(2, (2, 3)).index(3) ##若找尋不到會出現錯誤
+
+&quot;A&#x27;s&quot;.startswith(&quot;A&quot;)
+&quot;A&#x27;s&quot;.startswith(&quot;A&quot;, 1) ##正向查看&quot;A&quot;在字串類型物件&quot;A&#x27;s&quot;的第幾個元素是否出現
+# 第1個參數為要查看的字串(預設為0)，第2個參數為第幾個元素
+
+&quot;A&#x27;s&quot;.endswith(&quot;s&quot;) ##逆向查看&quot;s&quot;在字串類型物件&quot;A&#x27;s&quot;的第幾個元素是否出現
+
+&quot;A&#x27;s&quot;.count(&quot;A&quot;) ##查看&quot;A&quot;在物件&quot;A&#x27;s&quot;中出現的次數；不支援無順序性的dict與set
+
+
+(2, 3).count(3)
+[&quot;第一&quot;, &quot;B&quot;,&quot;第一&quot;, &quot;B&quot;].count(&quot;第一&quot;)
+(2,(2, 3)).count(3) ##若找尋不到不出現錯誤
+
+&quot;A&#x27;s&quot;.replace(&quot;A&quot;, &quot;B&quot;, 1) ##取代(類似於R的sub或gsub函數)
+# 第1個參數為要取代的字串，第2個參數為取代成的字串，第3個參數為取代個數；僅支援字串類型物件
+
+&quot;A&#x27;s&quot;.find(&quot;s&quot;) ##尋找(類似於R中的grep函數)；僅支援字串類型物件
+
+&quot;A&#x27;s&quot;.split() ##將字串類型物件&quot;A&#x27;s&quot;以某字串為依據切割(相當於R的strsplit函數)；唯一參數的值(預設為空白)即為切割依據
+&quot;A&#x27;s&quot;.split(&quot;&#x27;&quot;) ##切割後切割依據會消失
+
+&quot;A&#x27;s&quot;.partition(&quot;&#x27;&quot;) ##將字串類型物件&quot;A&#x27;s&quot;以某字串為依據切割；切割後該切割依據為一個元素
+
+
+&quot;-&quot;.join([&quot;Year1999&quot;, &quot;12&quot;, &quot;31&quot;]) ##將字串類型物件&quot;-&quot;插入至[&quot;Year1999&quot;, &quot;12&quot;, &quot;31&quot;]物件的各元素(亦必須為字串)中間
+# (R中的paste函數有類似的功能(但語法不同))
+&quot;-&quot;.join((&quot;Year1999&quot;, &quot;12&quot;, &quot;31&quot;))
+&quot;-&quot;.join({&quot;Year1999&quot;, &quot;12&quot;, &quot;31&quot;}) 
+
+&quot;aBc&quot;.capitalize() ##將字串類型物件的第一個字母轉為大寫；其餘轉為小寫
+
+&quot;aBc&quot;.upper() ##將字串類型物件的字母全部轉為大寫
+
+&quot;aBc&quot;.lower() ##將字串類型物件的字母全部轉為小寫
+
+&quot;gEorge and mAry&quot;.title() ##將字串類型物件的每個單字的第一個字母轉為大寫；其餘轉為小寫
+
+&quot;aN eGg&quot;.swapcase() ##將字串類型物件的大寫轉為小寫；小寫轉為大寫
+
+&quot; George and Mary &quot;.strip() ##刪除字串類型物件的開頭與尾端的空白
+
+
+&quot; George and Mary &quot;.lstrip() ##刪除字串類型物件的開頭的空白
+
+&quot; George and Mary &quot;.rstrip() ##刪除字串類型物件的尾端的空白
+
+&quot;A&#x27;s&quot;.zfill(5) ##將字串類型物件靠右對齊，其餘字元補0到指定長度(參數的值)
+
+&quot;A&#x27;s&quot;.rjust(5, &quot;0&quot;) ##將字串類型物件靠右對齊，其餘字元補第2個參數的值到指定長度(第1個參數的值)
+&quot;A&#x27;s&quot;.rjust(5, &quot; &quot;) 
+
+&quot;A&#x27;s&quot;.ljust(5, &quot; &quot;) ##將字串類型物件靠左對齊，其餘字元補第2個參數的值到指定長度(第1個參數的值)
+
+&quot;A&#x27;s&quot;.center(5, &quot; &quot;) ##將字串類型物件置中對齊，其餘字元補第2個參數的值到指定長度(第1個參數的值)
+&quot;A&#x27;s&quot;.center(6, &quot; &quot;) 
+
+
+x2 = [2, 3] 
+x2.append(4) ##將串列類型物件尾端加入1個元素
+x2
+x2.append(x2) ##加入元素不一定是數值或字串
+x2
+(2, 3).append(4) ##tuple類型物件不支援元素的改變
+
+x2 = [2, 3]
+x2.extend(x2) ##將串列類型物件尾端加入1組元素
+x2
+ 
+x2 = [2, 3]
+x2.insert(0, 4)
+x2
+x2.insert(0, x2)
+x2 ##將串列類型物件的第幾個元素(第1個參數的值)插入1個元素(不一定是數值或字串)
+
+x2 = [2, 3]
+x2.remove(2) ##將串列類型物件的某1個元素去除
+x2
+x2.remove(3)
+x2
+X1 = [[1, 2, 3], [4, 5, 7]]
+X1.remove([1, 2, 3])
+X1
+x2 = {2, 3}
+x2.remove(2) ##將set類型物件的某1個元素去除
+x2 
+x2.remove(2) ##去除元素不存在時會出現錯誤
+
+
+x2 = [2,3]
+x2.pop() ##將串列類型物件的某1個元素(參數的值，若為串列預設為最後1個元素)取出並從該物件中移除
+x2
+x1 = x2.pop(0)
+x1
+X1 = [[1, 2, 3], [4, 5, 7]]
+X1.pop(0)
+X1 
+x2 = {2, 3}
+x2.pop() ##將set類型物件的某1個元素取出
+x2 
+dict2 = {2001: &quot;A&quot;, 2002: &quot;AA&quot;}
+dict2.pop(2001) ##將dict類型物件的某1個元素取出
+dict2 
+
+x2 = [2, 3]
+x2.sort(reverse = True) ##將串列類型物件排序(相當於R的sort函數)
+x2
+x2.sort()
+x2
+
+x2.reverse ##將串列類型物件倒置排序(等於x2.sort(reverse = True)；相當於R的rev函數)
+
+x2 = [2, 3] 
+x2copy = x2.copy() ##複製串列類型物件為另一物件
+x2copy 
+dict2 = {2001: &quot;A&quot;, 2002: &quot;AA&quot;}
+dict2copy = dict2.copy() ##複製dict類型物件為另一物件
+dict2copy
+
+x2copy.clear() ##清除串列類型物件內所有元素
+x2copy
+x2 = {2, 3}
+x2.clear() ##清除set類型物件內所有元素
+x2 
+dict2copy.clear() ##清除dict類型物件內所有元素
+dict2copy 
+
+
+x2 = {2, 3}
+x2.add(4) ##將set類型物件加入1個元素
+x2
+x2.add((2, 3)) ##加入元素不一定是數值或字串
+x2 
+
+x2 = {2, 3}
+x2.discard(2) ##與remove類似，將set類型物件的某1個元素去除
+x2
+x2.discard(2) ##去除元素不存在時不出現錯誤
+
+dict1 = dict.fromkeys({&quot;Lin&quot;, &quot;Chen&quot;, &quot;Lee&quot;}) ##從set(tuple與串列亦可，內含keys)建構一個新dict類型物件
+dict1 
+
+dict1[&quot;Lin&quot;] = 99
+dict1[&quot;Chen&quot;] = 60
+dict1[&quot;Lee&quot;] = 0
+dict1
+dict1.get(&quot;Lin&quot;) ##從dict類型物件取出元素值
+dict1.get(&quot;Wu&quot;) ##若key不存在不會有動作
+dict1
+
+dict1.items() ##從dict類型物件取出所有key與元素值的配對
+
+dict1.keys() ##從dict類型物件取出所有key
+
+dict1.values() ##從dict類型物件取出所有元素值
+
+
+dict1.setdefault(&quot;Lin&quot;) ##從dict類型物件取出元素值
+dict1.setdefault(&quot;Wu&quot;) ##若key不存在則會在dict中新增此一key
+dict1
+dict1[&quot;Wu&quot;]=60
+dict1</code></pre></details>
+      </div>
+    </details>
+
+  <h3 id="intro-py-71" class="article-heading">Python 例 71　文字、CSV、Excel 與外部資料</h3>
+  <p class="origin">PDF 第 50～54 頁 · 原稿 198～213</p>
+  <ol class="intro-steps">
+    <li><strong>（1）寫一個文字檔。</strong> 用文字模式 <code>w</code> 寫 <code>"A's"</code> 時，寫入 3 個字元。同名檔會被截斷。<code>a</code> 加在檔尾，<code>r</code> 讀現成檔，<code>+</code> 允許讀寫。文字用 <code>str</code>，二進位用 <code>bytes</code>。用 <code>with</code> 可確保離開區塊時關閉檔案。</li>
+    <li><strong>（2）R 匯出 longley，Python 整份讀入。</strong> 原稿這一步的匯出命令與後述讀取檔名不一致。將兩端統一為同一個路徑和檔名，例如 <code>file2.txt</code>。<code>read()</code> 回傳整份文字，後續需要自己解析欄位。</li>
+    <li><strong>（3）逐列讀取。</strong> <code>readline()</code> 每次取一列，<code>""</code> 表示到檔尾，只有換行符的空白列仍是一列。用 <code>while</code> 時更新目前這一列，就能在讀到檔尾停止。</li>
+    <li><strong>（4）顯示或把每列加工後寫出。</strong> 使用 <code>for line in source</code> 依序讀取並於每列前加連字符，再用 <code>write()</code> 寫到另一個檔。縮排決定哪幾行每圈重做。</li>
+    <li><strong>（5）寫 CSV。</strong> <code>writerows()</code> 一次寫入多列，例如 <code>[[1, 2, 3], [4, 5, 7]]</code>。<code>writerow()</code> 寫一列。建議開 CSV 時加 <code>newline=""</code>，由 CSV 模組負責換行。</li>
+    <li><strong>（6）從另一個 CSV 讀取並附加。</strong> <code>csv.reader()</code> 每次給一列欄位值，原例將第一欄加上 <code>Yr</code> 前綴，再 <code>writerow()</code> 寫到附加模式的目標檔。若有標頭，先單獨處理，以免將欄名當年度或把欄位數不相容的表接在一起。</li>
+    <li><strong>續 1，Excel。</strong> R 先匯出有工作表名稱的檔案。Python 讀同一個工作表，查看頭尾與欄型別，再匯出為新檔。用 <code>with pd.ExcelWriter(...) as writer</code> 確保輸出完成。原稿的 <code>save()</code> 用法屬舊版介面。</li>
+    <li><strong>續 2，外部交易資料。</strong> 迴圈按代碼與日期各取得一份資料，一個代碼寫一個工作表。原稿的 Morningstar 呼叫是歷史示例。遇到空資料要核對外部服務、代碼、市場、日期索引和欄位，再判斷是否有輸出可用。</li>
+  </ol>
+  <details class="appendix-file course-archive" id="code-source-03-3">
+      <summary><strong>程式碼 3｜例 71、檔案與資料框</strong><span>52 行逐行解說</span></summary>
+      <div class="appendix-detail">
+        <table class="appendix-lines" aria-label="程式碼 3｜例 71、檔案與資料框逐行解說">
+          <thead><tr><th scope="col">行</th><th scope="col">原行語句</th><th scope="col">解說</th></tr></thead>
+          <tbody><tr data-source-line="52"><th scope="row">52</th><td><code>file1 = open(&quot;D:\\file1.txt&quot;, &quot;w&quot;)</code></td><td>按指定模式開啟檔案。參數為 「&#x27;D:\\file1.txt&#x27;, &#x27;w&#x27;」，將結果綁定到或寫入 「file1」。</td></tr><tr data-source-line="53"><th scope="row">53</th><td><code>type(file1)</code></td><td>查 Python 型別。參數為 「file1」。</td></tr><tr data-source-line="54"><th scope="row">54</th><td><code>file1.write(&quot;A&#x27;s&quot;) ##write函數寫入文字檔，參數值必須為字串</code></td><td>對 「file1」 執行 write，將文字寫入開啟的檔案。參數為 「&quot;A&#x27;s&quot;」。</td></tr><tr data-source-line="56"><th scope="row">56</th><td><code>file1.close() ##關閉檔案，釋放記憶體資源，也使其他程式可讀取file1.txt</code></td><td>對 「file1」 執行 close，關閉檔案或寫入器並完成緩衝輸出。</td></tr><tr data-source-line="63"><th scope="row">63</th><td><code>file2 = open(&quot;D:\\file2.txt&quot;, &quot;r&quot;)</code></td><td>按指定模式開啟檔案。參數為 「&#x27;D:\\file2.txt&#x27;, &#x27;r&#x27;」，將結果綁定到或寫入 「file2」。</td></tr><tr data-source-line="64"><th scope="row">64</th><td><code>file2.read() ##read函數一次讀取所有的檔案內容</code></td><td>對 「file2」 執行 read，由目前位置讀取剩下的文字。</td></tr><tr data-source-line="66"><th scope="row">66</th><td><code>file2.close() </code></td><td>對 「file2」 執行 close，關閉檔案或寫入器並完成緩衝輸出。</td></tr><tr data-source-line="69"><th scope="row">69</th><td><code>with open(&quot;D:\\file2.txt&quot;, &quot;r&quot;) as file2: ##注意with前不要有其他程式，否則會出現錯誤</code></td><td>為讀取 file2.txt 進入資源區塊，離開 with 時自動關檔。執行前須先產生同名檔。</td></tr><tr data-source-line="71"><th scope="row">71</th><td><code>  line = file2.readline() #注意必須相對上行(with)程式縮排(例如空兩格)，否則會出現錯誤</code></td><td>對 「file2」 執行 readline，讀到下一列結尾，檔尾回傳空字串，將結果綁定到或寫入 「line」。</td></tr><tr data-source-line="73"><th scope="row">73</th><td><code>  while line != &quot;&quot;: #注意必須相對with行程式縮排(與上行程式相同，例如空兩格)，否則會出現錯誤；按Enter鍵</code></td><td>只要目前取得的 line 不是檔尾的空字串就持續處理。每次迭代結尾須再讀下一列。</td></tr><tr data-source-line="74"><th scope="row">74</th><td><code>    line #注意必須相對上行(while)程式再縮排(例如空四格)，否則會出現錯誤；按Enter鍵</code></td><td>查看目前的這一列。互動輸入才會顯示裸露的變數，程式檔要用 print。</td></tr><tr data-source-line="75"><th scope="row">75</th><td><code>    if line == &quot;&quot;: break #注意必須相對while行程式再縮排(與上行程式相同，例如空四格)，否則會出現錯誤；按Enter鍵</code></td><td>嘗試在檔尾跳出，但 while 條件已排除檔尾，這個內層判斷在該版本中是冗餘的。</td></tr><tr data-source-line="76"><th scope="row">76</th><td><code>    line = file2.readline() #注意必須相對while行程式再縮排(與上行程式相同，例如空四格)，否則會出現錯誤；多按Enter鍵一次結束with指令</code></td><td>對 「file2」 執行 readline，讀到下一列結尾，檔尾回傳空字串，將結果綁定到或寫入 「line」。</td></tr><tr data-source-line="79"><th scope="row">79</th><td><code>with open(&quot;D:\\file2.txt&quot;, &quot;r&quot;) as file2: #注意with前不要有其他程式，否則會出現錯誤；按Enter鍵</code></td><td>進入資源區塊並在離開時清理。按指定模式開啟檔案。參數為 「&#x27;D:\\file2.txt&#x27;, &#x27;r&#x27;」，使用 「file2」 作區塊內名稱。</td></tr><tr data-source-line="80"><th scope="row">80</th><td><code>  with open(&quot;D:\\file3.txt&quot;, &quot;w&quot;) as file3: #注意必須相對上行(with)程式縮排(例如空兩格)，否則會出現錯誤；按Enter鍵</code></td><td>進入資源區塊並在離開時清理。按指定模式開啟檔案。參數為 「&#x27;D:\\file3.txt&#x27;, &#x27;w&#x27;」，使用 「file3」 作區塊內名稱。</td></tr><tr data-source-line="81"><th scope="row">81</th><td><code>    for line in file2.readlines(): #注意必須相對上行(with)程式再縮排(例如空四格)，否則會出現錯誤</code></td><td>依序從 「file2.readlines()」 取一個值放入 「line」，重做下一個縮排行。</td></tr><tr data-source-line="83"><th scope="row">83</th><td><code>      if line == &quot;&quot;: break #注意必須相對上行(for)程式再縮排(例如空六格)，否則會出現錯誤；按Enter鍵</code></td><td>只有空字串才跳出。readlines 回傳的清單已經停在檔尾，空白列通常是換行符，這個判斷不會刪除空白列。</td></tr><tr data-source-line="84"><th scope="row">84</th><td><code>      line = &quot;-&quot; + line #注意必須相對for行程式再縮排(與上行程式相同，例如空六格)，否則會出現錯誤；按Enter鍵</code></td><td>用 「&#x27;-&#x27;」 與 「line」 相加或合併相容的序列，將結果綁定到或寫入 「line」。</td></tr><tr data-source-line="85"><th scope="row">85</th><td><code>      file3.write(line) #注意必須相對for行程式再縮排(與上行程式相同，例如空六格)，否則會出現錯誤；多按Enter鍵一次結束with指令</code></td><td>對 「file3」 執行 write，將文字寫入開啟的檔案。參數為 「line」。</td></tr><tr data-source-line="88"><th scope="row">88</th><td><code>file4 = open(&quot;D:\\file4.csv&quot;, &quot;w&quot;)</code></td><td>按指定模式開啟檔案。參數為 「&#x27;D:\\file4.csv&#x27;, &#x27;w&#x27;」，將結果綁定到或寫入 「file4」。</td></tr><tr data-source-line="89"><th scope="row">89</th><td><code>import csv</code></td><td>匯入 csv。</td></tr><tr data-source-line="90"><th scope="row">90</th><td><code>csvwriter = csv.writer(file4, delimiter = &quot;,&quot;) ##writer函數輸出一個writer物件名為csvwriter，參數delimiter表示分隔符號</code></td><td>對 「csv」 執行 writer，建立遵守 CSV 欄位規則的寫入器。參數為 「file4, delimiter=&#x27;,&#x27;」，將結果綁定到或寫入 「csvwriter」。</td></tr><tr data-source-line="91"><th scope="row">91</th><td><code>csvreader = [[1, 2, 3], [4, 5, 7]]</code></td><td>建立可更新且保留順序的串列 「[[1, 2, 3], [4, 5, 7]]」，將結果綁定到或寫入 「csvreader」。</td></tr><tr data-source-line="92"><th scope="row">92</th><td><code>csvwriter.writerows(csvreader) ##writerows函數將csvreader的內容寫入csvwriter</code></td><td>對 「csvwriter」 執行 writerows，將二維序列逐列寫入 CSV。參數為 「csvreader」。</td></tr><tr data-source-line="94"><th scope="row">94</th><td><code>file4.close()</code></td><td>對 「file4」 執行 close，關閉檔案或寫入器並完成緩衝輸出。</td></tr><tr data-source-line="101"><th scope="row">101</th><td><code>file5 = open(&quot;D:\\file5.csv&quot;, &quot;r&quot;)</code></td><td>按指定模式開啟檔案。參數為 「&#x27;D:\\file5.csv&#x27;, &#x27;r&#x27;」，將結果綁定到或寫入 「file5」。</td></tr><tr data-source-line="102"><th scope="row">102</th><td><code>file4 = open(&quot;D:\\file4.csv&quot;, &quot;a&quot;)</code></td><td>按指定模式開啟檔案。參數為 「&#x27;D:\\file4.csv&#x27;, &#x27;a&#x27;」，將結果綁定到或寫入 「file4」。</td></tr><tr data-source-line="103"><th scope="row">103</th><td><code>csvreader = csv.reader(file5, delimiter = &quot;,&quot;)</code></td><td>對 「csv」 執行 reader，逐列依 CSV 引號和分隔規則拆欄。參數為 「file5, delimiter=&#x27;,&#x27;」，將結果綁定到或寫入 「csvreader」。</td></tr><tr data-source-line="104"><th scope="row">104</th><td><code>csvwriter = csv.writer(file4, delimiter = &quot;,&quot;) ##reader函數讀取csv檔內容</code></td><td>對 「csv」 執行 writer，建立遵守 CSV 欄位規則的寫入器。參數為 「file4, delimiter=&#x27;,&#x27;」，將結果綁定到或寫入 「csvwriter」。</td></tr><tr data-source-line="105"><th scope="row">105</th><td><code>for line in csvreader: #注意for前不要有其他程式，否則會出現錯誤；迴圈的每1圈中line為1筆資料；按Enter鍵</code></td><td>依序從 「csvreader」 取一個值放入 「line」，重做下一個縮排行。</td></tr><tr data-source-line="106"><th scope="row">106</th><td><code>  line[0] = &quot;Yr&quot; + line[0] #注意必須相對上行(for)程式縮排(例如空兩格)，否則會出現錯誤；按Enter鍵</code></td><td>對每一列的第一欄加 Yr 前綴。若 CSV 含標頭或空列，須先處理，避免改到標頭或索引不到。</td></tr><tr data-source-line="107"><th scope="row">107</th><td><code>  csvwriter.writerow(line) #注意必須相對for行程式縮排(與上行程式相同，例如空兩格)，否則會出現錯誤</code></td><td>對 「csvwriter」 執行 writerow，寫入一列欄位。參數為 「line」。</td></tr><tr data-source-line="110"><th scope="row">110</th><td><code>file4.close()</code></td><td>對 「file4」 執行 close，關閉檔案或寫入器並完成緩衝輸出。</td></tr><tr data-source-line="111"><th scope="row">111</th><td><code>file5.close()</code></td><td>對 「file5」 執行 close，關閉檔案或寫入器並完成緩衝輸出。</td></tr><tr data-source-line="134"><th scope="row">134</th><td><code>import pandas as pd</code></td><td>匯入 pandas 為 pd。</td></tr><tr data-source-line="135"><th scope="row">135</th><td><code>file6 = pd.read_excel(&quot;D:\\file6.xlsx&quot;, sheet_name = &quot;Sheet1&quot;)</code></td><td>對 「pd」 執行 read_excel，讀指定工作表為資料框。參數為 「&#x27;D:\\file6.xlsx&#x27;, sheet_name=&#x27;Sheet1&#x27;」，將結果綁定到或寫入 「file6」。</td></tr><tr data-source-line="136"><th scope="row">136</th><td><code>type(file6)</code></td><td>查 Python 型別。參數為 「file6」。</td></tr><tr data-source-line="137"><th scope="row">137</th><td><code>file6.head() ##注意Python的head函數預設值為5(R為6)筆</code></td><td>對 「file6」 執行 head，查看最前面的紀錄。</td></tr><tr data-source-line="138"><th scope="row">138</th><td><code>file6.tail() ##注意Python的tail函數預設值為5(R為6)筆</code></td><td>對 「file6」 執行 tail，查看最後面的紀錄。</td></tr><tr data-source-line="141"><th scope="row">141</th><td><code>file7 = pd.ExcelWriter(&quot;D:\\file7.xlsx&quot;)</code></td><td>對 「pd」 執行 ExcelWriter，建立可寫多張工作表的 Excel 寫入器。參數為 「&#x27;D:\\file7.xlsx&#x27;」，將結果綁定到或寫入 「file7」。</td></tr><tr data-source-line="142"><th scope="row">142</th><td><code>file6.to_excel(file7, &quot;Sheet1&quot;)</code></td><td>對 「file6」 執行 to_excel，把資料框和指定工作表寫入 Excel。參數為 「file7, &#x27;Sheet1&#x27;」。</td></tr><tr data-source-line="144"><th scope="row">144</th><td><code>file8 = file6.describe() ##一次計算多個敘述統計量</code></td><td>對 「file6」 執行 describe，摘要欄位的有效筆數、中心與離度等特徵，將結果綁定到或寫入 「file8」。</td></tr><tr data-source-line="145"><th scope="row">145</th><td><code>file8.to_excel(file7, &quot;Sheet3&quot;)</code></td><td>對 「file8」 執行 to_excel，把資料框和指定工作表寫入 Excel。參數為 「file7, &#x27;Sheet3&#x27;」。</td></tr><tr data-source-line="146"><th scope="row">146</th><td><code>file7.save()</code></td><td>對 「file7」 執行 save，依原稿介面完成寫出，現代程式可用 with 管理關閉。</td></tr><tr data-source-line="157"><th scope="row">157</th><td><code>import pandas_datareader.data as dr</code></td><td>匯入 pandas_datareader.data 為 dr。</td></tr><tr data-source-line="158"><th scope="row">158</th><td><code>import datetime as dt</code></td><td>匯入 datetime 為 dt。</td></tr><tr data-source-line="159"><th scope="row">159</th><td><code>file8 = pd.ExcelWriter(&quot;D:\\file8.xlsx&quot;)</code></td><td>對 「pd」 執行 ExcelWriter，建立可寫多張工作表的 Excel 寫入器。參數為 「&#x27;D:\\file8.xlsx&#x27;」，將結果綁定到或寫入 「file8」。</td></tr><tr data-source-line="160"><th scope="row">160</th><td><code>Code = (&quot;TSM&quot;, &quot;IBM&quot;) ##&quot;TSM&quot;與&quot;IBM&quot;分別為台股台積電(TSM)與美股IBM股票的代碼</code></td><td>建立以逗號劃分成員的 tuple 「(&#x27;TSM&#x27;, &#x27;IBM&#x27;)」，將結果綁定到或寫入 「Code」。</td></tr><tr data-source-line="162"><th scope="row">162</th><td><code>for i in range(0, len(Code)): #注意for前不要有其他程式，否則會出現錯誤；按Enter鍵</code></td><td>依序從 「range(0, len(Code))」 取一個值放入 「i」，重做下一個縮排行。</td></tr><tr data-source-line="163"><th scope="row">163</th><td><code>  Data = dr.DataReader(Code[i], &quot;morningstar&quot;, dt.datetime(2007, 1, 1), dt.datetime(2007, 12, 31)) </code></td><td>向原稿的 Morningstar 資料來源取得指定代碼與日期的行情。這是歷史程式，需核對服務及套件可用性。</td></tr><tr data-source-line="166"><th scope="row">166</th><td><code>  Data.to_excel(file8, Code[i]) #注意必須相對for行程式縮排(與上行程式相同，例如空兩格)；多按Enter鍵一次結束迴圈</code></td><td>對 「Data」 執行 to_excel，把資料框和指定工作表寫入 Excel。參數為 「file8, Code[i]」。</td></tr><tr data-source-line="168"><th scope="row">168</th><td><code>file8.save()</code></td><td>對 「file8」 執行 save，依原稿介面完成寫出，現代程式可用 with 管理關閉。</td></tr></tbody>
+        </table>
+        <details class="appendix-raw"><summary>查看所對應原始碼與註解</summary><pre tabindex="0"><code>#############################################################
+#                                                           #
+# Python中讀寫外部外部文字或二進位檔案的語法有三步驟(R中的  #
+#  函數相對於步驟二)                                        #
+#  步驟一：以open函數開啟指定路徑與檔名的檔案，並建立file類 #
+#   型物件                                                  #
+#  步驟二：以各類型適用的函數(如txt檔的函數為write(類似於R  #
+#   中的write.table)、read(類似於R中的read.table)、readline #
+#   、readlines等；csv檔的函數為csv模組的reader(類似於R中的 #
+#   read.csv)、writer(類似於R中的write.csv)、writerrow、    #
+#   writerrows等)讀寫檔案                                   #
+#  步驟三：以close函數關閉某指定路徑與檔名的檔案，以釋放記  #
+#   憶體資源                                                #
+#  步驟一與步驟三可以with as指令改寫，使檔案在最後自我關閉  #
+#                                                           #
+# 步驟一中的open函數中，最常用的兩個參數設定為檔案名稱(包含 #
+#  指定路徑)與模式；後者的類型如下：參數值=                 #
+#  &quot;r&quot;(預設)表示開啟檔案為純讀取(open for reading)模式(讀   #
+#   取模式檔案必須已存在)                                   #
+#  &quot;w&quot;表示開啟檔案為純寫入(open for writing)模式：開新檔案  #
+#   作為後續寫入，寫入時若同名檔案已存在則刪除其資料(       #
+#   truncating the file first)                              #
+#  &quot;a&quot;表示開啟檔案為寫入附加模式(open for writing)：開新檔  #
+#   案作為後續寫入，寫入時若同名檔案已存在則將新增資料附加  #
+#   在原資料結尾(appending to the end of the file if it     #
+#   exists)                                                 #
+#  &quot;t&quot;(預設)表示開啟檔案為文字(text)模式                    #
+#  &quot;b&quot;表示開啟檔案為二進位(binary)*註模式                   #
+#  &quot;rb&quot;表示開啟二進位檔案為純讀取模式(由於&quot;t&quot;為預設，&quot;r&quot;相  #
+#   當於&quot;rt&quot;表示開啟文字檔案為純讀取模式)                   #
+#  &quot;wb&quot;表示開啟二進位檔案為純寫入模式(&quot;w&quot;相當於&quot;wt&quot;表示開啟 #
+#   文字檔案為純寫入模式)                                   #
+#  &quot;ab&quot;表示開啟二進位檔案為寫入附加模式(&quot;a&quot;相當於&quot;at&quot;表示開 #
+#   啟文字檔案為寫入附加模式)                               #
+#  &quot;r+&quot;表示開啟文字檔案為讀取(檔案必須已存在)後寫入模式(相  #
+#   當於&quot;r+t&quot;，&quot;+&quot; 表示更新(updating, reading and writing)  #
+#   模式)：開啟並讀取文字檔案作為後續同名檔案的寫入，寫入時 #
+#   並不刪除資料                                            #
+#  &quot;r+b&quot;表示開啟二進位檔案為讀取後寫入模式                  #
+#  &quot;w+&quot;(相當於&quot;w+t&quot;)表示開啟文字檔案為寫入後讀取(檔案不須於 #
+#   開啟前已存在)模式：開新檔案作為後續寫入後讀取，寫入時若 #
+#   同名檔案已存在則刪除其資料                              #
+#  &quot;w+b&quot;表示開啟二進位檔案為寫入後讀取模式&quot;a+&quot;(相當於&quot;a+t&quot;) #
+#   表示開啟文字檔案為寫入附加後讀取(檔案不須於開啟前已存在 #
+#   )模式：開新檔案作為後續寫入後讀取，寫入時若同名檔案已存 #
+#   在則將新增資料附加在原資料結尾                          #
+#  &quot;a+b&quot;表示開啟二進位檔案為寫入附加後讀取模式              #
+#                                                           #
+#############################################################
+
+## 例71(Python範例3)：
+file1 = open(&quot;D:\\file1.txt&quot;, &quot;w&quot;)
+type(file1)
+file1.write(&quot;A&#x27;s&quot;) ##write函數寫入文字檔，參數值必須為字串
+
+file1.close() ##關閉檔案，釋放記憶體資源，也使其他程式可讀取file1.txt
+
+
+##開啟R軟體，在R軟體中輸入下行#之後的程式
+# write.table(longley, file = &quot;D:\\file2.txt&quot;) 
+# 將R軟體中的內建longley資料輸出至D:\之下產生txt檔D:\file2.txt
+# 以下在Python中輸入
+file2 = open(&quot;D:\\file2.txt&quot;, &quot;r&quot;)
+file2.read() ##read函數一次讀取所有的檔案內容
+
+file2.close() 
+
+
+with open(&quot;D:\\file2.txt&quot;, &quot;r&quot;) as file2: ##注意with前不要有其他程式，否則會出現錯誤
+# 按Enter鍵；注意最後無需file2.close()
+  line = file2.readline() #注意必須相對上行(with)程式縮排(例如空兩格)，否則會出現錯誤
+# readline函數一次讀取一列；按Enter鍵
+  while line != &quot;&quot;: #注意必須相對with行程式縮排(與上行程式相同，例如空兩格)，否則會出現錯誤；按Enter鍵
+    line #注意必須相對上行(while)程式再縮排(例如空四格)，否則會出現錯誤；按Enter鍵
+    if line == &quot;&quot;: break #注意必須相對while行程式再縮排(與上行程式相同，例如空四格)，否則會出現錯誤；按Enter鍵
+    line = file2.readline() #注意必須相對while行程式再縮排(與上行程式相同，例如空四格)，否則會出現錯誤；多按Enter鍵一次結束with指令
+
+
+with open(&quot;D:\\file2.txt&quot;, &quot;r&quot;) as file2: #注意with前不要有其他程式，否則會出現錯誤；按Enter鍵
+  with open(&quot;D:\\file3.txt&quot;, &quot;w&quot;) as file3: #注意必須相對上行(with)程式縮排(例如空兩格)，否則會出現錯誤；按Enter鍵
+    for line in file2.readlines(): #注意必須相對上行(with)程式再縮排(例如空四格)，否則會出現錯誤
+# readlines函數輸出為串列；按Enter鍵
+      if line == &quot;&quot;: break #注意必須相對上行(for)程式再縮排(例如空六格)，否則會出現錯誤；按Enter鍵
+      line = &quot;-&quot; + line #注意必須相對for行程式再縮排(與上行程式相同，例如空六格)，否則會出現錯誤；按Enter鍵
+      file3.write(line) #注意必須相對for行程式再縮排(與上行程式相同，例如空六格)，否則會出現錯誤；多按Enter鍵一次結束with指令
+
+
+file4 = open(&quot;D:\\file4.csv&quot;, &quot;w&quot;)
+import csv
+csvwriter = csv.writer(file4, delimiter = &quot;,&quot;) ##writer函數輸出一個writer物件名為csvwriter，參數delimiter表示分隔符號
+csvreader = [[1, 2, 3], [4, 5, 7]]
+csvwriter.writerows(csvreader) ##writerows函數將csvreader的內容寫入csvwriter
+
+file4.close()
+
+
+## 在R軟體中再輸入下行#之後的程式
+# write.csv(longley, file = &quot;D:\\file5.csv&quot;) 
+# 將R軟體中的內建longley資料輸出至D:\之下產生csv檔D:\file5.csv
+# 以下在Python中輸入
+file5 = open(&quot;D:\\file5.csv&quot;, &quot;r&quot;)
+file4 = open(&quot;D:\\file4.csv&quot;, &quot;a&quot;)
+csvreader = csv.reader(file5, delimiter = &quot;,&quot;)
+csvwriter = csv.writer(file4, delimiter = &quot;,&quot;) ##reader函數讀取csv檔內容
+for line in csvreader: #注意for前不要有其他程式，否則會出現錯誤；迴圈的每1圈中line為1筆資料；按Enter鍵
+  line[0] = &quot;Yr&quot; + line[0] #注意必須相對上行(for)程式縮排(例如空兩格)，否則會出現錯誤；按Enter鍵
+  csvwriter.writerow(line) #注意必須相對for行程式縮排(與上行程式相同，例如空兩格)，否則會出現錯誤
+# writerow函數將line寫入csvwriter；多按Enter鍵一次結束迴圈
+
+file4.close()
+file5.close()
+
+
+#############################################################
+#                                                           #
+# Python中可使用以panda程式套件(非基本套件)中的read_excel(  #
+#  開啟一個要讀取的Excel檔案試算表，相當於前文字檔讀取的前  #
+#  兩步驟)、ExcelWriter(開啟一個要寫入的Excel檔案試算表，相 #
+#  當於前文字檔寫入的步驟一open指令的寫入模式)、to_excel(寫 #
+#  入到指定工作表，相當於前文字檔寫入的步驟二)、save(儲存試 #
+#  算表檔案，相當於前文字檔讀寫的步驟三close指令)等指令讀寫 #
+#  外部xlsx檔；pandas程式套件並可對資料進行進一步分析(例如  #
+#  一次求算多個敘述統計量)                                  #
+#                                                           #
+#############################################################
+
+## 例71(Python範例3，續1)：
+
+## 在R軟體中再輸入下兩行#之後的程式
+# library(openxlsx)
+# write.xlsx(longley, file = &quot;D:\\file6.xlsx&quot;,sheetName = &quot;Sheet1&quot;)
+# 將R軟體中的內建longley資料輸出至D:\之下產生xlsx檔D:\file6.xlsx
+# 以下在Python中輸入
+import pandas as pd
+file6 = pd.read_excel(&quot;D:\\file6.xlsx&quot;, sheet_name = &quot;Sheet1&quot;)
+type(file6)
+file6.head() ##注意Python的head函數預設值為5(R為6)筆
+file6.tail() ##注意Python的tail函數預設值為5(R為6)筆
+
+
+file7 = pd.ExcelWriter(&quot;D:\\file7.xlsx&quot;)
+file6.to_excel(file7, &quot;Sheet1&quot;)
+
+file8 = file6.describe() ##一次計算多個敘述統計量
+file8.to_excel(file7, &quot;Sheet3&quot;)
+file7.save()
+
+#############################################################
+#                                                           #
+# 可使用pandas程式套件下載財金資料，成為Python中的資料檔    #
+#                                                           #
+#############################################################
+
+## 例71(Python範例3，續2)：
+
+## 下載(需連接網際網路)交易資料
+import pandas_datareader.data as dr
+import datetime as dt
+file8 = pd.ExcelWriter(&quot;D:\\file8.xlsx&quot;)
+Code = (&quot;TSM&quot;, &quot;IBM&quot;) ##&quot;TSM&quot;與&quot;IBM&quot;分別為台股台積電(TSM)與美股IBM股票的代碼
+
+for i in range(0, len(Code)): #注意for前不要有其他程式，否則會出現錯誤；按Enter鍵
+  Data = dr.DataReader(Code[i], &quot;morningstar&quot;, dt.datetime(2007, 1, 1), dt.datetime(2007, 12, 31)) 
+## 注意必須相對for行程式縮排(與上行程式相同，例如空兩格)；第2個參數值morningstar表示下載點為morningstar
+# 第3與第4個參數分別代表下載開始日及結束日(以datatime函數將文字轉為時間格式)；按Enter鍵
+  Data.to_excel(file8, Code[i]) #注意必須相對for行程式縮排(與上行程式相同，例如空兩格)；多按Enter鍵一次結束迴圈
+
+file8.save()</code></pre></details>
+      </div>
+    </details>
+
+  <h3 id="intro-reticulate" class="article-heading">R 呼叫 Python｜reticulate 與 R Markdown</h3>
+  <p class="origin">PDF 第 54～60 頁 · 原稿 214～238</p>
+  <ol class="intro-steps">
+    <li><strong>準備解譯環境。</strong> 安裝並載入 <code>reticulate</code>，先選擇目前機器可用的 Python，再用 <code>py_available()</code> 和 <code>py_config()</code> 確認實際初始化的版本。<code>Sys.which()</code> 只反映指定名稱在系統路徑找到的位置。GUI 按鈕和 PDF 的 Windows 路徑只是當時示範。</li>
+    <li><strong>匯入模組、執行外部函數。</strong> <code>st &lt;- reticulate::import("statistics")</code> 後，<code>st$mean(c(1,2))</code> 得 1.5。原例在 Python 定義 <code>def f1(x=1): return -x**2 - x - 1</code>，透過 <code>source_python()</code> 載入。預設 1 得 −3，代入 2 得 −7。</li>
+    <li><strong>互動介面。</strong> <code>repl_python()</code> 切到 Python 主控台。<code>x2 = (1, 2)</code> 在 Python 中是 tuple，原稿此處的 <code>&lt;class 'list'&gt;</code> 與該語句不符。回 R 用 <code>py$x2</code> 取物件時，預設轉換可能顯示成 R 串列。</li>
+    <li><strong>R Markdown 步驟 1～2。</strong> YAML 設定標題和輸出，Markdown 文字介紹內容，程式區塊決定語言及執行。Chunk1 建 R 的 x1、x2，Chunk2 的 <code>x2 + 1</code> 將 2、3 改為 3、4。<code>echo=FALSE</code> 隱藏程式而保留輸出，<code>include=FALSE</code> 仍執行但兩者皆不顯示，<code>results="hide"</code> 隱藏一般文字結果。Knit 按文件順序從頭執行。</li>
+    <li><strong>步驟 3～4。</strong> Chunk3 選擇 Python 環境。Chunk4 定義 Python 的 x2 為 (1, 2)，以 <code>r.x2</code> 讀到 R 端的 (2, 3)。Chunk5 用 <code>py$x2</code> 讀 Python 的物件，<code>py$x1 = 1</code> 寫入 Python 環境。Chunk6 在 Python 算 <code>x1 - 1</code>，得 0。兩種語言同名變數各在自己的環境。</li>
+    <li><strong>反向呼叫。</strong> 原稿末頁提及 rpy2，可由 Python 端呼叫 R。版本設定與 R、Python 型別轉換是同一類問題。</li>
+  </ol>
+  <p class="theory-tip"><strong>用工具核對運算環境。</strong> 原稿用 Environment 查目前物件、History 查已執行的語句、Files 查工作目錄、Plots 核對圖、Packages 確認安裝及載入狀態、Help 查參數。套件也能從 R 主控台安裝與載入。當同一份 R Markdown 混用語言時，先確認套件與解譯器，再依區塊順序讀取跨語言物件。</p>
+  <details class="appendix-file course-archive" id="code-source-03-4">
+      <summary><strong>程式碼 4｜reticulate 與 R Markdown</strong><span>51 行逐行解說</span></summary>
+      <div class="appendix-detail">
+        <table class="appendix-lines" aria-label="程式碼 4｜reticulate 與 R Markdown逐行解說">
+          <thead><tr><th scope="col">行</th><th scope="col">原行語句</th><th scope="col">解說</th></tr></thead>
+          <tbody><tr data-source-line="11"><th scope="row">11</th><td><code>library(installr)</code></td><td>載入已安裝套件至搜尋路徑。本行設定為 「library(installr)」。</td></tr><tr data-source-line="12"><th scope="row">12</th><td><code>installr()</code></td><td>嘗試開啟 installr 的互動安裝選單，原稿用來選 RStudio。選單、安裝路徑和權限依系統而異。</td></tr><tr data-source-line="66"><th scope="row">66</th><td><code>?py_available</code></td><td>用 「py_available」 查詢指定主題的輔助頁。</td></tr><tr data-source-line="67"><th scope="row">67</th><td><code>py_available() ##檢查Python的安裝狀態，TRUE表示系統已經有Python</code></td><td>檢查 reticulate 所見的 Python 是否可用。本行設定為 「py_available()」。</td></tr><tr data-source-line="70"><th scope="row">70</th><td><code>?py_config</code></td><td>用 「py_config」 查詢指定主題的輔助頁。</td></tr><tr data-source-line="71"><th scope="row">71</th><td><code>py_config() ##檢視Python的詳細資訊</code></td><td>查看 Python 解譯器與依賴設定。本行設定為 「py_config()」。</td></tr><tr data-source-line="74"><th scope="row">74</th><td><code>?Sys.which</code></td><td>用 「Sys.which」 查詢指定主題的輔助頁。</td></tr><tr data-source-line="75"><th scope="row">75</th><td><code>Sys.which(&quot;Python&quot;) ##檢視目前所使用的Python之安裝路徑</code></td><td>從系統 PATH 查找可執行檔。本行設定為 「Sys.which(&quot;Python&quot;)」。</td></tr><tr data-source-line="77"><th scope="row">77</th><td><code>?use_python</code></td><td>用 「use_python」 查詢指定主題的輔助頁。</td></tr><tr data-source-line="78"><th scope="row">78</th><td><code>use_python(&quot;C:\\Users\\user\\ANACON~1\\Python.exe&quot;) ##登記(Configure)的所要使用的Python版本</code></td><td>指定希望 reticulate 使用的 Python 路徑。本行設定為 「use_python(&quot;C:\\Users\\user\\ANACON~1\\Python.exe&quot;)」。</td></tr><tr data-source-line="80"><th scope="row">80</th><td><code>?import</code></td><td>用 「import」 查詢指定主題的輔助頁。</td></tr><tr data-source-line="81"><th scope="row">81</th><td><code>st &lt;- import(&quot;statistics&quot;) ##在RStudio中載入Python中的statistics模組；比較Python中的語法為import statistics as st</code></td><td>從 R 載入一個 Python 模組。本行設定為 「st &lt;- import(&quot;statistics&quot;)」。</td></tr><tr data-source-line="82"><th scope="row">82</th><td><code>st$mean(c(1, 2)) ##透過使用$在RStudio中下達Python的指令；比較Python中的語法為st.mean((1, 2)) </code></td><td>從 Python statistics 模組取 mean，再用 R 的 c(1, 2) 傳入兩個值，結果為 1.5。</td></tr><tr data-source-line="85"><th scope="row">85</th><td><code>?source_python</code></td><td>用 「source_python」 查詢指定主題的輔助頁。</td></tr><tr data-source-line="86"><th scope="row">86</th><td><code>cat(&quot;def f1(x = 1): return -x**2 - x - 1&quot;, file = &quot;function f1.py&quot;) ##創造一個Python程式碼檔案，內容為自訂函數f1</code></td><td>把文字和值串成一段輸出，換行須明寫，輸入或設定含 「&quot;def f1(x = 1): return -x**2 - x …」、「file = &quot;function f1.py&quot;」。此例使用的檔案位置為「&quot;function f1.py&quot;」。</td></tr><tr data-source-line="87"><th scope="row">87</th><td><code>source_python(&quot;function f1.py&quot;) ##在RStudio中執行Python程式碼&quot;function f1.py&quot;</code></td><td>執行 Python 程式檔並把定義帶回 R。本行設定為 「source_python(&quot;function f1.py&quot;)」。</td></tr><tr data-source-line="88"><th scope="row">88</th><td><code>f1</code></td><td>在主控台查看目前 「f1」 的內容。</td></tr><tr data-source-line="89"><th scope="row">89</th><td><code>class(f1)</code></td><td>查看物件的類別，辨認會採用哪種方法，輸入或設定含 「f1」。</td></tr><tr data-source-line="90"><th scope="row">90</th><td><code>f1()    </code></td><td>呼叫從 Python 載入的 f1。使用預設 x = 1，得 −3。</td></tr><tr data-source-line="91"><th scope="row">91</th><td><code>f1(x = 2)</code></td><td>依參數名稱指定 x = 2，代入 −x² − x − 1 得 −7。</td></tr><tr data-source-line="92"><th scope="row">92</th><td><code>f1(2)</code></td><td>依位置傳進 2，效果與指定 x = 2 相同，回傳 −7。</td></tr><tr data-source-line="95"><th scope="row">95</th><td><code>?repl_python</code></td><td>用 「repl_python」 查詢指定主題的輔助頁。</td></tr><tr data-source-line="96"><th scope="row">96</th><td><code>repl_python() ##產生一個與Python互動的控制台，以下至exit之前為Python語法</code></td><td>切換到 Python 互動模式。本行設定為 「repl_python()」。</td></tr><tr data-source-line="99"><th scope="row">99</th><td><code>x2 = (1, 2) ##為Python語法；注意提示符號改為Python的&quot;&gt;&gt;&gt;&quot;</code></td><td>在 repl_python 內執行 Python，建立兩個元素的 tuple。</td></tr><tr data-source-line="100"><th scope="row">100</th><td><code>type(x2) #為Python語法</code></td><td>在 Python 查到 x2 的型別為 tuple。R 顯示的 list 是跨語言轉換後的型別。</td></tr><tr data-source-line="101"><th scope="row">101</th><td><code>exit </code></td><td>在互動介面離開 Python，回 R 提示符號。若該介面只辨認呼叫形式，可用 exit()。</td></tr><tr data-source-line="104"><th scope="row">104</th><td><code>py$x2 ##透過$表示在RStudio中讀取Python建立的物件</code></td><td>從 「py」 取出名為 「x2」 的欄位或成員。</td></tr><tr data-source-line="105"><th scope="row">105</th><td><code>class(py$x2) ##R會顯示為list類型</code></td><td>查看物件的類別，辨認會採用哪種方法，輸入或設定含 「py$x2」。</td></tr><tr data-source-line="128"><th scope="row">128</th><td><code>title: &quot;Test&quot;</code></td><td>R Markdown 的 YAML 標題欄，將輸出標題設成 Test。</td></tr><tr data-source-line="132"><th scope="row">132</th><td><code>Chunk1</code></td><td>把 R Markdown 的這個程式區塊命名為 Chunk1。</td></tr><tr data-source-line="135"><th scope="row">135</th><td><code>x1 &lt;- 2;x1</code></td><td>把值 「2」 存成 「x1」。接著在主控台查看目前 「x1」 的內容。</td></tr><tr data-source-line="136"><th scope="row">136</th><td><code>x2 &lt;- c(2, 3) </code></td><td>接成一個向量，必要時轉成共同型別，輸入或設定含 「2」、「3」，將結果存入 「x2」。</td></tr><tr data-source-line="142"><th scope="row">142</th><td><code>可輸入名稱 &lt;- 物件值</code></td><td>R Markdown 內的文字說明，讀者看到它，但文件渲染不會把它當作 R 語句。</td></tr><tr data-source-line="148"><th scope="row">148</th><td><code>Chunk2</code></td><td>把 R Markdown 的這個程式區塊命名為 Chunk2。</td></tr><tr data-source-line="153"><th scope="row">153</th><td><code>x2 + 1 </code></td><td>對 R 端的數值向量 x2 逐元素加 1，得到 3 與 4。</td></tr><tr data-source-line="159"><th scope="row">159</th><td><code>元素與實數相加</code></td><td>R Markdown 的說明文字，解釋前一個區塊的向量逐項運算。</td></tr><tr data-source-line="166"><th scope="row">166</th><td><code>Chunk3</code></td><td>把 R Markdown 的這個程式區塊命名為 Chunk3。</td></tr><tr data-source-line="169"><th scope="row">169</th><td><code>include=FALSE</code></td><td>Chunk3 選項。仍執行該區塊，渲染時隱藏程式與結果。</td></tr><tr data-source-line="172"><th scope="row">172</th><td><code>require(reticulate)</code></td><td>嘗試載入套件並回傳成功與否。本行設定為 「require(reticulate)」。</td></tr><tr data-source-line="173"><th scope="row">173</th><td><code>use_python(&quot;C:\\Users\\user\\ANACON~1\\Python.exe&quot;)</code></td><td>指定希望 reticulate 使用的 Python 路徑。本行設定為 「use_python(&quot;C:\\Users\\user\\ANACON~1\\Python.exe&quot;)」。</td></tr><tr data-source-line="178"><th scope="row">178</th><td><code>在R中執行Python的套件與函數</code></td><td>R Markdown 介紹 reticulate 的段落文字。</td></tr><tr data-source-line="186"><th scope="row">186</th><td><code>results=&quot;hide&quot;</code></td><td>R 區塊選項，隱藏一般文字結果，按其餘選項決定是否顯示程式。</td></tr><tr data-source-line="189"><th scope="row">189</th><td><code>Chunk4</code></td><td>把 R Markdown 的這個程式區塊命名為 Chunk4。</td></tr><tr data-source-line="192"><th scope="row">192</th><td><code>x2 = (1, 2);x2</code></td><td>在 Python 區塊建立 Python 的 x2 為 tuple (1, 2)，最後的裸露名稱顯示其值。</td></tr><tr data-source-line="193"><th scope="row">193</th><td><code>r.x2</code></td><td>在 Python 使用 r.x2 讀取 R 端的原向量 2、3，與上一行的 Python x2 是各自的物件。</td></tr><tr data-source-line="197"><th scope="row">197</th><td><code>因為載入reticulate套件，我們可在Python區塊中讀取R區塊的x2；而Python區塊的x2與R區塊的x2不一樣</code></td><td>R Markdown 說明文字，指出 R 與 Python 的同名變數各在自己環境中。</td></tr><tr data-source-line="205"><th scope="row">205</th><td><code>Chunk5</code></td><td>把 R Markdown 的這個程式區塊命名為 Chunk5。</td></tr><tr data-source-line="208"><th scope="row">208</th><td><code>py$x2;py$x1=1</code></td><td>第一段在 R 讀 Python 的 x2。第二段替 Python 環境設定 x1 為 1。</td></tr><tr data-source-line="212"><th scope="row">212</th><td><code>因為載入reticulate套件，我們可透過$表示在RStudio中讀取Python建立的物件</code></td><td>R Markdown 說明文字，解釋在 R 以 $ 讀寫 Python 環境。</td></tr><tr data-source-line="215"><th scope="row">215</th><td><code>Chunk6</code></td><td>把 R Markdown 的這個程式區塊命名為 Chunk6。</td></tr><tr data-source-line="218"><th scope="row">218</th><td><code>x1 - 1</code></td><td>在 Python 區塊用上一個 R 區塊傳過來的 x1 減 1，結果為 0。</td></tr></tbody>
+        </table>
+        <details class="appendix-raw"><summary>查看所對應原始碼與註解</summary><pre tabindex="0"><code>#############################################################
+#                                                           #
+# 使用R呼叫Python程式                                       #
+# 2017年，RStudio開發了一個名為reticulate的程式套件，該套件 #
+#  的指令使我們可在R中執行Python的套件與函數                #
+#                                                           #
+#############################################################
+
+
+##安裝RStudio
+library(installr)
+installr()
+## R軟體開啟詢問想要安裝或更新的R相關軟體時，連接網際網路、點選RStudio並按確定，即可開始下載並安裝RStudio
+## 也可以不透過R軟體，從RStudio軟體的網站http://www.rstudio.com/ 下載免費版本的RStudio軟體
+
+
+#############################################################
+#                                                           #
+# 執行RStudio軟體，可發現除了左上角的R Console命令視窗外，  #
+#  右上角與右下角尚有其他R軟體所沒有的標籤，便於使用者撰寫  #
+#  程式：                                                   #
+#  (右上角)Environment標籤：顯示目前環境下所有(包括使用者自 #
+#   訂於Global Environment，及各載入物件中)被定義的 物件名  #
+#   稱與值；另可匯入資料(Import Dataset)、清除(Clear)使用者 #
+#   自訂的物件                                              #
+#  (右上角)History標籤：顯示執行過的所有指令，另可載入程式  #
+#   檔的指令但不予執行(即loadhistory函數)；選擇部分執行過的 #
+#   指令至命令視窗(To Console)再次執行、至新的命令稿(To     #
+#   Source)、或清除顯示紀錄；清除執行過的所有指令           #
+#  (右下角)Files標籤：顯示目前現行目錄(working directory)下 #
+#   的所有檔案；另可開啟新資料夾(New Folder)；選擇部分現行  #
+#   目錄的檔案後刪除(Delete)、重新命名(Rename)、複製(Copy)  #
+#   、移動(Move)；設定(Set as)現行目錄                      #
+#  (右下角)Plots標籤：紀錄我們用程式畫出的圖形。在畫出圖形  #
+#   後，可放大(Zoom)檢視、輸出(Export)；選擇部分或全部圖形  #
+#   後清除(remove/clear)                                    #
+#  (右下角)Packages標籤：列出所有已安裝及已載入的程式套件、 #
+#   用途敘述、及版本；勾選/ 不勾選 程式套件後RStudio自動 載 #
+#   入/從記憶體中移除  該程式套件；下載並安裝其他程式套件； #
+#   檢視程式套件的更新情形並執行更新                        #
+#  (右下角)Help標籤：(在使用者輸入help、?、help.search、??  #
+#   等指令後)顯示線上輔助檔案而無需另開視窗                 #
+#                                                           #
+# 對於命令視窗，RStudio軟體也提供部分R軟體沒有的功能，使使  #
+#  用者撰寫程式時更加便利：                                 #
+#  自動完成功能：                                           #
+#   在使用者輸入完整函數時(例如plot)，無須按下Tab鍵，       #
+#    RStudio軟體即顯示所有相似函數供選擇；各函數除名稱外，  #
+#    亦顯示函數所在程式套件與基本說明(R軟體僅顯示名稱)      #
+#   在使用者輸入括號( 即(、[、{)或引號( 即&#x27;、&quot;)的左半部時， #
+#    RStudio軟體即自動出現右半部( 即)、]、}、&#x27;、&quot;)          #
+#  歷史查詢功能：按下Ctrl+↑ 鍵RStudio軟體即顯示所有執行過的 #
+#    所有指令供選擇                                         #
+#                                                           #
+#  以下必須於RStudio中執行，且電腦中須有Python’s IDLE或IDE  #
+#  連接網際網路，開啟Rstudio(注意：在R軟體中無法下載安裝)並 #
+#   選擇(右下角)Packages標籤、Install，在                   #
+#   Packages (separate multiple with space or comma):空格鍵 #
+#   入reticulate，按install，Rstudio會開始下載安裝          #
+#   reticulate程式套件                                      #
+#  (在Packages標籤下)勾選reticulate，載入reticulate程式套件 #
+#                                                           #
+#############################################################
+
+
+?py_available
+py_available() ##檢查Python的安裝狀態，TRUE表示系統已經有Python
+
+
+?py_config
+py_config() ##檢視Python的詳細資訊
+
+
+?Sys.which
+Sys.which(&quot;Python&quot;) ##檢視目前所使用的Python之安裝路徑
+
+?use_python
+use_python(&quot;C:\\Users\\user\\ANACON~1\\Python.exe&quot;) ##登記(Configure)的所要使用的Python版本
+
+?import
+st &lt;- import(&quot;statistics&quot;) ##在RStudio中載入Python中的statistics模組；比較Python中的語法為import statistics as st
+st$mean(c(1, 2)) ##透過使用$在RStudio中下達Python的指令；比較Python中的語法為st.mean((1, 2)) 
+
+
+?source_python
+cat(&quot;def f1(x = 1): return -x**2 - x - 1&quot;, file = &quot;function f1.py&quot;) ##創造一個Python程式碼檔案，內容為自訂函數f1
+source_python(&quot;function f1.py&quot;) ##在RStudio中執行Python程式碼&quot;function f1.py&quot;
+f1
+class(f1)
+f1()    
+f1(x = 2)
+f1(2)
+
+
+?repl_python
+repl_python() ##產生一個與Python互動的控制台，以下至exit之前為Python語法
+
+
+x2 = (1, 2) ##為Python語法；注意提示符號改為Python的&quot;&gt;&gt;&gt;&quot;
+type(x2) #為Python語法
+exit 
+##返回R，以下為R語法
+
+py$x2 ##透過$表示在RStudio中讀取Python建立的物件
+class(py$x2) ##R會顯示為list類型
+
+
+## 以markdown程式套件撰寫Python程式
+
+
+#############################################################
+#                                                           #
+# 從Packages標籤下載安裝並執行markdown程式套件及相關的knitr #
+#  程式套件                                                 #
+# 開啟一R Markdown文件。依序點選命令視窗左上的File、        #
+#  New File、R Markdown…，RStudio會出現畫面                 #
+# 可在Title:與Author:輸入文件的標題與作者(或不輸入亦可)，按 #
+#  Ok。 RStudio會出現名為”Untitled1”的新視窗                #
+# 按Knit，RStudio會要求先儲存R Markdown文件。儲存後原名     #
+#  ”Untitled1”的視窗會改名為所儲存的文件名稱，Rstudio會在所 #
+#  儲存的目錄下另輸出一個同名的HTML檔，同時在左下角新增一個 #
+#  名為RMarkdown1的標籤，並開啟一個HTML預覽視窗如下，同時開 #
+#  啟一個HTML預覽視窗                                       #
+#                                                           #
+#############################################################
+
+## 在RMarkdown1.RMD視窗中，將第2列(設定HTML預覽視窗的標題)的title: &quot;Untitled&quot;改為
+title: &quot;Test&quot;
+
+## 第16-18列稱為一個程式區塊(Code Chunk)，底色為灰色，第16列的{r cars}表示為R程式，區塊名稱為cars；
+## 第17列的summary(cars)為區塊的程式內容。將區塊的名稱改為
+Chunk1
+
+## 程式內容改為
+x1 &lt;- 2;x1
+x2 &lt;- c(2, 3) 
+
+## 區塊Chunk1之前的第10列設定程式說明的標題，第11-15列的文字設定程式的說明。將第10列原先的## R Markdown改為
+## 建立物件
+
+## 第11-15列的原文字改為
+可輸入名稱 &lt;- 物件值
+
+## 按Knit，RMarkdown1.RMD會儲存更新；另執行程式內容，HTML預覽視窗會改變
+
+
+## 繼續將RMarkdown1.RMD視窗中，名稱原為pressure的區塊改為
+Chunk2
+
+## 區塊名稱後的echo=FALSE為直接輸入在{}中的參數與設定值，表示HTML預覽視窗僅顯示輸出結果，不顯示程式碼；
+## 其他可設定的參數與設定值還有include=FALSE (不顯示程式內容及輸出結果，例如載入套件時，可能不需顯示出來)、results=&quot;hide&quot; (僅顯示程式碼，不顯示輸出結果)
+## 將區塊Chunk2程式內容改為
+x2 + 1 
+
+## 區塊Chunk2之前的說明標題## Including Plots改為
+##數學函數
+
+## 程式說明的原文字改為
+元素與實數相加
+
+## 按Knit，RMarkdown1.RMD會儲存更新；另執行程式內容，HTML預覽視窗會改變
+
+
+## 繼續在RMarkdown1.RMD視窗中，點選區塊Chunk2執行結果的右上角╳，清除(Clear)執行結果
+## 將游標移至區塊Chunk2之後，於右上角依序點選Insert、R，新增一個R語言區塊；將區塊名稱設定為
+Chunk3
+
+## 區塊名稱後設定
+include=FALSE
+
+## 在{}中；程式內容輸入
+require(reticulate)
+use_python(&quot;C:\\Users\\user\\ANACON~1\\Python.exe&quot;)
+
+## 區塊Chunk3之前輸入
+##reticulate程式套件
+
+在R中執行Python的套件與函數
+
+## 按Knit，RMarkdown1.RMD會儲存更新；另執行程式內容，HTML預覽視窗會改變
+
+
+## 繼續在RMarkdown1.RMD視窗中，清除所有區塊的執行結果
+## 將游標移至區塊Chunk2後，按Backspace鍵刪除區塊Chunk2，但保留之前的文字說明
+## 將區塊Chunk1區塊名稱後設定
+results=&quot;hide&quot;
+
+## 在{}中，將游標移至區塊Chunk3後，於右上角依序點選Insert、Python，新增一個Python語言區塊，名稱設定為
+Chunk4
+
+## 程式內容輸入
+x2 = (1, 2);x2
+r.x2
+
+## 區塊Chunk4之前輸入
+##新增Python語言區塊
+因為載入reticulate套件，我們可在Python區塊中讀取R區塊的x2；而Python區塊的x2與R區塊的x2不一樣
+
+## 按Knit，RMarkdown1.RMD會儲存更新；另執行程式內容，HTML預覽視窗會改變
+
+
+## 繼續在RMarkdown1.RMD視窗中，將區塊setup之前的title: &quot;Test&quot;與output: html_document等兩列文字說明、
+#  區塊Chunk1與Chunk3之間的文字說明全部刪除
+## 將游標移至區塊Chunk4後，新增一個R語言區塊，名稱設定為
+Chunk5
+
+## 程式內容輸入
+py$x2;py$x1=1
+
+## 區塊Chunk5之前輸入
+##使用R呼叫Python物件
+因為載入reticulate套件，我們可透過$表示在RStudio中讀取Python建立的物件
+
+## 將游標移至區塊Chunk5後，新增一個Python語言區塊，名稱設定為
+Chunk6
+
+## 程式內容輸入
+x1 - 1
+
+## 按Knit，RMarkdown1.RMD會儲存更新；另執行程式內容，HTML預覽視窗會改變
+
+
+#############################################################
+#                                                           #
+# 關於R Markdown的操作，R Studio主選項中的Help項下的        #
+#  Markdown Quick Reference有更多的說明                     #
+#                                                           #
+# Python中也有一個名為rpy2的程式套件，該套件的指令使我們可  #
+#  在Python中執行R的套件與函數。 rpy2套件的說明可參考網頁   #
+#  https://rpy2.readthedocs.io/en/version_2.8.x/            #
+#                                                           #
+#############################################################</code></pre></details>
+      </div>
+    </details>
+
+  
+    </section>
+
+<h2 class="article-heading" id="worked">例題與詳解</h2>
+<article class="question" id="example-1">
+  <div class="question-head"><h3>例題 1　先對齊位置，再對齊條件</h3><span class="topic">自編程式例題</span></div>
+  <section class="original-question"><header><h4>題目</h4></header><p>等待時間為 5、6、7、8 分鐘。用 R 與 Python 各取第一筆、前三筆、至少 7 分鐘的值，再模擬每筆多等 2 分鐘的結果。</p></section>
+  <div class="code-pair"><div class="code-block">
+  <div class="code-head"><span>R</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="R 程式碼"><code><span class="code-line" data-line="1">wait &lt;- c(5, 6, 7, 8)</span>
+<span class="code-line" data-line="2">wait[1]</span>
+<span class="code-line" data-line="3">wait[1:3]</span>
+<span class="code-line" data-line="4">wait[wait &gt;= 7]</span>
+<span class="code-line" data-line="5">wait + 2</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（5 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>建四筆等待值的數值向量。</dd></div>
+      <div><dt>第 2 行</dt><dd>R 位置從 1 開始，取到第一筆 5。</dd></div>
+      <div><dt>第 3 行</dt><dd>1:3 產生 1、2、3 三個位置，取到 5、6、7。</dd></div>
+      <div><dt>第 4 行</dt><dd>將符合至少 7 的位置保留，結果為 7、8。</dd></div>
+      <div><dt>第 5 行</dt><dd>把純量 2 加至每一個元素，得到 7、8、9、10。</dd></div>
+    </dl>
+  </details>
+</div><div class="code-block">
+  <div class="code-head"><span>Python</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="Python 程式碼"><code><span class="code-line" data-line="1">wait = [5, 6, 7, 8]</span>
+<span class="code-line" data-line="2">print(wait[0])</span>
+<span class="code-line" data-line="3">print(wait[:3])</span>
+<span class="code-line" data-line="4">print([minutes for minutes in wait if minutes &gt;= 7])</span>
+<span class="code-line" data-line="5">print([minutes + 2 for minutes in wait])</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（5 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>建立四筆等待值的串列。</dd></div>
+      <div><dt>第 2 行</dt><dd>Python 索引從 0 開始，取到第一筆 5。</dd></div>
+      <div><dt>第 3 行</dt><dd>由預設起點 0 切到索引 3 之前，得到 5、6、7。</dd></div>
+      <div><dt>第 4 行</dt><dd>依序讀取每筆，只有符合至少 7 的值被留下。</dd></div>
+      <div><dt>第 5 行</dt><dd>逐筆加 2，再組成結果串列 7、8、9、10。</dd></div>
+    </dl>
+  </details>
+</div></div>
+  <ol class="answers">
+    <li class="subpart"><h4><span class="part">(a)</span>位置先換成口語</h4><p>「第一筆」為 5。「前三筆」依序為 <strong>5、6、7</strong>。兩種索引的起點不同，取到的是同三筆觀測。</p></li>
+    <li class="subpart"><h4><span class="part">(b)</span>每筆套用同一規則</h4><p>兩邊都保留 7、8。加 2 的結果都是 <strong>7、8、9、10</strong>。Python 的寫法在每次迭代中只把一個值加 2。</p></li>
+  </ol>
+</article>
+
+<article class="question" id="example-2">
+  <div class="question-head"><h3>例題 2　空白與 0 都要正確讀入</h3><span class="topic">自編程式例題</span></div>
+  <section class="original-question"><header><h4>題目</h4></header><p>四筆等待時間依序為 5、空白、7、0。找出缺失的訂單代號，並用有效紀錄算平均。</p></section>
+  <div class="code-pair"><div class="code-block">
+  <div class="code-head"><span>R</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="R 程式碼"><code><span class="code-line" data-line="1">source_text &lt;- paste(&quot;id,wait_min&quot;, &quot;A01,5&quot;, &quot;A02,&quot;, &quot;A03,7&quot;, &quot;A04,0&quot;,</span>
+<span class="code-line" data-line="2">                     sep = &quot;\n&quot;)</span>
+<span class="code-line" data-line="3">orders &lt;- read.csv(text = source_text, na.strings = c(&quot;&quot;, &quot;NA&quot;))</span>
+<span class="code-line" data-line="4">valid &lt;- orders$wait_min[!is.na(orders$wait_min)]</span>
+<span class="code-line" data-line="5">print(orders$id[is.na(orders$wait_min)])</span>
+<span class="code-line" data-line="6">print(c(n = length(valid), average = mean(valid)))</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（6 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>準備一列欄名與四筆記錄，A02 空白、A04 為 0。</dd></div>
+      <div><dt>第 2 行</dt><dd>每一行以換行字元分隔，形成多列的 CSV 字串。</dd></div>
+      <div><dt>第 3 行</dt><dd>讀入整段字串，將空白與文字 NA 辨識為缺失。</dd></div>
+      <div><dt>第 4 行</dt><dd>以非缺失作條件篩選等待欄，得到 5、7、0。</dd></div>
+      <div><dt>第 5 行</dt><dd>用原表缺失的位置取對應代號，只得到 A02。</dd></div>
+      <div><dt>第 6 行</dt><dd>印出有效筆數 3 和平均 4，名稱由 c 的具名元素提供。</dd></div>
+    </dl>
+  </details>
+</div><div class="code-block">
+  <div class="code-head"><span>Python</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="Python 程式碼"><code><span class="code-line" data-line="1">from csv import DictReader</span>
+<span class="code-line" data-line="2">from io import StringIO</span>
+<span class="code-line" data-line="3">from statistics import mean</span>
+<span class="code-line" data-line="4"></span>
+<span class="code-line" data-line="5">source_text = &quot;id,wait_min\nA01,5\nA02,\nA03,7\nA04,0\n&quot;</span>
+<span class="code-line" data-line="6">orders = list(DictReader(StringIO(source_text)))</span>
+<span class="code-line" data-line="7">values = [</span>
+<span class="code-line" data-line="8">    None if row[&quot;wait_min&quot;] == &quot;&quot; else int(row[&quot;wait_min&quot;])</span>
+<span class="code-line" data-line="9">    for row in orders</span>
+<span class="code-line" data-line="10">]</span>
+<span class="code-line" data-line="11">missing_ids = [row[&quot;id&quot;] for row, value in zip(orders, values) if value is None]</span>
+<span class="code-line" data-line="12">valid = [value for value in values if value is not None]</span>
+<span class="code-line" data-line="13">print(missing_ids)</span>
+<span class="code-line" data-line="14">print({&quot;n&quot;: len(valid), &quot;average&quot;: mean(valid)})</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（13 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>匯入可按欄名讀資料的 CSV 解析器。</dd></div>
+      <div><dt>第 2 行</dt><dd>匯入 StringIO，讓字串能像文字檔一樣被讀取。</dd></div>
+      <div><dt>第 3 行</dt><dd>匯入算術平均函數。</dd></div>
+      <div><dt>第 5 行</dt><dd>建立含標題、空白欄與有效 0 的四筆資料。</dd></div>
+      <div><dt>第 6 行</dt><dd>把解析出的每列字典收進串列，數值欄暫時仍是字串。</dd></div>
+      <div><dt>第 7 行</dt><dd>開始逐列產生等待值的串列。</dd></div>
+      <div><dt>第 8 行</dt><dd>遇空白轉成 None，其餘欄位轉為整數。</dd></div>
+      <div><dt>第 9 行</dt><dd>依原始訂單順序處理各列，保留原位置。</dd></div>
+      <div><dt>第 10 行</dt><dd>結束串列生成式，values 為 5、None、7、0。</dd></div>
+      <div><dt>第 11 行</dt><dd>把每筆原資料與轉換後的值配對，取出缺失筆的代號。</dd></div>
+      <div><dt>第 12 行</dt><dd>保留所有非 None 的值，有效的 0 也保留。</dd></div>
+      <div><dt>第 13 行</dt><dd>列印缺失紀錄的代號 A02。</dd></div>
+      <div><dt>第 14 行</dt><dd>以字典列印有效筆數 3 和平均 4。</dd></div>
+    </dl>
+  </details>
+</div></div>
+  <ol class="answers">
+    <li class="subpart"><h4><span class="part">(a)</span>先對齊清理規則</h4><p>兩段程式都把 A02 的空白標成缺失。A04 等 0 分鐘，仍是有效的觀測。Python 若寫成 <code>if value</code> 會一併漏掉 0，應明確判斷 <code>value is not None</code>。</p></li>
+    <li class="subpart"><h4><span class="part">(b)</span>對齊平均數的分母</h4><div class="equation">有效筆數 = 3，平均 = (5 + 7 + 0) ÷ 3 = <strong>4 分鐘</strong>。</div><p>若真的讀一個檔案，R 可把 <code>text = source_text</code> 換成檔案路徑參數。Python 可把 <code>StringIO</code> 換成用 <code>with open(..., encoding="utf-8", newline="")</code> 開啟的檔案，並在 <code>with</code> 內讀完。</p></li>
+  </ol>
+</article>
+
+<section class="question practice-section textbook-section" id="textbook" aria-labelledby="textbook-heading">
+  <h2 id="textbook-heading">教科書習題</h2>
+  <p class="practice-intro">把題目資料讀成相同結構，再對齊 R 與 Python 的欄位、運算和核對方式。 題次沿用原書，頁碼採 EPUB 記錄的紙本頁碼。</p>
+  <article class="practice-item book-item" id="book-1-9">
+    <h3>1.9　姓名及薪資都有逗號，如何讀 CSV？</h3>
+    <p class="origin">教科書第 1 章 · 紙本第 16 頁 · 對應 CSV 引號、欄位型別與單位</p>
+    <section class="original-question book-prompt" aria-label="教科書英文原題">
+      <header><h4>英文原題</h4></header>
+      <div lang="en"><p>1.9 Athletes’ salaries. Here is a small part of a data set that describes Major League Baseball players as of opening day of the 2018 season:</p>
+<div class="table-wrap"><table><tbody><tr><td>Player</td><td>Team</td><td>Position</td><td>Age</td><td>Salary</td></tr>
+<tr><td>⋮</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Trout, Mike</td><td>Angels</td><td>Outfielder</td><td>26</td><td>34,083</td></tr>
+<tr><td>Headley, Chase</td><td>Padres</td><td>Third base</td><td>33</td><td>13,000</td></tr>
+<tr><td>Axford, John</td><td>Blue Jays</td><td>Pitcher</td><td>35</td><td>1,500</td></tr>
+<tr><td>Sabathia, C. C.</td><td>Yankees</td><td>Pitcher</td><td>38</td><td>10,000</td></tr>
+<tr><td>⋮</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<ol type="a"><li>What individuals does this data set describe?</li><li>In addition to the player’s name, how many variables does the data set contain? Which of these variables take numerical values?</li><li>What do you think are the units in which each of the numerical variables is expressed? For example, what does it mean to give Mike Trout’s annual salary as 34,083? (Hint: The average annual salary of a Major League Baseball player on opening day, 2018, was, with roundoff, $4,520,000.)</li></ol></div>
+    </section>
+    <div class="book-meaning"><p><strong>題意。</strong> 辨認 2018 年開幕日的 MLB 資料中，每列描述的對象、姓名外的變數和它們的單位。</p></div>
+    <details class="practice-answer">
+      <summary>展開詳解與程式練習</summary>
+      <div class="book-solution"><ol type="a">
+  <li>觀測單位是一位美國職棒大聯盟球員。題目只列出四位的資料。</li>
+  <li>姓名外有四個變數。球隊、守備位置是類別，年齡、年薪是數量。</li>
+  <li>年齡以歲計。年薪的表列單位是<strong>千美元</strong>，所以 34,083 表示 34,083,000 美元。若把 34,083 當作美元，整欄的金額會少三個數量級。</li>
+</ol>
+<h4>R 與 Python 延伸｜處理引號、千分位與換算</h4>
+<p>姓名裡的逗號和薪資的千分位都放在 CSV 引號內。讀入後先移掉薪資的千分位逗號，再把表列值換成美元。</p>
+<div class="code-pair"><div class="code-block">
+  <div class="code-head"><span>R</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="R 程式碼"><code><span class="code-line" data-line="1">csv_lines &lt;- c(</span>
+<span class="code-line" data-line="2">  &#x27;player,team,position,age,salary_thousands&#x27;,</span>
+<span class="code-line" data-line="3">  &#x27;&quot;Trout, Mike&quot;,Angels,Outfielder,26,&quot;34,083&quot;&#x27;,</span>
+<span class="code-line" data-line="4">  &#x27;&quot;Headley, Chase&quot;,Padres,Third base,33,&quot;13,000&quot;&#x27;,</span>
+<span class="code-line" data-line="5">  &#x27;&quot;Axford, John&quot;,Blue Jays,Pitcher,35,&quot;1,500&quot;&#x27;,</span>
+<span class="code-line" data-line="6">  &#x27;&quot;Sabathia, C. C.&quot;,Yankees,Pitcher,38,&quot;10,000&quot;&#x27;</span>
+<span class="code-line" data-line="7">)</span>
+<span class="code-line" data-line="8">players &lt;- read.csv(text = paste(csv_lines, collapse = &quot;\n&quot;))</span>
+<span class="code-line" data-line="9">thousands &lt;- as.numeric(gsub(&quot;,&quot;, &quot;&quot;, players$salary_thousands, fixed = TRUE))</span>
+<span class="code-line" data-line="10">players$salary_dollars &lt;- thousands * 1000</span>
+<span class="code-line" data-line="11">players[1, c(&quot;player&quot;, &quot;age&quot;, &quot;salary_dollars&quot;)]</span>
+<span class="code-line" data-line="12">nrow(players)</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（12 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>開始建立一列一行的 CSV 文字向量。</dd></div>
+      <div><dt>第 2 行</dt><dd>標頭寫明最後一欄的薪資單位是千美元。</dd></div>
+      <div><dt>第 3 行</dt><dd>姓名與薪資含有逗號，使用 CSV 的雙引號包住。</dd></div>
+      <div><dt>第 4 行</dt><dd>依同樣欄序輸入第二位球員。</dd></div>
+      <div><dt>第 5 行</dt><dd>依同樣欄序輸入第三位球員。</dd></div>
+      <div><dt>第 6 行</dt><dd>保留第四位球員姓名內的標點。</dd></div>
+      <div><dt>第 7 行</dt><dd>結束 CSV 文字向量。</dd></div>
+      <div><dt>第 8 行</dt><dd>以換行接回 CSV，按引號規則讀成資料框。</dd></div>
+      <div><dt>第 9 行</dt><dd>移除薪資千分位逗號並把清理後的文字轉為數值。</dd></div>
+      <div><dt>第 10 行</dt><dd>乘以 1,000 將千美元換成美元並存入新欄。</dd></div>
+      <div><dt>第 11 行</dt><dd>使用從 1 起算的位置核對第一位球員。</dd></div>
+      <div><dt>第 12 行</dt><dd>檢查四列球員都完整讀入。</dd></div>
+    </dl>
+  </details>
+</div><div class="code-block">
+  <div class="code-head"><span>Python</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="Python 程式碼"><code><span class="code-line" data-line="1">from csv import DictReader</span>
+<span class="code-line" data-line="2">from io import StringIO</span>
+<span class="code-line" data-line="3">csv_lines = [</span>
+<span class="code-line" data-line="4">    &#x27;player,team,position,age,salary_thousands&#x27;,</span>
+<span class="code-line" data-line="5">    &#x27;&quot;Trout, Mike&quot;,Angels,Outfielder,26,&quot;34,083&quot;&#x27;,</span>
+<span class="code-line" data-line="6">    &#x27;&quot;Headley, Chase&quot;,Padres,Third base,33,&quot;13,000&quot;&#x27;,</span>
+<span class="code-line" data-line="7">    &#x27;&quot;Axford, John&quot;,Blue Jays,Pitcher,35,&quot;1,500&quot;&#x27;,</span>
+<span class="code-line" data-line="8">    &#x27;&quot;Sabathia, C. C.&quot;,Yankees,Pitcher,38,&quot;10,000&quot;&#x27;,</span>
+<span class="code-line" data-line="9">]</span>
+<span class="code-line" data-line="10">players = list(DictReader(StringIO(&quot;\n&quot;.join(csv_lines))))</span>
+<span class="code-line" data-line="11">for row in players:</span>
+<span class="code-line" data-line="12">    row[&quot;age&quot;] = int(row[&quot;age&quot;])</span>
+<span class="code-line" data-line="13">    row[&quot;salary_dollars&quot;] = int(row[&quot;salary_thousands&quot;].replace(&quot;,&quot;, &quot;&quot;)) * 1000</span>
+<span class="code-line" data-line="14">first = players[0]</span>
+<span class="code-line" data-line="15">print(first[&quot;player&quot;], first[&quot;age&quot;], first[&quot;salary_dollars&quot;])</span>
+<span class="code-line" data-line="16">print(len(players))</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（16 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>載入可依 CSV 標頭輸出字典的讀取工具。</dd></div>
+      <div><dt>第 2 行</dt><dd>將記憶體內文字提供給需要檔案介面的工具。</dd></div>
+      <div><dt>第 3 行</dt><dd>開始建立一筆紀錄一個字串的串列。</dd></div>
+      <div><dt>第 4 行</dt><dd>標頭固定欄位名稱和薪資的單位。</dd></div>
+      <div><dt>第 5 行</dt><dd>保留姓名和薪資的 CSV 引號。</dd></div>
+      <div><dt>第 6 行</dt><dd>同欄序加入第二筆球員資料。</dd></div>
+      <div><dt>第 7 行</dt><dd>同欄序加入第三筆球員資料。</dd></div>
+      <div><dt>第 8 行</dt><dd>同欄序加入第四筆球員資料。</dd></div>
+      <div><dt>第 9 行</dt><dd>結束 CSV 文字串列。</dd></div>
+      <div><dt>第 10 行</dt><dd>依換行接回文字，讓 CSV 讀取器處理引號，再收成四列字典。</dd></div>
+      <div><dt>第 11 行</dt><dd>逐列處理字典中的數值欄。</dd></div>
+      <div><dt>第 12 行</dt><dd>將以字串讀入的年齡轉為整數。</dd></div>
+      <div><dt>第 13 行</dt><dd>移除薪資千分位逗號，轉整數後乘以 1,000，存成美元欄。</dd></div>
+      <div><dt>第 14 行</dt><dd>從索引 0 取出第一位球員。</dd></div>
+      <div><dt>第 15 行</dt><dd>核對姓名、年齡與美元薪資。</dd></div>
+      <div><dt>第 16 行</dt><dd>檢查讀到的球員列數。</dd></div>
+    </dl>
+  </details>
+</div></div>
+<p><strong>核對輸出。</strong> 共四列，第一位為 Trout, Mike，年薪 34,083,000 美元。CSV 讀入後仍須根據題意恢復正確單位。</p></div>
+    </details>
+  </article><article class="practice-item book-item" id="book-9-20">
+    <h3>9.20　人數增加 11.59%，貧窮率呢？</h3>
+    <p class="origin">教科書第 9 章 · 紙本第 200 頁 · 對應 索引、百分比變動與分母</p>
+    <section class="original-question book-prompt" aria-label="教科書英文原題">
+      <header><h4>英文原題</h4></header>
+      <div lang="en"><p>9.20 Poverty. The number of Americans living below the official poverty line increased from 35,574,000 to 39,698,000 in the 20 years between 1997 and 2017. What percentage increase was this? You should not conclude from these values alone that poverty became more common during this time period. Why not?</p></div>
+    </section>
+    <div class="book-meaning"><p><strong>題意。</strong> 計算 1997 至 2017 年低於官方貧窮線的美國人數增加比例，說明為何這兩個人數無法單獨回答貧窮是否更普遍。</p></div>
+    <details class="practice-answer">
+      <summary>展開詳解與程式練習</summary>
+      <div class="book-solution"><p>人數增加 39,698,000 − 35,574,000 ＝ 4,124,000 人。以 1997 年的人數為基期，<strong>4,124,000 ÷ 35,574,000 × 100% ≈ 11.59%</strong>。</p>
+<p>貧窮率是各年的貧窮人數除以當年適用的總人口。若總人口成長得更多，貧窮人數上升時貧窮率仍可能下降。題目只提供人數，還需要兩年的母體分母。</p>
+<h4>R 與 Python 延伸｜以同一個基期核對輸出</h4>
+<div class="code-pair"><div class="code-block">
+  <div class="code-head"><span>R</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="R 程式碼"><code><span class="code-line" data-line="1">people &lt;- c(35574000, 39698000)</span>
+<span class="code-line" data-line="2">increase &lt;- people[2] - people[1]</span>
+<span class="code-line" data-line="3">percent &lt;- 100 * increase / people[1]</span>
+<span class="code-line" data-line="4">print(increase)</span>
+<span class="code-line" data-line="5">print(round(percent, 2))</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（5 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>依時間順序記下 1997 與 2017 年的貧窮人口數。</dd></div>
+      <div><dt>第 2 行</dt><dd>以第二筆減第一筆，得到增加人數。</dd></div>
+      <div><dt>第 3 行</dt><dd>用基期人數當分母，乘以 100 轉為百分率。</dd></div>
+      <div><dt>第 4 行</dt><dd>輸出實際增加的人數。</dd></div>
+      <div><dt>第 5 行</dt><dd>只在顯示時四捨五入到小數點後兩位。</dd></div>
+    </dl>
+  </details>
+</div><div class="code-block">
+  <div class="code-head"><span>Python</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="Python 程式碼"><code><span class="code-line" data-line="1">people = [35_574_000, 39_698_000]</span>
+<span class="code-line" data-line="2">increase = people[1] - people[0]</span>
+<span class="code-line" data-line="3">percent = 100 * increase / people[0]</span>
+<span class="code-line" data-line="4">print(increase)</span>
+<span class="code-line" data-line="5">print(f&quot;{percent:.2f}%&quot;)</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（5 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>依最早到最晚的次序記下兩筆人數，下底線只改善可讀性。</dd></div>
+      <div><dt>第 2 行</dt><dd>用索引 1 減索引 0，得到增加人數。</dd></div>
+      <div><dt>第 3 行</dt><dd>以基期人數作分母，轉為百分率。</dd></div>
+      <div><dt>第 4 行</dt><dd>顯示增加的人數。</dd></div>
+      <div><dt>第 5 行</dt><dd>顯示到小數點後兩位並附百分號。</dd></div>
+    </dl>
+  </details>
+</div></div>
+<p><strong>核對輸出。</strong> 4,124,000 人，增加 11.59%。同一個起始值在 R 用索引 1、在 Python 用索引 0。</p></div>
+    </details>
+  </article><article class="practice-item book-item" id="book-10-10">
+    <h3>10.10　彩券銷售分項和合計差 1 美元</h3>
+    <p class="origin">教科書第 10 章 · 紙本第 231 頁 · 對應 加總、表尾合計列與資料核對</p>
+    <section class="original-question book-prompt" aria-label="教科書英文原題">
+      <header><h4>英文原題</h4></header>
+      <div lang="en"><p>10.10 Consistency? Table 10.2 shows how Illinois State Lottery sales are divided among different types of games. What is the sum of the amounts spent on the 11 types of games? Why is this sum not exactly equal to the total given in the table?</p>
+<div class="table-wrap"><table><caption>Table 10.2</caption><tbody><tr><th scope="col">Game</th><th scope="col">Sales ($)</th></tr>
+<tr><td>Pick Three</td><td>301,417,049</td></tr>
+<tr><td>Pick Four</td><td>191,038,518</td></tr>
+<tr><td>Lotto</td><td>111,158,528</td></tr>
+<tr><td>Little Lotto</td><td>119,634,946</td></tr>
+<tr><td>Mega Millions</td><td>221,809,484</td></tr>
+<tr><td>Megaplier5</td><td>848,077</td></tr>
+<tr><td>Pick N Play</td><td>1,549,252</td></tr>
+<tr><td>Raffle</td><td>19,999,460</td></tr>
+<tr><td>Powerball</td><td>43,269,461</td></tr>
+<tr><td>Power Play</td><td>8,469,680</td></tr>
+<tr><td>Instants</td><td>1,190,109,917</td></tr>
+<tr><td>Total</td><td>2,209,304,371</td></tr></tbody></table></div></div>
+    </section>
+    <div class="book-meaning"><p><strong>題意。</strong> 加總表 10.2 的 11 種彩券銷售額，再說明和表列 Total 的小差異。</p></div>
+    <details class="practice-answer">
+      <summary>展開詳解與程式練習</summary>
+      <div class="book-solution"><p>先把 Total 當作一個待核對的欄位值。11 個分項共 <strong>2,209,304,372 美元</strong>，表列 Total 為 <strong>2,209,304,371 美元</strong>，分項加總多 1 美元。</p>
+<p>題目所指的解釋是分項和總額可以分開四捨五入至整美元。例如 1.40、1.40 分別取到整數後和為 2，但 2.80 先加總再取整為 3。只有表列整數時，能核對差額，無法還原未四捨五入的金額。</p>
+<h4>R 與 Python 延伸｜切片時排除 Total</h4>
+<div class="code-pair"><div class="code-block">
+  <div class="code-head"><span>R</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="R 程式碼"><code><span class="code-line" data-line="1">sales &lt;- c(</span>
+<span class="code-line" data-line="2">  301417049, 191038518, 111158528, 119634946, 221809484, 848077,</span>
+<span class="code-line" data-line="3">  1549252, 19999460, 43269461, 8469680, 1190109917, 2209304371</span>
+<span class="code-line" data-line="4">)</span>
+<span class="code-line" data-line="5">items &lt;- sales[-length(sales)]</span>
+<span class="code-line" data-line="6">reported_total &lt;- sales[length(sales)]</span>
+<span class="code-line" data-line="7">stopifnot(length(items) == 11)</span>
+<span class="code-line" data-line="8">cat(sprintf(&quot;%.0f\n&quot;, sum(items)))</span>
+<span class="code-line" data-line="9">print(sum(items) - reported_total)</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（9 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>開始輸入第 10.2 表的銷售金額向量。</dd></div>
+      <div><dt>第 2 行</dt><dd>依原表輸入前六種遊戲的金額。</dd></div>
+      <div><dt>第 3 行</dt><dd>輸入其餘五個分項，最後放表列 Total。</dd></div>
+      <div><dt>第 4 行</dt><dd>結束含 11 個分項和 1 個合計的向量。</dd></div>
+      <div><dt>第 5 行</dt><dd>排除最後一格，其餘都是遊戲分項。</dd></div>
+      <div><dt>第 6 行</dt><dd>另外留存末格的表列合計。</dd></div>
+      <div><dt>第 7 行</dt><dd>先確認抓到 11 個分項。</dd></div>
+      <div><dt>第 8 行</dt><dd>輸出分項加總，指定無小數位，避免以科學記號顯示。</dd></div>
+      <div><dt>第 9 行</dt><dd>計算分項加總多出多少美元。</dd></div>
+    </dl>
+  </details>
+</div><div class="code-block">
+  <div class="code-head"><span>Python</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="Python 程式碼"><code><span class="code-line" data-line="1">sales = [</span>
+<span class="code-line" data-line="2">    301_417_049, 191_038_518, 111_158_528, 119_634_946, 221_809_484, 848_077,</span>
+<span class="code-line" data-line="3">    1_549_252, 19_999_460, 43_269_461, 8_469_680, 1_190_109_917, 2_209_304_371,</span>
+<span class="code-line" data-line="4">]</span>
+<span class="code-line" data-line="5">items = sales[:-1]</span>
+<span class="code-line" data-line="6">reported_total = sales[-1]</span>
+<span class="code-line" data-line="7">assert len(items) == 11</span>
+<span class="code-line" data-line="8">print(sum(items))</span>
+<span class="code-line" data-line="9">print(sum(items) - reported_total)</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（9 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>用串列儲存原表順序的數字。</dd></div>
+      <div><dt>第 2 行</dt><dd>輸入前六個遊戲的銷售額。</dd></div>
+      <div><dt>第 3 行</dt><dd>依序加入後五個分項及原表最後一列的合計。</dd></div>
+      <div><dt>第 4 行</dt><dd>結束金額串列。</dd></div>
+      <div><dt>第 5 行</dt><dd>切片取開頭到末項之前的 11 筆。</dd></div>
+      <div><dt>第 6 行</dt><dd>用索引 −1 取得表列合計。</dd></div>
+      <div><dt>第 7 行</dt><dd>確認分項筆數與題意一致。</dd></div>
+      <div><dt>第 8 行</dt><dd>加總全部分項，輸出精確整數。</dd></div>
+      <div><dt>第 9 行</dt><dd>用實際加總減去表列合計，核對差額。</dd></div>
+    </dl>
+  </details>
+</div></div>
+<p><strong>核對輸出。</strong> 11 列分項，加總 2,209,304,372，與表列總額相差 1。R 以數值輸入這些金額，能表示本題超過 32 位元整數上限的總額。</p></div>
+    </details>
+  </article>
+</section>
+<section class="question practice-section" id="practice" aria-labelledby="practice-heading">
+  <h2 id="practice-heading">補充習題</h2>
+  <p class="practice-intro">題型延伸原教材 03 的語法、函數與讀檔範例。每題先預測結果，再檢查兩種語言是否取到相同觀測。</p>
+  <p class="theory-tip"><strong>先解析欄位，再決定型別</strong>　CSV 允許以引號包住逗號等欄內文字，讀檔時交給 CSV 解析器。接著依欄位用途轉型。代號用字串，等待可轉數值，尚無紀錄的欄位另標成缺失。</p>
+  <article class="practice-item">
+    <h3>03-1　取第 3 筆到第 5 筆</h3>
+    <p class="origin">自編 · 切片端點</p>
+    <p>資料值 x 依序是 2、4、6、8、10、12。用 R 和 Python 取第 3 筆到第 5 筆。若 Python 照抄成 <code>x[3:5]</code>，會取到什麼？</p>
+    <details class="practice-answer"><summary>展開詳解</summary><p>R 用 <code>x[3:5]</code>。當中的 3:5 產生位置 3、4、5。Python 用 <code>x[2:5]</code>，包含索引 2、3、4。兩邊都得到 <strong>6、8、10</strong>。Python 照抄會從索引 3 開始，只得 <strong>8、10</strong>。</p></details>
+  </article>
+  <article class="practice-item">
+    <h3>03-2　一般商、整商、餘數與平方</h3>
+    <p class="origin">自編 · 算術運算子</p>
+    <p>給定 x = 17、y = 5，用 R 和 Python 一次顯示 x 除以 y 的一般商、整商、餘數，以及 y 的平方。</p>
+    <details class="practice-answer"><summary>展開詳解與參考程式</summary><p>17 = 3 × 5 + 2，所以四個答案依序為 <strong>3.4、3、2、25</strong>。R 用 <code>^</code> 表次方，Python 用 <code>**</code>。</p><div class="code-pair"><div class="code-block">
+  <div class="code-head"><span>R</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="R 程式碼"><code><span class="code-line" data-line="1">x &lt;- 17</span>
+<span class="code-line" data-line="2">y &lt;- 5</span>
+<span class="code-line" data-line="3">print(c(quotient = x / y, integer = x %/% y,</span>
+<span class="code-line" data-line="4">        remainder = x %% y, power = y^2))</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（4 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>將被除數 17 存為 x。</dd></div>
+      <div><dt>第 2 行</dt><dd>將除數 5 存為 y。</dd></div>
+      <div><dt>第 3 行</dt><dd>開始組成具名向量，先算一般商 3.4 與整商 3。</dd></div>
+      <div><dt>第 4 行</dt><dd>補入餘數 2、5 的平方 25，合起來印出。</dd></div>
+    </dl>
+  </details>
+</div><div class="code-block">
+  <div class="code-head"><span>Python</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="Python 程式碼"><code><span class="code-line" data-line="1">x = 17</span>
+<span class="code-line" data-line="2">y = 5</span>
+<span class="code-line" data-line="3">result = (x / y, x // y, x % y, y ** 2)</span>
+<span class="code-line" data-line="4">print(result)</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（4 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>將被除數 17 存為 x。</dd></div>
+      <div><dt>第 2 行</dt><dd>將除數 5 存為 y。</dd></div>
+      <div><dt>第 3 行</dt><dd>依序用 /、//、%、** 計算一般商、整商、餘數和平方，收成元組。</dd></div>
+      <div><dt>第 4 行</dt><dd>顯示四個結果，依序為 3.4、3、2、25。</dd></div>
+    </dl>
+  </details>
+</div></div></details>
+  </article>
+  <article class="practice-item">
+    <h3>03-3　串接整份資料，還是改每個數值？</h3>
+    <p class="origin">自編 · 資料結構與運算</p>
+    <p>兩批等待資料分別為 5、7 與 2、4。分別用 R 和 Python 將兩批接成四筆，並把第一批每筆加 2。Python 將兩批串列用 <code>+</code> 接起來時，會把對應位置的值相加嗎？</p>
+    <details class="practice-answer"><summary>展開詳解</summary><p>R 串接用 <code>c(a, b)</code>，Python 的串列可用 <code>a + b</code> 串接，兩者都取到 <strong>5、7、2、4</strong>。若要加到第一批每一筆，R 寫 <code>a + 2</code>，Python 寫 <code>[value + 2 for value in a]</code>。兩邊此時都得到 <strong>7、9</strong>。</p></details>
+  </article>
+  <article class="practice-item">
+    <h3>03-4　CSV 裡的 001 與 0 都有意義</h3>
+    <p class="origin">自編 · 欄位型別與前導零</p>
+    <p>三筆訂單代號為 001、002、010，等待值分別為 0、空白、12。在 R 與 Python 讀入後印出等待有紀錄的代號，保留前導零，並求有效等待平均。</p>
+    <details class="practice-answer"><summary>展開詳解與參考程式</summary><p>代號作為文字保留 <strong>001、010</strong>。等待才轉成數值，空白排除、0 保留，有效平均為 <strong>(0 + 12)/2 = 6 分鐘</strong>。</p><div class="code-pair"><div class="code-block">
+  <div class="code-head"><span>R</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="R 程式碼"><code><span class="code-line" data-line="1">csv_text &lt;- &quot;id,wait\n001,0\n002,\n010,12&quot;</span>
+<span class="code-line" data-line="2">orders &lt;- read.csv(text = csv_text, na.strings = &quot;&quot;,</span>
+<span class="code-line" data-line="3">                   colClasses = c(id = &quot;character&quot;, wait = &quot;numeric&quot;))</span>
+<span class="code-line" data-line="4">valid &lt;- !is.na(orders$wait)</span>
+<span class="code-line" data-line="5">print(orders$id[valid])</span>
+<span class="code-line" data-line="6">print(mean(orders$wait[valid]))</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（6 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>建立三筆記錄的 CSV，包含有前導零的代號和一筆空白等待。</dd></div>
+      <div><dt>第 2 行</dt><dd>讀取字串，指定空白欄為缺失。</dd></div>
+      <div><dt>第 3 行</dt><dd>指定 ID 為文字保留前導零，等待欄為數值才能求平均。</dd></div>
+      <div><dt>第 4 行</dt><dd>建立等待欄的非缺失旗標。</dd></div>
+      <div><dt>第 5 行</dt><dd>以相同旗標取代號，得到 001、010。</dd></div>
+      <div><dt>第 6 行</dt><dd>只對兩筆有效的 0 和 12 取平均，得到 6。</dd></div>
+    </dl>
+  </details>
+</div><div class="code-block">
+  <div class="code-head"><span>Python</span><button type="button" class="copy-button">複製程式碼</button></div>
+  <pre tabindex="0" aria-label="Python 程式碼"><code><span class="code-line" data-line="1">from csv import DictReader</span>
+<span class="code-line" data-line="2">from io import StringIO</span>
+<span class="code-line" data-line="3">from statistics import mean</span>
+<span class="code-line" data-line="4"></span>
+<span class="code-line" data-line="5">csv_text = &quot;id,wait\n001,0\n002,\n010,12&quot;</span>
+<span class="code-line" data-line="6">rows = list(DictReader(StringIO(csv_text)))</span>
+<span class="code-line" data-line="7">valid = [row for row in rows if row[&quot;wait&quot;] != &quot;&quot;]</span>
+<span class="code-line" data-line="8">print([row[&quot;id&quot;] for row in valid])</span>
+<span class="code-line" data-line="9">print(mean(int(row[&quot;wait&quot;]) for row in valid))</span></code></pre>
+  <details class="line-explain">
+    <summary>逐行解釋（8 行）</summary>
+    <dl>
+      <div><dt>第 1 行</dt><dd>匯入 CSV 的欄名對應解析器。</dd></div>
+      <div><dt>第 2 行</dt><dd>匯入將字串包成類檔案物件的 StringIO。</dd></div>
+      <div><dt>第 3 行</dt><dd>匯入平均數函數。</dd></div>
+      <div><dt>第 5 行</dt><dd>定義原始 CSV，代號 001 與 010 的前導零留在字串中。</dd></div>
+      <div><dt>第 6 行</dt><dd>讀出三筆欄名到值的對照，每個欄位仍是文字。</dd></div>
+      <div><dt>第 7 行</dt><dd>選出等待不是空字串的列，字串 &quot;0&quot; 符合條件。</dd></div>
+      <div><dt>第 8 行</dt><dd>直接印原來的代號字串，保留 001、010。</dd></div>
+      <div><dt>第 9 行</dt><dd>在求平均以前才把等待轉整數，計算 0 與 12 的平均 6。</dd></div>
+    </dl>
+  </details>
+</div></div></details>
+  </article>
+  <article class="practice-item">
+    <h3>03-5　檢查 0、空白和缺失</h3>
+    <p class="origin">自編 · 布林條件除錯</p>
+    <p>資料已轉為數值與缺失。Python 的 <code>[0, None, 8]</code> 用 <code>if value</code> 篩選會留下什麼？應如何保留所有有效值？R 的 <code>c(0, NA, 8)</code> 又該如何寫？</p>
+    <details class="practice-answer"><summary>展開詳解</summary><p>Python 中 0 和 None 都會被當成假，因此只留下 8。改用 <code>value is not None</code>，直接辨認「有沒有缺失」，便得到 <strong>0、8</strong>。R 用 <code>x[!is.na(x)]</code>，先辨認缺失，再選所有非缺失位置。</p></details>
+  </article>
+  <article class="practice-item">
+    <h3>03-6　一個品名含有逗號</h3>
+    <p class="origin">自編 · CSV 欄位的引號</p>
+    <p>標題列是 <code>id,item,wait</code>，資料列是 <code>A01,"tea, no ice",5</code>。若直接按每個逗號拆字串，會得到幾段？正式 CSV 解析時有幾欄，各欄是什麼？</p>
+    <details class="practice-answer"><summary>展開詳解</summary><p>逐逗號拆會得到 4 段，因為把品名中引號內的逗號也當分隔符。CSV 解析器辨認引號，得到 <strong>3 欄</strong>，依序為 A01、tea, no ice、5。R 用 <code>read.csv()</code> 或 Python 用 <code>csv.DictReader</code>，讀完仍可再指定代號與等待的型別。</p></details>
+  </article>
+</section>
+
+<section class="question" id="review" aria-labelledby="review-heading">
+  <h2 id="review-heading">自我檢查</h2>
+  <div class="review-item"><p><strong>1.</strong> 若 Python 用 <code>x[1:3]</code> 取得 6、7，R 應怎麼寫？</p><details><summary>展開答案</summary><p>寫 <code>x[2:3]</code>。Python 索引 1 對到 R 的位置 2，而切片停止在索引 3 之前。</p></details></div>
+  <div class="review-item"><p><strong>2.</strong> 如果檔案四筆等待全部空白，平均該填 0 嗎？</p><details><summary>展開答案</summary><p>有效筆數是 0，此時無法計算平均。可回報「無有效資料」。在 R 對空向量取平均會得到 <code>NaN</code>，Python 的 <code>statistics.mean()</code> 則會拋出 <code>StatisticsError</code>，可以先檢查長度。</p></details></div>
+</section>
+
+<section class="sources" id="source"><h2>教材對照</h2><ul><li>David S. Moore、William I. Notz，《Statistics: Concepts and Controversies》，第 10 版，W. H. Freeman and Company，© 2020。</li>
+  <li>原教材 03《R 與 Python 程式語法之比較》，對照例 69 的型別與語法、程式碼 2 的函數、例 71 的讀寫。前往 <a href="教材05_R、Python 與敘述統計.html">教材 05</a> 對照敘述統計函數。</li>
+  <li>原教材的 <code>reticulate</code> 範例示範在 R 連接 Python，另有 <code>pandas</code> 與試算表的讀寫。R 的讀檔設定可對照<a href="教材02_R 程式語言基礎.html#r-source-12">教材 02 原附錄程式碼 12</a>。</li>
+</ul></section>
+
+  </main>
+  <footer>
+    <nav class="shell" aria-label="講義索引">
+      <a href="統計學一上與計量導論_課程大綱.html">課程大綱</a>
+      <a href="教材01_緒論.html">教材 01 緒論</a>
+<a href="教材02_R 程式語言基礎.html">教材 02 R 程式語言基礎</a>
+<a href="#top" aria-current="page">教材 03 R 與 Python 語法對照</a>
+<a href="教材04_敘述統計的方法.html">教材 04 敘述統計的方法</a>
+<a href="教材05_R、Python 與敘述統計.html">教材 05 R、Python 與敘述統計</a>
+    </nav>
+  </footer>
+  <script>
+document.querySelectorAll('.copy-button').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const code = button.closest('.code-block').querySelector('code');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = '已複製';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = '已選取，可按 Ctrl+C';
+    }
+  });
+});
+
+function openLinkedAppendix(hash) {
+  const chapter = document.getElementById(hash.slice(1));
+  if (chapter?.matches('details.appendix-file')) chapter.open = true;
+}
+
+if (document.querySelector('.appendix-r')) {
+  openLinkedAppendix(window.location.hash);
+  window.addEventListener('hashchange', () => openLinkedAppendix(window.location.hash));
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) openLinkedAppendix(link.hash);
+  });
+}
+
+</script>
+</body>
+</html>
